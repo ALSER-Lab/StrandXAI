@@ -1,0 +1,256 @@
+{
+  "config": {
+    "lengths": [
+      150,
+      300
+    ],
+    "max_attempts_per_pair": 1000,
+    "motif": "ACGTTGCA",
+    "motif_reverse_complement": "TGCAACGT",
+    "n_per_length": 2000,
+    "seed": 42,
+    "split_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "version": "v1"
+  },
+  "metadata": {
+    "config": {
+      "lengths": [
+        150,
+        300
+      ],
+      "max_attempts_per_pair": 1000,
+      "motif": "ACGTTGCA",
+      "motif_reverse_complement": "TGCAACGT",
+      "n_per_length": 2000,
+      "seed": 42,
+      "split_fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "version": "v1"
+    },
+    "generated_utc": "2026-10-29T19:52:14+00:00",
+    "generator": "strandxai 0.1.0",
+    "motif_composition_balanced": true,
+    "n_records": 4000,
+    "per_length": {
+      "150": {
+        "pairs": 1000,
+        "rejected_backgrounds": 7,
+        "rejected_duplicates": 0,
+        "rejected_junction_collisions": 5,
+        "rejected_shuffles": 3,
+        "sequences": 2000,
+        "split_pairs": {
+          "test": 150,
+          "train": 700,
+          "val": 150
+        }
+      },
+      "300": {
+        "pairs": 1000,
+        "rejected_backgrounds": 7,
+        "rejected_duplicates": 0,
+        "rejected_junction_collisions": 4,
+        "rejected_shuffles": 0,
+        "sequences": 2000,
+        "split_pairs": {
+          "test": 150,
+          "train": 700,
+          "val": 150
+        }
+      }
+    },
+    "validation_passed": true
+  },
+  "output_dir": "/work1/malser/ssalemghahfarokhi1/strandxai/data/v1",
+  "summary": {
+    "digest": "e5c47604ed1b04b388ef4516d2b6c7f76300c41578ec1989f473a313946cc21a",
+    "gc_content_by_label": {
+      "0": {
+        "max": 0.613333,
+        "mean": 0.500055,
+        "median": 0.5,
+        "min": 0.366667,
+        "n": 2000
+      },
+      "1": {
+        "max": 0.613333,
+        "mean": 0.500055,
+        "median": 0.5,
+        "min": 0.366667,
+        "n": 2000
+      }
+    },
+    "lengths": {
+      "150": 2000,
+      "300": 2000
+    },
+    "motif_start_stats": {
+      "150": {
+        "max": 142,
+        "mean": 71.708,
+        "median": 71,
+        "min": 0,
+        "n": 1000
+      },
+      "300": {
+        "max": 292,
+        "mean": 143.882,
+        "median": 142,
+        "min": 0,
+        "n": 1000
+      }
+    },
+    "motif_strand_counts": {
+      "+": 961,
+      "-": 1039
+    },
+    "n_pairs": 2000,
+    "n_records": 4000,
+    "splits": {
+      "test": {
+        "fraction": 0.15,
+        "negative": 300,
+        "positive": 300,
+        "total": 600
+      },
+      "train": {
+        "fraction": 0.7,
+        "negative": 1400,
+        "positive": 1400,
+        "total": 2800
+      },
+      "val": {
+        "fraction": 0.15,
+        "negative": 300,
+        "positive": 300,
+        "total": 600
+      }
+    }
+  },
+  "validation": {
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "reverse_complement_correct_and_involutive",
+        "details": {},
+        "examples": [],
+        "n_failures": 0,
+        "passed": true
+      },
+      {
+        "check": "exact_sequence_lengths",
+        "details": {
+          "allowed": [
+            150,
+            300
+          ]
+        },
+        "examples": [],
+        "n_failures": 0,
+        "passed": true
+      },
+      {
+        "check": "labels_correct_and_rc_invariant",
+        "details": {},
+        "examples": [],
+        "n_failures": 0,
+        "passed": true
+      },
+      {
+        "check": "class_balance",
+        "details": {
+          "overall": {
+            "0": 2000,
+            "1": 2000
+          },
+          "per_cell": {
+            "L150/test": {
+              "0": 150,
+              "1": 150
+            },
+            "L150/train": {
+              "0": 700,
+              "1": 700
+            },
+            "L150/val": {
+              "0": 150,
+              "1": 150
+            },
+            "L300/test": {
+              "0": 150,
+              "1": 150
+            },
+            "L300/train": {
+              "0": 700,
+              "1": 700
+            },
+            "L300/val": {
+              "0": 150,
+              "1": 150
+            }
+          }
+        },
+        "examples": [],
+        "n_failures": 0,
+        "passed": true
+      },
+      {
+        "check": "motif_coordinates_and_rc_mapping",
+        "details": {
+          "motif_length": 8
+        },
+        "examples": [],
+        "n_failures": 0,
+        "passed": true
+      },
+      {
+        "check": "no_matched_pair_leakage",
+        "details": {
+          "n_pairs": 2000
+        },
+        "examples": [],
+        "n_failures": 0,
+        "passed": true
+      },
+      {
+        "check": "no_duplicate_sequences_across_splits",
+        "details": {
+          "n_records": 4000,
+          "n_unique_sequences": 4000
+        },
+        "examples": [],
+        "n_failures": 0,
+        "passed": true
+      },
+      {
+        "check": "matched_pair_identical_composition",
+        "details": {
+          "max_gc_count_delta": 0,
+          "n_pairs": 2000
+        },
+        "examples": [],
+        "n_failures": 0,
+        "passed": true
+      },
+      {
+        "check": "reproducible_with_same_seed",
+        "details": {
+          "digest": "e5c47604ed1b04b388ef4516d2b6c7f76300c41578ec1989f473a313946cc21a",
+          "replay_digest": "e5c47604ed1b04b388ef4516d2b6c7f76300c41578ec1989f473a313946cc21a"
+        },
+        "examples": [],
+        "n_failures": 0,
+        "passed": true
+      }
+    ],
+    "n_checks": 9,
+    "n_passed": 9
+  }
+}

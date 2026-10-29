@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Generated data lives on $WORK, never in the repo
+data/generated
+data/generated/
+*.npz
+*.jsonl
+!data/examples/examples.jsonl
+
+# Cluster job artifacts
+*.out
+job.*.out
+slurm-*.out

@@ -1,0 +1,9 @@
+{
+  "version": "v1",
+  "motif": "ACGTTGCA",
+  "lengths": [150, 300],
+  "n_per_length": 2000,
+  "seed": 42,
+  "split_fractions": [0.7, 0.15, 0.15],
+  "max_attempts_per_pair": 1000
+}

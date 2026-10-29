@@ -1,0 +1,245 @@
+# StrandXAI — Experiment Protocol
+
+**Status:** Step 1 (benchmark construction) complete. No models trained, no XAI
+methods implemented yet.
+
+StrandXAI asks whether the *evaluation* of genomic explanations is itself biased
+by the sequence perturbations those evaluations rely on. Almost every
+faithfulness metric in genomic XAI — deletion/insertion curves, occlusion,
+ablation, sufficiency/comprehensiveness, *in silico* mutagenesis — works by
+transforming DNA and watching the model's output move. If the transformation
+introduces artifacts, the metric measures the artifact as well as the
+explanation.
+
+**Central question.** Can commonly used XAI evaluation methods produce
+misleading or inconsistent assessments of genomic explanation faithfulness under
+biologically meaningful and artificial DNA sequence transformations?
+
+## 1. Research hypotheses
+
+- **H1 (reverse-complement inconsistency).** Reverse complementation is
+  label-preserving by construction in this benchmark, so a faithful explanation
+  should map onto the reverse strand under the coordinate transformation
+  `start -> L - start - k`. Faithfulness scores computed on a sequence and on
+  its reverse complement will nonetheless disagree, by an amount that depends on
+  the model's own strand equivariance rather than on explanation quality.
+- **H2 (perturbation-distribution artifacts).** Occlusion-style metrics that
+  replace bases with a baseline (all-N, all-A, zeros, dinucleotide shuffle)
+  score explanations differently depending on the baseline, because the
+  perturbed sequence leaves the data distribution the model was trained on. The
+  ranking of explanation methods will not be stable across baselines.
+- **H3 (composition confounding).** Where positive and negative classes differ
+  in nucleotide composition, faithfulness metrics reward explanations that track
+  composition rather than the causal motif. Matched negative controls, which
+  remove that difference, should shrink or remove the effect — which is why this
+  benchmark is composition-matched by construction.
+- **H4 (ground-truth divergence).** Agreement between an explanation and the
+  *known label-generating motif* is not the same quantity as faithfulness to the
+  *trained model*. The two will diverge, most visibly where the model has
+  latched onto incidental background statistics.
+
+## 2. Synthetic data generation
+
+A binary sequence-classification benchmark where the causal feature is known
+exactly, down to its coordinates.
+
+| Parameter | Value |
+|---|---|
+| Discriminative motif | `ACGTTGCA` (reverse complement `TGCAACGT`) |
+| Sequence lengths | 150 bp and 300 bp |
+| Examples per length | 2,000 (1,000 matched pairs) |
+| Class balance | 50 % positive / 50 % negative, by construction |
+| Alphabet | A, C, G, T (no ambiguity codes) |
+| Background | i.i.d. uniform over the four bases |
+| Random seed | 42 |
+| Splits | 70 % train / 15 % validation / 15 % test, assigned per pair |
+
+The motif is deliberately **non-palindromic**: `ACGTTGCA` is not equal to its
+own reverse complement, so orientation is a real, observable variable. (It *is*
+a plain string palindrome, which is irrelevant here — what matters for DNA is
+the reverse *complement*.) Its composition is also balanced — two of each base —
+so planting it does not shift GC content on its own.
+
+**Label definition.** A sequence is positive if it contains the motif **or its
+reverse complement**, negative if it contains neither. This definition is
+strand-symmetric, which is precisely what makes the reverse-complement
+transformation label-preserving (see §5).
+
+**Per-pair construction** (`src/strandxai/data/synthetic.py`):
+
+1. Draw a uniform background of the target length; **reject** it outright if it
+   already contains the motif in either orientation.
+2. Draw an insertion offset uniformly over all valid positions and an
+   orientation by a fair coin, then write the motif over that span.
+3. **Reject** the result unless the planted occurrence is the *only* occurrence.
+   Writing a motif into a background creates two new junctions, and a junction
+   can spawn an accidental second match; if the stored coordinates were not the
+   complete ground truth, every attribution metric built on them would be
+   subtly wrong. 9 such collisions were rejected across the 2,000 pairs.
+4. Build the matched negative (§4) from the same background.
+5. **Reject** the pair if either sequence duplicates one already generated.
+
+Rejection sampling, rather than post-hoc filtering, is what guarantees that
+accidental motif occurrences never contaminate the labels.
+
+## 3. Ground-truth attribution masks
+
+Every record carries a binary mask over positions, available via
+`strandxai.data.records.attribution_mask`:
+
+- **Positives:** ones over `[motif_start, motif_end)`, zeros elsewhere — exactly
+  8 positions of the 150 or 300.
+- **Negatives:** all zeros. Nothing in a negative sequence causes its label; the
+  label follows from an *absence*. This asymmetry is itself a finding to be
+  careful about: metrics that assume every example has positive evidence are
+  ill-posed on the negative class.
+- **Reverse strand:** `attribution_mask(record, reverse=True)` returns the mask
+  aligned to `rc_sequence`; it equals the forward mask reversed.
+
+These masks are the *known label-generating ground truth*. See §8 for why they
+must not be confused with what a trained model learns.
+
+## 4. Matched negative construction
+
+For each positive, the matched negative is built from the **same background**.
+The planted motif span is overwritten with a **random permutation of its own
+eight bases**, rejecting any permutation that reconstitutes the motif or its
+reverse complement anywhere in the sequence.
+
+Consequences, all asserted in the test suite:
+
+- The two members of a pair have **byte-identical nucleotide composition**, so
+  identical GC content. Across the generated dataset, the GC distributions of
+  the two classes coincide exactly (mean 0.5001, same min and max).
+- They are **identical outside the 8 bp span**: the pair differs only in the
+  ordering of eight bases.
+- The task therefore depends on **motif identity**, not composition. A model
+  cannot reach above chance by counting bases, and an explanation that
+  highlights GC-rich regions cannot be rewarded for it.
+
+Both members stay in the same split (§6).
+
+## 5. Reverse-complement transformation
+
+For every record the reverse complement is precomputed and stored alongside the
+original, with coordinates.
+
+**Coordinate algebra.** A zero-based half-open interval `[s, s + k)` in a
+sequence of length `L` maps to
+
+```
+[L - s - k, L - s)
+```
+
+in the reverse complement, and the orientation flips (`+` ↔ `-`). The mapping is
+its own inverse: applying it twice returns `[s, s + k)`. Both the algebra and
+its agreement with actual string slicing are verified in
+`tests/test_motifs.py::test_rc_interval_is_involutive_and_matches_the_actual_slice`
+over 300 randomized cases, and against the full dataset in
+`validation.check_motif_coordinates`.
+
+Worked example (record `L150-p00000-pos`, L = 150, k = 8):
+
+```
+forward : motif_start = 26,  sequence[26:34]     = ACGTTGCA  (strand +)
+reverse : rc_start = 150 - 26 - 8 = 116
+          rc_sequence[116:124] = TGCAACGT  (strand -)   = reverse_complement(ACGTTGCA)
+```
+
+**Label preservation.** Because the label is defined as "contains the motif or
+its reverse complement", and reverse complementation maps one orientation onto
+the other, `label(rc(s)) == label(s)` identically. This is a construction-time
+guarantee, not an empirical observation — but it is re-checked on every record
+anyway (`validation.check_labels`).
+
+This is the lever for H1: any faithfulness score that changes when a sequence is
+replaced by its reverse complement is reporting something other than the
+explanation's relationship to the ground truth, because the ground truth moved
+in a fully known way.
+
+## 6. Dataset splitting and leakage prevention
+
+Splits are assigned at the level of **matched pairs**, never individual
+sequences. A positive and its negative share 142 (or 292) bases of background;
+splitting them apart would put near-identical sequences on both sides of the
+train/test boundary and inflate every downstream number.
+
+Enforced and verified:
+
+- Each `pair_id` appears in exactly one split (`check_pair_integrity`).
+- No sequence is duplicated anywhere in the dataset, and no forward sequence
+  equals another record's reverse complement — which would leak once
+  reverse-complement augmentation is applied (`check_duplicates`).
+- Splits are 70/15/15 of pairs *within each length*, so both lengths and both
+  classes are proportionally represented in every split.
+
+## 7. Planned downstream evaluation metrics
+
+Not implemented in Step 1. Recorded here so the benchmark's fields are
+understood as the inputs they were designed to be.
+
+**Explanation methods to compare:** saliency (input × gradient), integrated
+gradients (across baselines), DeepLIFT/DeepSHAP, occlusion, *in silico*
+mutagenesis, attention where applicable.
+
+**Ground-truth agreement** (against §3 masks): precision/recall of the top-k
+attributed positions, AUPRC over positions, motif-span attribution fraction.
+
+**Model-faithfulness metrics** (the ones under suspicion): deletion and
+insertion curves, comprehensiveness and sufficiency, occlusion correlation —
+each computed under several perturbation baselines (all-N, uniform-random base,
+dinucleotide shuffle, matched-negative substitution).
+
+**Consistency probes** (the actual experiment):
+
+- *Strand consistency:* the same metric on `sequence` versus `rc_sequence`,
+  compared after applying the coordinate map. Disagreement is the H1 signal.
+- *Baseline sensitivity:* rank correlation of explanation-method orderings
+  across perturbation baselines. Instability is the H2 signal.
+- *Composition control:* the same analysis on this matched benchmark versus a
+  deliberately unmatched variant. The gap is the H3 signal.
+- *Ground-truth versus faithfulness divergence:* correlation between
+  mask-agreement and model-faithfulness scores. Low correlation is the H4
+  signal.
+
+## 8. The label-generating motif is not what the model learns
+
+This distinction governs how every later result must be read.
+
+`ACGTTGCA` is the **cause of the labels**. It is known exactly, by construction,
+with coordinates. A **trained classifier is a separate object**: it will learn
+*some* decision rule that correlates with the labels on the training
+distribution. That rule may be a partial motif (a 5-mer that is nearly as
+discriminative), a position-biased or orientation-biased variant, or a shortcut
+in incidental background statistics that happens to track the label in this
+sample.
+
+Therefore:
+
+- An explanation that matches the ground-truth mask may be **unfaithful to the
+  model** — it describes the data, not the computation.
+- An explanation that is faithful to the model may **miss the ground truth** —
+  it correctly describes a model that learned the wrong thing.
+- A faithfulness metric that disagrees with the ground-truth mask is therefore
+  *not automatically wrong*. Deciding which of the three is at fault requires
+  reporting both quantities separately, which is why StrandXAI keeps
+  mask-agreement and model-faithfulness as distinct metric families throughout.
+
+Knowing the ground truth exactly does not resolve this; it is what makes the gap
+measurable at all.
+
+## 9. Known limitations
+
+- **One motif, one occurrence per sequence.** Real regulatory sequence has
+  multiple, co-operating, degenerate sites. Extensions to multi-motif and PWM
+  (degenerate) motifs are planned for later steps.
+- **Uniform i.i.d. background.** Real genomic background has strong
+  dinucleotide structure and repeats; a uniform background makes the task easier
+  and the perturbation baselines better behaved than they would be in practice.
+  A dinucleotide-preserving background variant is a planned ablation.
+- **The negative class has no positive evidence.** Negatives are defined by
+  absence, so their ground-truth mask is empty and ground-truth-agreement
+  metrics are only defined on positives.
+- **Synthetic throughout.** Findings about metric behaviour transfer to real
+  data only as far as the mechanisms generalize; validation on a real dataset
+  (e.g. a TF ChIP-seq benchmark) belongs in a later step.
