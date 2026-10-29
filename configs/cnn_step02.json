@@ -1,0 +1,22 @@
+{
+  "lengths": [150, 300],
+  "models": ["standard", "rc_augmented"],
+  "seeds": [0, 1, 2],
+  "model": {
+    "conv_channels": [64, 64, 128],
+    "kernel_sizes": [11, 7, 5],
+    "fc_hidden": 64,
+    "dropout": 0.2,
+    "batch_norm": true,
+    "in_channels": 4
+  },
+  "training": {
+    "epochs": 60,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "patience": 10,
+    "monitor": "roc_auc",
+    "threshold": 0.5
+  }
+}

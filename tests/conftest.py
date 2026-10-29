@@ -35,3 +35,24 @@ def records(dataset):
 def small_config() -> SyntheticConfig:
     """A fast config for tests that regenerate data repeatedly."""
     return SyntheticConfig(lengths=(60,), n_per_length=40, seed=7)
+
+
+@pytest.fixture(scope="session")
+def step2_records():
+    """The Step 1 dataset as written to disk, for the Step 2 PyTorch layer."""
+    from strandxai.nn.dataset import load_records
+
+    try:
+        return load_records()
+    except FileNotFoundError as exc:  # pragma: no cover - environment dependent
+        pytest.skip(str(exc))
+
+
+def pytest_configure(config):
+    """Cap CPU threads: the test suite must stay inside the login node's 4 cores."""
+    try:
+        import torch
+
+        torch.set_num_threads(4)
+    except ImportError:
+        pass
