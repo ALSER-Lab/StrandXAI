@@ -1,9 +1,23 @@
 # StrandXAI — Experiment Protocol
 
-**Status:** Steps 1–4 complete — benchmark built (Step 1), CNN baselines
-trained (Step 2), attribution methods evaluated for ground-truth localization
-and strand consistency (Step 3), and perturbation-based faithfulness metrics
-measured under five operators (Step 4).
+**Status:** Steps 1–5 complete. Benchmark built (Step 1), CNN baselines
+trained (Step 2), attribution evaluated for localization and strand consistency
+(Step 3), perturbation-based faithfulness measured under five operators
+(Step 4), and a harder benchmark plus a known-quality explanation ladder used to
+test whether evaluators can discriminate at all (Step 5).
+
+Step 5 revised two Step 4 conclusions and one protocol assumption:
+
+- The claim that faithfulness evaluators "cannot order good explanations among
+  themselves" was substantially a **statistical artifact** of comparing
+  individual confidence intervals rather than bootstrapping the *paired*
+  per-sequence difference. See `reports/step_05_challenging_benchmark.md` §9.
+- Evaluators **do** recover a known explanation-quality ordering (Spearman
+  +0.66 to +0.92) when quality genuinely varies.
+- §8 below warned that the label-generating motif is not what the model learns.
+  Step 5's V2-B makes that concrete: the label-rule oracle ranks 15th–16th of
+  24 for faithfulness, because a global-max-pool CNN cannot represent a
+  spacing rule.
 
 StrandXAI asks whether the *evaluation* of genomic explanations is itself biased
 by the sequence perturbations those evaluations rely on. Almost every
@@ -240,7 +254,11 @@ endpoint; and sufficiency is undefined without naming its reference input.
   bootstrap CIs overlap, so the reordering is of statistically
   indistinguishable scores (Step 4 §11, §13).
 - *Composition control:* the same analysis on this matched benchmark versus a
-  deliberately unmatched variant. The gap is the H3 signal.
+  deliberately unmatched variant. The gap is the H3 signal. Still
+  unimplemented. Step 5 instead held composition **exactly** fixed in both new
+  conditions — V2-A's negatives are transpositions of the motif, so the
+  nucleotide multiset is identical inside the planted span — which removes
+  composition as a confound rather than measuring its effect.
 - *Ground-truth versus faithfulness divergence:* correlation between
   mask-agreement and model-faithfulness scores. Low correlation is the H4
   signal. **Measured in Step 4**, and it is operator-dependent: Spearman +0.54

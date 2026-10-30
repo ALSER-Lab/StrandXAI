@@ -10,8 +10,9 @@ biologically meaningful and artificial DNA sequence transformations?
 | 2 | CNN baselines (standard vs. RC-augmented) + RC prediction consistency | **Complete** |
 | 3 | XAI attribution methods on the trained CNNs | **Complete** |
 | 4 | Faithfulness metrics under perturbation baselines | **Complete** |
-| 5 | Genomic foundation models | Not started |
-| 6 | Real-data validation | Not started |
+| 5 | Challenging synthetic benchmark and evaluator discrimination | **Complete** |
+| 6 | Genomic foundation models | Not started |
+| 7 | Real sequencing-data validation | Not started |
 
 ## Step 1 — Synthetic benchmark (Complete)
 
@@ -115,12 +116,62 @@ composition-neutral matched negative drops the logit 7.44 ± 2.79 and flips
 94.3 % of positives.
 → [report](../reports/step_04_faithfulness_bias.md)
 
-## Step 5 — Foundation models (Not started)
+## Roadmap change at Step 5
+
+The original roadmap went straight from the metric-bias experiments to
+foundation models. Step 4 made that unwise: on the `v1` benchmark every
+attribution method localized the motif at 0.95–1.00 precision@8, so there was
+no headroom to tell a good explanation from a slightly worse one, and any
+foundation-model comparison would have inherited that ceiling. A benchmark step
+was inserted and the later steps renumbered; nothing was removed.
+
+- **Step 5** (new): challenging synthetic benchmark and evaluator discrimination.
+- **Step 6** (was 5): genomic foundation models.
+- **Step 7** (was 6): real sequencing-data validation.
+
+## Step 5 — Challenging benchmark and evaluator discrimination (Complete)
+
+Commit `f090fc2`, job `486996` on `mi2101x` (1x MI210, 9 m 47 s). Two new
+benchmark conditions, 24 new CNNs, 126,720 faithfulness rows, 1,848 paired
+comparisons. `v1` is untouched and still reproducible.
+
+**V2-A (hard negatives) failed as a difficulty intervention** — accuracy 0.987
+versus v1's 0.968. A two-position transposition at the motif span keeps the
+nucleotide multiset identical but appears to *sharpen* the decision boundary
+rather than blur it.
+
+**V2-B (interacting motifs) worked.** Accuracy 0.774, AUC 0.808, and the
+spread of XAI localization across methods widens nearly ninefold, 0.047 → 0.420.
+The ranking inverts: in silico mutagenesis is the best localizer on v1 and the
+worst on V2-B, because single-position perturbation is structurally blind to a
+rule that needs both motifs.
+
+**Evaluators do recognise explanation quality** when it genuinely varies:
+against a ladder of synthetic explanations with mathematically known quality,
+every operator recovers the ordering at Spearman +0.66 to +0.92.
+
+**Step 4's central caveat was substantially a statistical artifact.** Step 4
+asked whether methods' *individual* CIs overlapped; because methods share
+sequences, the correct test is a bootstrap of the *paired* difference.
+Re-analysing the same v1 data that way, 27–33 % of method pairs were
+distinguishable all along. The harder benchmark still helps, mainly through
+effect size: |d_z| reaches 0.80 on V2-B versus 0.32 on v1.
+
+**Ground-truth localization and faithfulness come apart** on V2-B: mutagenesis
+ranks 1st for faithfulness with the worst localization, and the label-rule
+oracle ranks 15th–16th of 24 — because the global-max-pool CNN does not
+implement the spacing rule. Whether V2-B's difficulty is intrinsic or an
+artifact of that architecture is the open question Step 6 must settle first.
+→ [report](../reports/step_05_challenging_benchmark.md)
+
+## Step 6 — Foundation models (Not started)
 
 Extend to pretrained genomic models (e.g. DNABERT-family, Nucleotide
 Transformer) to test whether the metric artifacts are architecture-specific.
+These models carry positional attention, so they are also the natural test of
+whether V2-B is intrinsically hard or merely hard for a global-max-pool CNN.
 
-## Step 6 — Real-data validation (Not started)
+## Step 7 — Real sequencing-data validation (Not started)
 
 Replicate the key findings on a real benchmark (e.g. TF ChIP-seq), where the
 ground truth is approximate rather than exact.
