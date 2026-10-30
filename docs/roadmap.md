@@ -11,6 +11,7 @@ biologically meaningful and artificial DNA sequence transformations?
 | 3 | XAI attribution methods on the trained CNNs | **Complete** |
 | 4 | Faithfulness metrics under perturbation baselines | **Complete** |
 | 5 | Challenging synthetic benchmark and evaluator discrimination | **Complete** |
+| 6A | Resolving the receptive-field confound | **Complete** |
 | 6 | Genomic foundation models | Not started |
 | 7 | Real sequencing-data validation | Not started |
 
@@ -164,12 +165,49 @@ implement the spacing rule. Whether V2-B's difficulty is intrinsic or an
 artifact of that architecture is the open question Step 6 must settle first.
 → [report](../reports/step_05_challenging_benchmark.md)
 
+## Step 6A — Resolving the receptive-field confound (Complete)
+
+Commit `15c84ad`, job `488278` on `mi2101x` (1x MI210, 29 m 34 s). Step 5 left
+open whether V2-B was intrinsically hard or merely hard for a global-max-pool
+CNN reaching 21 bp against a rule spanning 46 bp. Three architectures on the
+same data settle it; Step 5's CNN is reused, not retrained.
+
+The design hinges on the control: B (4 layers, dilation 1, RF 25 bp) and C
+(4 layers, dilations 1/2/4/8, RF 71 bp) have **identical parameter counts**, so
+any gap is reach rather than capacity.
+
+**Receptive field explains V2-B.** C reaches 0.948 accuracy (AUC 0.987) against
+B's 0.768 and A's 0.774 — B, with C's parameter count, does not beat A at all.
+
+**A and B never used spacing.** Their accuracy on `bad_spacing` negatives —
+both motifs present, wrong distance — is 0.054 and 0.139, worse than guessing,
+and their factorial spacing effect is −0.07, indistinguishable from zero. They
+are motif *counters*; a 0.77 aggregate accuracy hid a total failure on the
+rule. C reaches 0.904 and a spacing effect of +8.26.
+
+**This revises a Step 5 headline.** V2-B's ninefold XAI localization spread
+largely reflected the *model*, not the benchmark: on C the spread falls from
+0.224 to 0.087. Mutagenesis's localization/faithfulness discrepancy largely
+resolves, and the label-rule oracle rises from 15th–16th of 24 to 2nd of 22.
+
+**But operator-dependence survives**, and the methods become *more*
+distinguishable — 13–14 of 15 pairs separate on C versus 7–8 on B. Localization
+agreement and faithfulness distinguishability moved in opposite directions on
+the same models.
+
+**A new warning for Step 6.** The stronger the model, the less strand-
+equivariant it is without augmentation: RC agreement for the unaugmented
+dilated model is 0.483, i.e. chance, against 0.930 when augmented.
+→ [report](../reports/step_06a_architecture_confound.md)
+
 ## Step 6 — Foundation models (Not started)
 
 Extend to pretrained genomic models (e.g. DNABERT-family, Nucleotide
 Transformer) to test whether the metric artifacts are architecture-specific.
-These models carry positional attention, so they are also the natural test of
-whether V2-B is intrinsically hard or merely hard for a global-max-pool CNN.
+These models carry positional attention, so they should find V2-B easy — Step
+6A showed the task is learnable at 0.948 once the receptive field covers the
+46 bp evidence span. The open question becomes whether their *explanations*
+converge the way the dilated CNN's did, and how strand-equivariant they are.
 
 ## Step 7 — Real sequencing-data validation (Not started)
 

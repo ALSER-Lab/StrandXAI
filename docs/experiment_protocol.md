@@ -1,6 +1,6 @@
 # StrandXAI — Experiment Protocol
 
-**Status:** Steps 1–5 complete. Benchmark built (Step 1), CNN baselines
+**Status:** Steps 1–5 and 6A complete. Benchmark built (Step 1), CNN baselines
 trained (Step 2), attribution evaluated for localization and strand consistency
 (Step 3), perturbation-based faithfulness measured under five operators
 (Step 4), and a harder benchmark plus a known-quality explanation ladder used to
@@ -17,7 +17,12 @@ Step 5 revised two Step 4 conclusions and one protocol assumption:
 - §8 below warned that the label-generating motif is not what the model learns.
   Step 5's V2-B makes that concrete: the label-rule oracle ranks 15th–16th of
   24 for faithfulness, because a global-max-pool CNN cannot represent a
-  spacing rule.
+  spacing rule. **Step 6A confirmed the mechanism directly** — that CNN's
+  accuracy on spacing-violating negatives is 0.054, and its factorial spacing
+  effect is −0.07. Given an architecture that *can* represent the rule
+  (receptive field 71 bp), the oracle rises to 2nd of 22 and the XAI
+  localization spread collapses from 0.224 to 0.087. §8's warning is therefore
+  a statement about model–rule mismatch, not about explanations.
 
 StrandXAI asks whether the *evaluation* of genomic explanations is itself biased
 by the sequence perturbations those evaluations rely on. Almost every
