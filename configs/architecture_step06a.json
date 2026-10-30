@@ -1,0 +1,40 @@
+{
+  "_comment": "Step 6A. Three architectures on the SAME V2-B data and splits. A is reused from Step 5, never retrained. B and C differ only in dilation, so they have identical parameter counts and the contrast isolates receptive field.",
+  "architectures": {
+    "A_step05_cnn": {
+      "_source": "reused from Step 5 (results/step_05); not retrained",
+      "conv_channels": [64, 64, 128],
+      "kernel_sizes": [11, 7, 5],
+      "dilations": [1, 1, 1],
+      "expected_receptive_field": 21
+    },
+    "B_undilated": {
+      "conv_channels": [64, 64, 128, 128],
+      "kernel_sizes": [11, 7, 5, 5],
+      "dilations": [1, 1, 1, 1],
+      "fc_hidden": 64, "dropout": 0.2, "batch_norm": true, "in_channels": 4,
+      "expected_receptive_field": 25
+    },
+    "C_dilated": {
+      "conv_channels": [64, 64, 128, 128],
+      "kernel_sizes": [11, 7, 5, 5],
+      "dilations": [1, 2, 4, 8],
+      "fc_hidden": 64, "dropout": 0.2, "batch_norm": true, "in_channels": 4,
+      "expected_receptive_field": 71
+    }
+  },
+  "_evidence_span_note": "V2-B's rule spans two 8 bp motifs separated by 10-30 bp, so up to 46 bp of evidence. Only C's 71 bp receptive field covers it.",
+  "benchmark": "v2b",
+  "lengths": [150, 300],
+  "models": ["standard", "rc_augmented"],
+  "seeds": [0, 1, 2],
+  "training": {
+    "epochs": 60, "batch_size": 64, "learning_rate": 0.001,
+    "weight_decay": 0.01, "patience": 10, "monitor": "roc_auc", "threshold": 0.5
+  },
+  "counterfactuals": {
+    "n_per_config": 60,
+    "rule": "the first N positive test records per length by ascending record_id, matching the Step 5 subset",
+    "conditions": ["intact", "disrupt_a", "disrupt_b", "disrupt_both", "bad_spacing"]
+  }
+}

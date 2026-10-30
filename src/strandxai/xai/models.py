@@ -119,7 +119,16 @@ def load_model(
                 f"checkpoint {entry.key} failed verification: {check}"
             )
     payload = torch.load(entry.path, map_location=device, weights_only=False)
-    model = build_model(CNNConfig.from_dict(payload["cnn_config"]))
+    # Checkpoints record which architecture produced them. Step 2/5 models
+    # predate the tag and are the plain CNN; Step 6A's dilated models and their
+    # undilated control carry an explicit one.
+    architecture = payload.get("architecture", "cnn_step02")
+    if architecture in ("dilated", "undilated_control"):
+        from strandxai.nn.dilated import DilatedCNNConfig, build_dilated_model
+
+        model = build_dilated_model(DilatedCNNConfig.from_dict(payload["cnn_config"]))
+    else:
+        model = build_model(CNNConfig.from_dict(payload["cnn_config"]))
     model.load_state_dict(payload["state_dict"])
     model.to(device)
     model.eval()

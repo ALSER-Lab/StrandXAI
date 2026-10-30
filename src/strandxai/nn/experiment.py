@@ -108,6 +108,8 @@ def run_single(
     checkpoint_dir: Path | None,
     *,
     verbose: bool = True,
+    model_factory=None,
+    architecture: str = "cnn_step02",
 ) -> RunResult:
     """Train and evaluate one (length, model, seed) combination."""
     rc_augment = model_name == MODEL_B
@@ -126,7 +128,10 @@ def run_single(
             f"[step02] {length}bp  {MODEL_LABELS[model_name]}  seed {seed}",
             flush=True,
         )
-    outcome = train_model(loaders, cnn_config, config, device, verbose=verbose)
+    outcome = train_model(
+        loaders, cnn_config, config, device, verbose=verbose,
+        model_factory=model_factory,
+    )
     model = outcome["model"]
 
     forward, reverse, labels, record_ids = split_tensors(records, length)
@@ -143,6 +148,7 @@ def run_single(
             {
                 "state_dict": outcome["state_dict"],
                 "cnn_config": cnn_config.to_dict(),
+                "architecture": architecture,
                 "train_config": config.to_dict(),
                 "length": length,
                 "model": model_name,
@@ -238,6 +244,8 @@ def run_experiment(
     device_name: str = "auto",
     checkpoint_dir: Path | None = None,
     verbose: bool = True,
+    model_factory=None,
+    architecture: str = "cnn_step02",
 ) -> dict[str, Any]:
     """Run the full Step 2 grid and return everything needed for the report."""
     device = resolve_device(device_name)
@@ -261,6 +269,8 @@ def run_experiment(
             train_config,
             device,
             checkpoint_dir,
+            model_factory=model_factory,
+            architecture=architecture,
             verbose=verbose,
         )
         for length in lengths
@@ -278,6 +288,7 @@ def run_experiment(
             "models": list(models),
             "seeds": list(seeds),
             "cnn": cnn_config.to_dict(),
+            "architecture": architecture,
             "training": train_config.to_dict(),
         },
         "_result_objects": results,

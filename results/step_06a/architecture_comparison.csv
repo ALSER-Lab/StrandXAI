@@ -1,0 +1,3 @@
+architecture,receptive_field_bp,n_parameters,training_seconds,peak_gpu_memory_mb,runtime_seconds,evidence_span_bp,covers_evidence_span
+B_undilated,25,163841,70.9,150.1,363.4,46,False
+C_dilated,71,163841,505.5,149.4,1320.8,46,True

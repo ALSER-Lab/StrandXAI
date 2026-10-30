@@ -106,6 +106,7 @@ def train_model(
     device: torch.device,
     *,
     verbose: bool = True,
+    model_factory=None,
 ) -> dict[str, Any]:
     """Train one model and return its best weights plus the training history.
 
@@ -113,7 +114,7 @@ def train_model(
     never read here.
     """
     set_seed(train_config.seed)
-    model = DNACNN(cnn_config).to(device)
+    model = (model_factory(cnn_config) if model_factory else DNACNN(cnn_config)).to(device)
     criterion = nn.BCEWithLogitsLoss()
     optimizer = torch.optim.AdamW(
         model.parameters(),

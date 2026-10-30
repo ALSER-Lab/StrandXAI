@@ -52,11 +52,15 @@ def cmd_generate(args: argparse.Namespace) -> int:
         # / validation_report), so every downstream loader works unchanged.
         write_dataset(records, out_dir, metadata, summary, validation)
 
+        # The manifest cannot contain its own digest, so it is excluded rather
+        # than written as an entry that can never verify.
+        checksums_path = out_dir / "checksums.json"
         digests = {
             p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted(out_dir.iterdir()) if p.is_file()
+            for p in sorted(out_dir.iterdir())
+            if p.is_file() and p != checksums_path
         }
-        write_json(digests, out_dir / "checksums.json")
+        write_json(digests, checksums_path)
 
         status = "PASS" if validation["all_passed"] else "FAIL"
         print(f"[v2] {config.dataset_version}: {len(records)} records -> {out_dir}")
