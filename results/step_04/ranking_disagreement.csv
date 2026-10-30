@@ -1,0 +1,11 @@
+evaluator_a,evaluator_b,n_methods,spearman,kendall_tau_b,pairwise_reversal_rate,n_reversals,n_comparable_pairs
+all_a,composition_matched,9,0.8,0.6666666666666666,0.16666666666666666,6,36
+all_a,random_substitution,9,0.7166666666666667,0.6111111111111112,0.19444444444444445,7,36
+all_a,zero_mask,9,0.9833333333333333,0.9444444444444444,0.027777777777777776,1,36
+composition_matched,random_substitution,9,0.8166666666666667,0.7222222222222222,0.1388888888888889,5,36
+composition_matched,zero_mask,9,0.75,0.6111111111111112,0.19444444444444445,7,36
+random_substitution,zero_mask,9,0.7666666666666667,0.6666666666666666,0.16666666666666666,6,36
+ground_truth_localization,all_a,6,-0.14285714285714285,nan,nan,-1,-1
+ground_truth_localization,composition_matched,6,0.5428571428571428,nan,nan,-1,-1
+ground_truth_localization,random_substitution,6,0.4857142857142857,nan,nan,-1,-1
+ground_truth_localization,zero_mask,6,-0.08571428571428572,nan,nan,-1,-1

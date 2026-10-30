@@ -1,0 +1,303 @@
+{
+  "step": 4,
+  "config": {
+    "_comment": "Step 4 configuration. All analysis choices are fixed here before any result is inspected.",
+    "top_k": 8,
+    "motif_width": 8,
+    "batch_size": 512,
+    "perturbation_seed": 20260104,
+    "normalisation_floor": 1e-06,
+    "curve_operators": [
+      "random_substitution",
+      "composition_matched",
+      "all_a",
+      "zero_mask"
+    ],
+    "targeted_operator": "matched_negative",
+    "methods": [
+      "input_x_gradient",
+      "saliency_l2",
+      "integrated_gradients_zero",
+      "integrated_gradients_uniform",
+      "deeplift_zero",
+      "in_silico_mutagenesis"
+    ],
+    "_methods_note": "saliency_signed is omitted: Step 3 established it is analytically identical to input_x_gradient under the observed-channel projection on one-hot input, so including both would double-count one measurement.",
+    "controls": [
+      "random",
+      "reversed",
+      "oracle_motif"
+    ],
+    "control_seed": 4242,
+    "primary_response": "logit",
+    "subset": {
+      "size": 60,
+      "rule": "the exact 60-positive-per-length subset used for in silico mutagenesis in Step 3, i.e. the first 60 positive test records per length by ascending record_id"
+    },
+    "threshold_quantiles": [
+      0.0,
+      0.5,
+      0.75,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "bootstrap": {
+      "n_resamples": 2000,
+      "seed": 99,
+      "confidence": 0.95
+    },
+    "negatives": {
+      "evaluate": true,
+      "size": 30,
+      "note": "Analysed separately. The positive-class logit is still the response, but a negative has no motif, so localization-referenced quantities are undefined for it."
+    }
+  },
+  "environment": {
+    "python": "3.12.12",
+    "torch": "2.10.0+rocm7.1",
+    "numpy": "2.4.3",
+    "device": "cuda",
+    "hostname": "k006-004-v7.hpcfund",
+    "slurm_job_id": "486836",
+    "slurm_partition": "mi2101x",
+    "rocm_blas_workaround": {
+      "disabled": false,
+      "addmm_env": "1",
+      "preferred_blas": "hipblas",
+      "env_applied": true,
+      "backend_applied": true
+    },
+    "gpu_name": "AMD Instinct MI210"
+  },
+  "operators": {
+    "random_substitution": {
+      "name": "random_substitution",
+      "description": "Each position replaced by one of the three other bases, uniformly.",
+      "valid_dna": true,
+      "in_distribution": false,
+      "needs_pair": false
+    },
+    "composition_matched": {
+      "name": "composition_matched",
+      "description": "Replacement sampled from the sequence's own base frequencies.",
+      "valid_dna": true,
+      "in_distribution": true,
+      "needs_pair": false
+    },
+    "all_a": {
+      "name": "all_a",
+      "description": "Every perturbed position set to A. Deliberately simplistic control.",
+      "valid_dna": true,
+      "in_distribution": false,
+      "needs_pair": false
+    },
+    "zero_mask": {
+      "name": "zero_mask",
+      "description": "One-hot vector set to zeros. Not a nucleotide; numerical control.",
+      "valid_dna": false,
+      "in_distribution": false,
+      "needs_pair": false
+    },
+    "matched_negative": {
+      "name": "matched_negative",
+      "description": "Positions taken from the Step 1 composition-matched negative partner.",
+      "valid_dna": true,
+      "in_distribution": true,
+      "needs_pair": true
+    }
+  },
+  "schedule_by_length": {
+    "150": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      16,
+      32,
+      38,
+      75,
+      150
+    ],
+    "300": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      16,
+      32,
+      75,
+      150,
+      300
+    ]
+  },
+  "checkpoint_verification_passed": true,
+  "step03_array_verification_passed": true,
+  "curve_array": {
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_04/curves.npz",
+    "bytes": 3884701,
+    "sha256": "ba077f08a9debc99c9cc0436d27062766b597321102bab64d1ae8eac0f63aba2"
+  },
+  "n_faithfulness_rows": 37440,
+  "n_positive_rows": 25920,
+  "n_intervention_rows": 720,
+  "rankings_by_operator": {
+    "all_a": {
+      "deeplift_zero": 6.0,
+      "in_silico_mutagenesis": 2.0,
+      "input_x_gradient": 4.0,
+      "integrated_gradients_uniform": 5.0,
+      "integrated_gradients_zero": 7.0,
+      "oracle_motif": 1.0,
+      "random": 8.0,
+      "reversed": 9.0,
+      "saliency_l2": 3.0
+    },
+    "composition_matched": {
+      "deeplift_zero": 6.0,
+      "in_silico_mutagenesis": 2.0,
+      "input_x_gradient": 4.0,
+      "integrated_gradients_uniform": 3.0,
+      "integrated_gradients_zero": 5.0,
+      "oracle_motif": 1.0,
+      "random": 8.0,
+      "reversed": 9.0,
+      "saliency_l2": 7.0
+    },
+    "random_substitution": {
+      "deeplift_zero": 2.0,
+      "in_silico_mutagenesis": 3.0,
+      "input_x_gradient": 4.0,
+      "integrated_gradients_uniform": 5.0,
+      "integrated_gradients_zero": 6.0,
+      "oracle_motif": 1.0,
+      "random": 8.0,
+      "reversed": 9.0,
+      "saliency_l2": 7.0
+    },
+    "zero_mask": {
+      "deeplift_zero": 5.0,
+      "in_silico_mutagenesis": 2.0,
+      "input_x_gradient": 4.0,
+      "integrated_gradients_uniform": 6.0,
+      "integrated_gradients_zero": 7.0,
+      "oracle_motif": 1.0,
+      "random": 8.0,
+      "reversed": 9.0,
+      "saliency_l2": 3.0
+    }
+  },
+  "ranking_disagreement": [
+    {
+      "evaluator_a": "all_a",
+      "evaluator_b": "composition_matched",
+      "n_methods": 9,
+      "spearman": 0.8,
+      "kendall_tau_b": 0.6666666666666666,
+      "pairwise_reversal_rate": 0.16666666666666666,
+      "n_reversals": 6,
+      "n_comparable_pairs": 36
+    },
+    {
+      "evaluator_a": "all_a",
+      "evaluator_b": "random_substitution",
+      "n_methods": 9,
+      "spearman": 0.7166666666666667,
+      "kendall_tau_b": 0.6111111111111112,
+      "pairwise_reversal_rate": 0.19444444444444445,
+      "n_reversals": 7,
+      "n_comparable_pairs": 36
+    },
+    {
+      "evaluator_a": "all_a",
+      "evaluator_b": "zero_mask",
+      "n_methods": 9,
+      "spearman": 0.9833333333333333,
+      "kendall_tau_b": 0.9444444444444444,
+      "pairwise_reversal_rate": 0.027777777777777776,
+      "n_reversals": 1,
+      "n_comparable_pairs": 36
+    },
+    {
+      "evaluator_a": "composition_matched",
+      "evaluator_b": "random_substitution",
+      "n_methods": 9,
+      "spearman": 0.8166666666666667,
+      "kendall_tau_b": 0.7222222222222222,
+      "pairwise_reversal_rate": 0.1388888888888889,
+      "n_reversals": 5,
+      "n_comparable_pairs": 36
+    },
+    {
+      "evaluator_a": "composition_matched",
+      "evaluator_b": "zero_mask",
+      "n_methods": 9,
+      "spearman": 0.75,
+      "kendall_tau_b": 0.6111111111111112,
+      "pairwise_reversal_rate": 0.19444444444444445,
+      "n_reversals": 7,
+      "n_comparable_pairs": 36
+    },
+    {
+      "evaluator_a": "random_substitution",
+      "evaluator_b": "zero_mask",
+      "n_methods": 9,
+      "spearman": 0.7666666666666667,
+      "kendall_tau_b": 0.6666666666666666,
+      "pairwise_reversal_rate": 0.16666666666666666,
+      "n_reversals": 6,
+      "n_comparable_pairs": 36
+    },
+    {
+      "evaluator_a": "ground_truth_localization",
+      "evaluator_b": "all_a",
+      "n_methods": 6,
+      "spearman": -0.14285714285714285,
+      "kendall_tau_b": NaN,
+      "pairwise_reversal_rate": NaN,
+      "n_reversals": -1,
+      "n_comparable_pairs": -1
+    },
+    {
+      "evaluator_a": "ground_truth_localization",
+      "evaluator_b": "composition_matched",
+      "n_methods": 6,
+      "spearman": 0.5428571428571428,
+      "kendall_tau_b": NaN,
+      "pairwise_reversal_rate": NaN,
+      "n_reversals": -1,
+      "n_comparable_pairs": -1
+    },
+    {
+      "evaluator_a": "ground_truth_localization",
+      "evaluator_b": "random_substitution",
+      "n_methods": 6,
+      "spearman": 0.4857142857142857,
+      "kendall_tau_b": NaN,
+      "pairwise_reversal_rate": NaN,
+      "n_reversals": -1,
+      "n_comparable_pairs": -1
+    },
+    {
+      "evaluator_a": "ground_truth_localization",
+      "evaluator_b": "zero_mask",
+      "n_methods": 6,
+      "spearman": -0.08571428571428572,
+      "kendall_tau_b": NaN,
+      "pairwise_reversal_rate": NaN,
+      "n_reversals": -1,
+      "n_comparable_pairs": -1
+    }
+  ],
+  "runtime_seconds": 56.9
+}
