@@ -37,6 +37,12 @@ module load pytorch/2.10.0
 source "$WORK/venvs/strandxai/bin/activate"
 cd "$REPO"
 
+# The module's hipBLASLt gfx90a kernels cannot be mapped by the HIP runtime, so
+# every GEMM would abort with hipErrorFileNotFound. strandxai.nn sets this on
+# import as well; exporting it here keeps the job log self-documenting.
+# See src/strandxai/nn/rocm_compat.py.
+export DISABLE_ADDMM_CUDA_LT=1
+
 echo "--- GPU ---"
 rocm-smi --showproductname 2>/dev/null | head -20 || echo "rocm-smi unavailable"
 python - <<'PY'

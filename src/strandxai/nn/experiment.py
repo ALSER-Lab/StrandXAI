@@ -27,6 +27,7 @@ from strandxai.nn.dataset import (
     split_tensors,
     validate_splits,
 )
+from strandxai.nn.rocm_compat import workaround_state
 from strandxai.nn.metrics import (
     aggregate,
     classification_metrics,
@@ -67,6 +68,7 @@ def environment_info(device: torch.device) -> dict[str, Any]:
         "slurm_partition": os.environ.get("SLURM_JOB_PARTITION"),
         "hip_version": getattr(torch.version, "hip", None),
         "cuda_version": getattr(torch.version, "cuda", None),
+        "rocm_blas_workaround": workaround_state(),
     }
     if device.type == "cuda" and torch.cuda.is_available():
         info["gpu_name"] = torch.cuda.get_device_name(0)

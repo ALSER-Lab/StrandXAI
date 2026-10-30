@@ -4,6 +4,12 @@ Kept in its own subpackage so that ``strandxai.data`` â€” the Step 1 benchmark â
 stays importable without PyTorch installed.
 """
 
+# Must run before anything imports torch: the cluster's pytorch/2.10.0 ships
+# unmappable hipBLASLt gfx90a kernels, and the addmm switch is read on first use.
+from strandxai.nn.rocm_compat import apply_env_workaround, configure_blas_backend
+
+apply_env_workaround()
+
 from strandxai.nn.cnn import CNNConfig, DNACNN, build_model
 from strandxai.nn.dataset import (
     OneHotSequenceDataset,
@@ -19,6 +25,8 @@ from strandxai.nn.metrics import (
     roc_auc,
 )
 
+configure_blas_backend()
+
 __all__ = [
     "CNNConfig",
     "DNACNN",
@@ -26,6 +34,7 @@ __all__ = [
     "build_dataloaders",
     "build_model",
     "classification_metrics",
+    "configure_blas_backend",
     "confusion_matrix",
     "encode_one_hot",
     "load_records",

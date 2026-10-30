@@ -1,0 +1,110 @@
+[
+  {
+    "length_bp": 150,
+    "model": "standard",
+    "seed": 0,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L150_standard_seed0.pt",
+    "sha256": "eca474689c3cbedec41f9d2c061d3ceaeda9764acd5e819737c59fe8e88a0313",
+    "best_epoch": 2,
+    "n_parameters": 81537
+  },
+  {
+    "length_bp": 150,
+    "model": "standard",
+    "seed": 1,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L150_standard_seed1.pt",
+    "sha256": "e172800df75c18a003583667ceda773e33450bd934cd3cd2b54ef1d932bb8464",
+    "best_epoch": 3,
+    "n_parameters": 81537
+  },
+  {
+    "length_bp": 150,
+    "model": "standard",
+    "seed": 2,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L150_standard_seed2.pt",
+    "sha256": "5fca7fb49ef19ec5fd0d9de8e6cce6aea4f514e2ce7f53de0e0ad04b7907776a",
+    "best_epoch": 3,
+    "n_parameters": 81537
+  },
+  {
+    "length_bp": 150,
+    "model": "rc_augmented",
+    "seed": 0,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L150_rc_augmented_seed0.pt",
+    "sha256": "da27f65f8c1c3671444f83220955051f867e11bbcede9186bfec2295e23d454f",
+    "best_epoch": 3,
+    "n_parameters": 81537
+  },
+  {
+    "length_bp": 150,
+    "model": "rc_augmented",
+    "seed": 1,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L150_rc_augmented_seed1.pt",
+    "sha256": "d0611032c8a74690be328fdc7301a2a859205c9adf26da201977373f0cfc6e68",
+    "best_epoch": 3,
+    "n_parameters": 81537
+  },
+  {
+    "length_bp": 150,
+    "model": "rc_augmented",
+    "seed": 2,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L150_rc_augmented_seed2.pt",
+    "sha256": "2b62f09c1dd1127ce9bea1e376f7d7e076f2d52109bfd344eb90772753ebabd3",
+    "best_epoch": 3,
+    "n_parameters": 81537
+  },
+  {
+    "length_bp": 300,
+    "model": "standard",
+    "seed": 0,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L300_standard_seed0.pt",
+    "sha256": "aa2310bb4210b728a9683e26e6b32c21e08d668bc6aa40f1613f6a060e5ee24a",
+    "best_epoch": 5,
+    "n_parameters": 81537
+  },
+  {
+    "length_bp": 300,
+    "model": "standard",
+    "seed": 1,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L300_standard_seed1.pt",
+    "sha256": "eb59b186dd812f4e300701cce36d131a9a78f381f1b65b91b058f4e0c4f20888",
+    "best_epoch": 3,
+    "n_parameters": 81537
+  },
+  {
+    "length_bp": 300,
+    "model": "standard",
+    "seed": 2,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L300_standard_seed2.pt",
+    "sha256": "1434a8e295c0aaeed52a21b62cbaab017b1e999dee9e50e37341c0ba61b883e4",
+    "best_epoch": 4,
+    "n_parameters": 81537
+  },
+  {
+    "length_bp": 300,
+    "model": "rc_augmented",
+    "seed": 0,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L300_rc_augmented_seed0.pt",
+    "sha256": "8c56646aa74f7ca389a3422d76c38606c648521e0183e6bbeeef0e1077e13eb4",
+    "best_epoch": 3,
+    "n_parameters": 81537
+  },
+  {
+    "length_bp": 300,
+    "model": "rc_augmented",
+    "seed": 1,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L300_rc_augmented_seed1.pt",
+    "sha256": "267095e1c93cc3cb5f59002b6e6f79576e7170197d083f5ddcd3a7bcb62486eb",
+    "best_epoch": 3,
+    "n_parameters": 81537
+  },
+  {
+    "length_bp": 300,
+    "model": "rc_augmented",
+    "seed": 2,
+    "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_02/checkpoints/L300_rc_augmented_seed2.pt",
+    "sha256": "7903f9b055bdde3a5af0ae3804031089d500f635731fd13881c4ecf5594efc11",
+    "best_epoch": 4,
+    "n_parameters": 81537
+  }
+]
