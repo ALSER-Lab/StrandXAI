@@ -9,7 +9,7 @@ biologically meaningful and artificial DNA sequence transformations?
 | 1 | Synthetic DNA benchmark with known motif positions | **Complete** |
 | 2 | CNN baselines (standard vs. RC-augmented) + RC prediction consistency | **Complete** |
 | 3 | XAI attribution methods on the trained CNNs | **Complete** |
-| 4 | Faithfulness metrics under perturbation baselines | Not started |
+| 4 | Faithfulness metrics under perturbation baselines | **Complete** |
 | 5 | Genomic foundation models | Not started |
 | 6 | Real-data validation | Not started |
 
@@ -85,11 +85,35 @@ re-initialised attributions correlate −0.015 to +0.031.
 No faithfulness claim is made — that is Step 4.
 → [report](../reports/step_03_xai_attribution.md)
 
-## Step 4 — Metric bias experiments (Not started)
+## Step 4 — Metric bias experiments (Complete)
 
-The core experiment: strand consistency of faithfulness scores, baseline
-sensitivity, composition confounding, and ground-truth-versus-faithfulness
-divergence. See `docs/experiment_protocol.md` §1 for hypotheses H1–H4.
+Commit `87bfbee`, job `486836` on `mi2101x` (1x MI210, 2 min). Five
+perturbation operators over the 12 frozen CNNs and Step 3's stored
+attributions: 37,440 faithfulness rows, 720 controlled interventions.
+
+**The operator changes the ranking; the strand does not.** Changing only the
+perturbation operator reverses up to 19.4 % of method pairs, with
+`deeplift_zero` and `saliency_l2` each swinging 4 of 9 ranks — while the
+oracle, random and reversed controls never move. Across orientations the
+ranking is identical, so strand changes the noise, not the ordering.
+
+**Out-of-distribution operators destroy the link to ground truth.** Spearman
+between faithfulness ranking and Step 3's localization ranking is +0.54
+(composition-matched) and +0.49 (random substitution) but −0.09 (zero-mask)
+and −0.14 (all-A). The operators measurably are out of distribution: all-A
+shifts composition L1 by 1.50, zero-mask is not DNA at all, and random
+substitution creates a spurious motif in 0.46 % of sequences.
+
+**The caveat that constrains the claim.** 95 % paired-bootstrap CIs for all six
+real methods overlap each other and the oracle; only random and reversed
+separate. The evaluator separates good explanations from bad ones reliably and
+cannot order good ones among themselves — so the 4-rank swings are a reordering
+of statistically indistinguishable scores.
+
+Controlled intervention: replacing the planted motif with its exactly
+composition-neutral matched negative drops the logit 7.44 ± 2.79 and flips
+94.3 % of positives.
+→ [report](../reports/step_04_faithfulness_bias.md)
 
 ## Step 5 — Foundation models (Not started)
 

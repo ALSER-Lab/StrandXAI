@@ -1,10 +1,9 @@
 # StrandXAI — Experiment Protocol
 
-**Status:** Steps 1–3 complete — benchmark built (Step 1), CNN baselines
-trained (Step 2), attribution methods implemented and evaluated for
-ground-truth localization and strand consistency (Step 3). No *faithfulness*
-metric has been computed yet; that is Step 4, and it is the one this protocol
-puts under suspicion.
+**Status:** Steps 1–4 complete — benchmark built (Step 1), CNN baselines
+trained (Step 2), attribution methods evaluated for ground-truth localization
+and strand consistency (Step 3), and perturbation-based faithfulness metrics
+measured under five operators (Step 4).
 
 StrandXAI asks whether the *evaluation* of genomic explanations is itself biased
 by the sequence perturbations those evaluations rely on. Almost every
@@ -178,12 +177,13 @@ Enforced and verified:
 
 ## 7. Downstream evaluation metrics
 
-**Status.** The ground-truth agreement metrics and the strand-consistency probe
-below were implemented in Step 3 (`src/strandxai/xai/`, commit `5bd2858`); see
-[`reports/step_03_xai_attribution.md`](../reports/step_03_xai_attribution.md).
-The model-faithfulness metrics and the remaining probes are still planned, for
-Step 4. Recorded here so the benchmark's fields are understood as the inputs
-they were designed to be.
+**Status.** Ground-truth agreement and the strand-consistency probe were
+implemented in Step 3 (`src/strandxai/xai/`, commit `5bd2858`). The
+model-faithfulness metrics and the baseline-sensitivity probe were implemented
+in Step 4 (`src/strandxai/faithfulness/`, commit `87bfbee`); see
+[`reports/step_04_faithfulness_bias.md`](../reports/step_04_faithfulness_bias.md).
+The composition-control probe (matched vs deliberately unmatched benchmark)
+remains unimplemented.
 
 **Explanation methods to compare:** saliency (input × gradient), integrated
 gradients (across baselines), DeepLIFT/DeepSHAP, occlusion, *in silico*
@@ -211,6 +211,15 @@ insertion curves, comprehensiveness and sufficiency, occlusion correlation —
 each computed under several perturbation baselines (all-N, uniform-random base,
 dinucleotide shuffle, matched-negative substitution).
 
+*Implemented in Step 4:* deletion and insertion AUC (raw and normalised by each
+operator's own dynamic range), mean drop over the first eight positions,
+comprehensiveness, and sufficiency against an explicitly named reference input.
+Operators: random substitution, composition-matched substitution, all-A,
+zero-masking, and matched-negative motif replacement. Dinucleotide shuffle was
+not implemented. Two cautions Step 4 established: raw AUCs are **not**
+comparable across operators, because each drives the sequence to a different
+endpoint; and sufficiency is undefined without naming its reference input.
+
 **Consistency probes** (the actual experiment):
 
 - *Strand consistency:* the same metric on `sequence` versus `rc_sequence`,
@@ -224,11 +233,20 @@ dinucleotide shuffle, matched-negative substitution).
   Step 4 should report both families.
 - *Baseline sensitivity:* rank correlation of explanation-method orderings
   across perturbation baselines. Instability is the H2 signal.
+  **Measured in Step 4.** Rank correlation between operators is 0.72–0.98 with
+  up to 19.4 % of method pairs reversing, and agreement with ground-truth
+  localization inverts in sign between DNA-preserving and out-of-distribution
+  operators. The constraint on reading this as bias: all real methods'
+  bootstrap CIs overlap, so the reordering is of statistically
+  indistinguishable scores (Step 4 §11, §13).
 - *Composition control:* the same analysis on this matched benchmark versus a
   deliberately unmatched variant. The gap is the H3 signal.
 - *Ground-truth versus faithfulness divergence:* correlation between
   mask-agreement and model-faithfulness scores. Low correlation is the H4
-  signal.
+  signal. **Measured in Step 4**, and it is operator-dependent: Spearman +0.54
+  (composition-matched) and +0.49 (random substitution) versus −0.09
+  (zero-mask) and −0.14 (all-A). The divergence is therefore a property of the
+  operator as much as of the explanation.
 
 ## 8. The label-generating motif is not what the model learns
 
