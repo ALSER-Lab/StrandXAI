@@ -7,7 +7,7 @@ biologically meaningful and artificial DNA sequence transformations?
 | Step | Scope | Status |
 |---|---|---|
 | 1 | Synthetic DNA benchmark with known motif positions | **Complete** |
-| 2 | CNN baselines (standard vs. RC-augmented) + RC prediction consistency | **In progress** |
+| 2 | CNN baselines (standard vs. RC-augmented) + RC prediction consistency | **Complete** |
 | 3 | XAI attribution methods on the trained CNNs | Not started |
 | 4 | Faithfulness metrics under perturbation baselines | Not started |
 | 5 | Genomic foundation models | Not started |
@@ -21,7 +21,7 @@ composition-matched negatives; precomputed reverse-complement pairs with
 verified coordinate mapping. 50/50 pytest tests, 9/9 dataset validation checks.
 → [report](../reports/step_01_dataset_setup.md)
 
-## Step 2 — CNN baseline (In progress)
+## Step 2 — CNN baseline (Complete)
 
 Train a lightweight 1D CNN whose behaviour can later be interrogated by XAI.
 Two configurations, identical architecture and splits:
@@ -36,6 +36,26 @@ reverse-complement **prediction** consistency (agreement rate, probability
 difference, flip fraction).
 
 No XAI methods and no foundation models at this step.
+
+Commit `3d65b2f`, job `486758` on `mi2101x` (1x MI210, 1 m 23 s). All 12 runs
+converged in ~13 epochs; ROC-AUC ≥ 0.9977 everywhere and recall exactly 1.000
+in all 24 evaluations, so every error is a false positive.
+
+RC augmentation produced **no detectable change** in reverse-complement
+prediction consistency — the standard model was marginally higher at both
+lengths, within seed noise. Expected on a benchmark whose labels are already
+strand-symmetric, and it makes Models A and B a controlled pair for Step 3:
+indistinguishable as classifiers, so any divergence in their explanations
+cannot be blamed on accuracy.
+
+Carried into Step 3: prediction agreement is 96–99 %, but per-sequence
+probability shifts under reverse complement reach 0.37–0.57. Decisions look
+strand-stable while scores are not, and faithfulness metrics are computed from
+the scores.
+
+Running on the cluster first required working around broken hipBLASLt gfx90a
+kernels in the `pytorch/2.10.0` module — see the report §5 and
+`src/strandxai/nn/rocm_compat.py`.
 → [report](../reports/step_02_cnn_baseline.md)
 
 ## Step 3 — Attribution methods (Not started)

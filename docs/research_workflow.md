@@ -68,3 +68,21 @@ Every completed research step ships all of:
 - Checkpoints, datasets and logs go to `$WORK`; `$HOME` is a 24 GB quota for
   code.
 - Acknowledge AMD support in any publication arising from this work.
+
+### Known module defect: hipBLASLt on gfx90a
+
+`pytorch/2.10.0` ships hipBLASLt gfx90a code objects the HIP runtime cannot
+map, with no `xnack±` variants to fall back on, so **every GEMM fails with
+`hipErrorFileNotFound`** on MI210 while convolutions succeed. `strandxai.nn`
+applies the workaround on import; see `src/strandxai/nn/rocm_compat.py`.
+
+Two switches are required and neither is sufficient alone —
+`DISABLE_ADDMM_CUDA_LT=1` for the fused `addmm` path and
+`preferred_blas_library("hipblas")` for plain GEMM. Note that
+`DISABLE_ADDMM_HIP_LT` and `TORCH_BLAS_PREFER_HIPBLASLT` are **silently
+ignored** by this build; neither string appears in `libtorch_hip.so`.
+
+Every run records whether the workaround was active, under
+`environment.rocm_blas_workaround`. If a future module fixes this, set
+`STRANDXAI_SKIP_ROCM_COMPAT=1` to bypass it. When a run crashes in a GEMM,
+check this before suspecting the model code.
