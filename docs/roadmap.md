@@ -8,7 +8,7 @@ biologically meaningful and artificial DNA sequence transformations?
 |---|---|---|
 | 1 | Synthetic DNA benchmark with known motif positions | **Complete** |
 | 2 | CNN baselines (standard vs. RC-augmented) + RC prediction consistency | **Complete** |
-| 3 | XAI attribution methods on the trained CNNs | Not started |
+| 3 | XAI attribution methods on the trained CNNs | **Complete** |
 | 4 | Faithfulness metrics under perturbation baselines | Not started |
 | 5 | Genomic foundation models | Not started |
 | 6 | Real-data validation | Not started |
@@ -58,14 +58,32 @@ kernels in the `pytorch/2.10.0` module — see the report §5 and
 `src/strandxai/nn/rocm_compat.py`.
 → [report](../reports/step_02_cnn_baseline.md)
 
-## Step 3 — Attribution methods (Not started)
+## Step 3 — Attribution methods (Complete)
 
-Saliency / input×gradient, integrated gradients across baselines,
-DeepLIFT/DeepSHAP, occlusion, *in silico* mutagenesis. Two metric families kept
-deliberately separate:
+Commit `5bd2858`, job `486781` on `mi2101x` (1x MI210, 3 m 24 s). Seven
+attribution variants over the 12 frozen Step 2 checkpoints: saliency (signed
+and channel-L2), input×gradient, Integrated Gradients against zero and uniform
+baselines, DeepLIFT (Captum), and in silico mutagenesis. 23,040 localization
+rows, 22,320 consistency rows, both orientations.
 
-- **Ground-truth agreement** against the known motif masks from Step 1.
-- **Model faithfulness** (deletion/insertion, comprehensiveness, sufficiency).
+**Every method finds the motif.** Precision@8 is 0.95–1.00 against a random
+baseline of 0.053 (150 bp) / 0.027 (300 bp); mutagenesis reaches 1.000 and puts
+74–79 % of attribution mass inside 8 positions.
+
+**The headline is a metric artifact, not a method ranking.** Mutagenesis has
+top-8 overlap 0.9993–1.0000 and cosine 0.985 across strands — perfect agreement
+on the positions that matter — yet the *lowest* whole-map Spearman (0.166).
+Whole-map rank correlation is dominated by the ~292 background positions whose
+ordering is numerical noise. Two metrics rank mutagenesis first, one ranks it
+last, with nothing but the summary statistic changing.
+
+**Explanation disagreement does not track prediction shift.** Spearman is flat
+(0.246–0.259) across strata whose mean |Δp| differs 55-fold; the sequence-level
+correlation is 0.033. Parameter-randomization sanity check passes: trained vs
+re-initialised attributions correlate −0.015 to +0.031.
+
+No faithfulness claim is made — that is Step 4.
+→ [report](../reports/step_03_xai_attribution.md)
 
 ## Step 4 — Metric bias experiments (Not started)
 

@@ -1,7 +1,10 @@
 # StrandXAI — Experiment Protocol
 
-**Status:** Step 1 (benchmark construction) complete. No models trained, no XAI
-methods implemented yet.
+**Status:** Steps 1–3 complete — benchmark built (Step 1), CNN baselines
+trained (Step 2), attribution methods implemented and evaluated for
+ground-truth localization and strand consistency (Step 3). No *faithfulness*
+metric has been computed yet; that is Step 4, and it is the one this protocol
+puts under suspicion.
 
 StrandXAI asks whether the *evaluation* of genomic explanations is itself biased
 by the sequence perturbations those evaluations rely on. Almost every
@@ -173,17 +176,35 @@ Enforced and verified:
 - Splits are 70/15/15 of pairs *within each length*, so both lengths and both
   classes are proportionally represented in every split.
 
-## 7. Planned downstream evaluation metrics
+## 7. Downstream evaluation metrics
 
-Not implemented in Step 1. Recorded here so the benchmark's fields are
-understood as the inputs they were designed to be.
+**Status.** The ground-truth agreement metrics and the strand-consistency probe
+below were implemented in Step 3 (`src/strandxai/xai/`, commit `5bd2858`); see
+[`reports/step_03_xai_attribution.md`](../reports/step_03_xai_attribution.md).
+The model-faithfulness metrics and the remaining probes are still planned, for
+Step 4. Recorded here so the benchmark's fields are understood as the inputs
+they were designed to be.
 
 **Explanation methods to compare:** saliency (input × gradient), integrated
 gradients (across baselines), DeepLIFT/DeepSHAP, occlusion, *in silico*
 mutagenesis, attention where applicable.
 
+*Implemented in Step 3:* saliency (signed and channel-L2), input × gradient,
+Integrated Gradients (zero and uniform baselines), DeepLIFT via Captum, and in
+silico mutagenesis. Note that on one-hot input the observed-channel projections
+of saliency and input × gradient are **analytically identical**, so they are
+one measurement under two names; `saliency_l2` is the distinct saliency.
+Occlusion and attention remain unimplemented (attention does not apply to this
+architecture).
+
 **Ground-truth agreement** (against §3 masks): precision/recall of the top-k
 attributed positions, AUPRC over positions, motif-span attribution fraction.
+
+*Implemented in Step 3*, with first-hit rank added and a closed-form
+random-ranking reference reported beside every metric — without it, the low
+motif prevalence (8 of 150 or 300 positions) is easy to mistake for skill.
+These are computed on **positives only**: a negative's mask is empty, so they
+are undefined there rather than zero.
 
 **Model-faithfulness metrics** (the ones under suspicion): deletion and
 insertion curves, comprehensiveness and sufficiency, occlusion correlation —
@@ -194,6 +215,13 @@ dinucleotide shuffle, matched-negative substitution).
 
 - *Strand consistency:* the same metric on `sequence` versus `rc_sequence`,
   compared after applying the coordinate map. Disagreement is the H1 signal.
+  **Measured in Step 3 for explanations** (not yet for faithfulness scores).
+  Result: explanations disagree substantially across strands, and the
+  disagreement does not track the model's own prediction shift. The caution
+  Step 3 adds is that *which* disagreement statistic is chosen can invert the
+  ranking of methods — whole-map Spearman is dominated by background positions
+  whose ordering is noise, while top-k overlap and cosine track the signal.
+  Step 4 should report both families.
 - *Baseline sensitivity:* rank correlation of explanation-method orderings
   across perturbation baselines. Instability is the H2 signal.
 - *Composition control:* the same analysis on this matched benchmark versus a
