@@ -1,0 +1,295 @@
+{
+  "v2a": {
+    "dir": "/work1/malser/ssalemghahfarokhi1/strandxai/data/v2a",
+    "generation_statistics": {
+      "per_length": {
+        "150": {
+          "max_attempts": 2,
+          "mean_attempts": 1.01,
+          "mean_hamming": 2.0,
+          "pairs": 1000
+        },
+        "300": {
+          "max_attempts": 2,
+          "mean_attempts": 1.024,
+          "mean_hamming": 2.0,
+          "pairs": 1000
+        }
+      }
+    },
+    "summary": {
+      "benchmark": "v2a",
+      "class_counts": {
+        "0": 2000,
+        "1": 2000
+      },
+      "gc_mean": 0.5000033333333334,
+      "gc_sd": 0.034588694202971386,
+      "hamming_distribution": {
+        "2": 2000
+      },
+      "lengths": [
+        150,
+        300
+      ],
+      "n_pairs": 2000,
+      "n_records": 4000,
+      "splits": {
+        "test": 600,
+        "train": 2800,
+        "val": 600
+      }
+    },
+    "validation": {
+      "all_passed": true,
+      "benchmark": "v2a",
+      "checks": [
+        {
+          "check": "sequences_valid",
+          "examples": [],
+          "n_failures": 0,
+          "n_records": 4000,
+          "passed": true
+        },
+        {
+          "check": "reverse_complement_correct",
+          "examples": [],
+          "n_failures": 0,
+          "passed": true
+        },
+        {
+          "check": "labels_match_sequence_and_are_rc_invariant",
+          "examples": [],
+          "n_failures": 0,
+          "passed": true
+        },
+        {
+          "check": "mask_coordinates",
+          "examples": [],
+          "n_failures": 0,
+          "passed": true
+        },
+        {
+          "check": "rc_mask_alignment",
+          "examples": [],
+          "n_failures": 0,
+          "passed": true
+        },
+        {
+          "check": "motif_spacing",
+          "examples": [],
+          "n_failures": 0,
+          "passed": true,
+          "skipped": "not applicable to V2-A"
+        },
+        {
+          "check": "near_miss_construction",
+          "examples": [],
+          "hamming_distribution": {
+            "2": 2000
+          },
+          "mean_hamming": 2.0,
+          "n_failures": 0,
+          "passed": true
+        },
+        {
+          "check": "matched_composition",
+          "examples": [],
+          "fraction_matched": 1.0,
+          "n_failures": 0,
+          "n_pairs": 2000,
+          "passed": true
+        },
+        {
+          "check": "pair_split_integrity",
+          "examples": [],
+          "n_failures": 0,
+          "n_pairs": 2000,
+          "passed": true
+        },
+        {
+          "check": "duplicate_and_rc_leakage",
+          "examples": [],
+          "n_failures": 0,
+          "n_unique": 4000,
+          "passed": true
+        },
+        {
+          "check": "accidental_motif_occurrences",
+          "examples": [],
+          "n_failures": 0,
+          "n_mismatched": 0,
+          "passed": true
+        },
+        {
+          "check": "class_balance",
+          "counts": {
+            "L150_y0": 1000,
+            "L150_y1": 1000,
+            "L300_y0": 1000,
+            "L300_y1": 1000
+          },
+          "examples": [],
+          "n_failures": 0,
+          "passed": true
+        }
+      ],
+      "n_checks": 12,
+      "n_passed": 12,
+      "n_records": 4000
+    }
+  },
+  "v2b": {
+    "dir": "/work1/malser/ssalemghahfarokhi1/strandxai/data/v2b",
+    "generation_statistics": {
+      "per_length": {
+        "150": {
+          "gap_mean": 20.059,
+          "max_attempts": 3,
+          "mean_attempts": 1.036,
+          "negative_kinds": {
+            "a_only": 334,
+            "b_only": 333,
+            "bad_spacing": 333
+          },
+          "pairs": 1000
+        },
+        "300": {
+          "gap_mean": 19.899,
+          "max_attempts": 3,
+          "mean_attempts": 1.059,
+          "negative_kinds": {
+            "a_only": 334,
+            "b_only": 333,
+            "bad_spacing": 333
+          },
+          "pairs": 1000
+        }
+      }
+    },
+    "summary": {
+      "benchmark": "v2b",
+      "class_counts": {
+        "0": 2000,
+        "1": 2000
+      },
+      "gap_max": 30,
+      "gap_mean": 19.979,
+      "gap_min": 10,
+      "gc_mean": 0.50011,
+      "gc_sd": 0.03406789153049149,
+      "lengths": [
+        150,
+        300
+      ],
+      "n_pairs": 2000,
+      "n_records": 4000,
+      "negative_kinds": {
+        "a_only": 668,
+        "b_only": 666,
+        "bad_spacing": 666
+      },
+      "splits": {
+        "test": 600,
+        "train": 2800,
+        "val": 600
+      }
+    },
+    "validation": {
+      "all_passed": true,
+      "benchmark": "v2b",
+      "checks": [
+        {
+          "check": "sequences_valid",
+          "examples": [],
+          "n_failures": 0,
+          "n_records": 4000,
+          "passed": true
+        },
+        {
+          "check": "reverse_complement_correct",
+          "examples": [],
+          "n_failures": 0,
+          "passed": true
+        },
+        {
+          "check": "labels_match_sequence_and_are_rc_invariant",
+          "examples": [],
+          "n_failures": 0,
+          "passed": true
+        },
+        {
+          "check": "mask_coordinates",
+          "examples": [],
+          "n_failures": 0,
+          "passed": true
+        },
+        {
+          "check": "rc_mask_alignment",
+          "examples": [],
+          "n_failures": 0,
+          "passed": true
+        },
+        {
+          "check": "motif_spacing",
+          "examples": [],
+          "gap_max": 30,
+          "gap_min": 10,
+          "n_failures": 0,
+          "passed": true
+        },
+        {
+          "check": "near_miss_construction",
+          "examples": [],
+          "n_failures": 0,
+          "passed": true,
+          "skipped": "not applicable to V2-B"
+        },
+        {
+          "check": "matched_composition",
+          "examples": [],
+          "fraction_matched": 1.0,
+          "n_failures": 0,
+          "n_pairs": 2000,
+          "passed": true
+        },
+        {
+          "check": "pair_split_integrity",
+          "examples": [],
+          "n_failures": 0,
+          "n_pairs": 2000,
+          "passed": true
+        },
+        {
+          "check": "duplicate_and_rc_leakage",
+          "examples": [],
+          "n_failures": 0,
+          "n_unique": 4000,
+          "passed": true
+        },
+        {
+          "check": "accidental_motif_occurrences",
+          "examples": [],
+          "n_failures": 0,
+          "n_mismatched": 0,
+          "passed": true
+        },
+        {
+          "check": "class_balance",
+          "counts": {
+            "L150_y0": 1000,
+            "L150_y1": 1000,
+            "L300_y0": 1000,
+            "L300_y1": 1000
+          },
+          "examples": [],
+          "n_failures": 0,
+          "passed": true
+        }
+      ],
+      "n_checks": 12,
+      "n_passed": 12,
+      "n_records": 4000
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_comment": "Step 5 benchmark v2. Two conditions, generated and reported separately. v1 is untouched.",
+  "benchmarks": [
+    {
+      "benchmark": "v2a",
+      "_description": "Hard negatives: the negative carries a two-position transposition of the motif at the same span. Hamming distance exactly 2, nucleotide multiset identical, so composition cannot separate the classes.",
+      "motif_a": "ACGTTGCA",
+      "lengths": [150, 300],
+      "n_per_length": 2000,
+      "seed": 2026,
+      "split_fractions": [0.7, 0.15, 0.15],
+      "max_attempts_per_pair": 2000
+    },
+    {
+      "benchmark": "v2b",
+      "_description": "Interacting motifs: positive iff motif A and motif B are both present with a gap inside gap_range. Negatives are A-only, B-only, or both-at-invalid-spacing in equal proportion.",
+      "motif_a": "ACGTTGCA",
+      "motif_b": "TGACCATG",
+      "gap_range": [10, 30],
+      "lengths": [150, 300],
+      "n_per_length": 2000,
+      "seed": 2026,
+      "split_fractions": [0.7, 0.15, 0.15],
+      "max_attempts_per_pair": 2000
+    }
+  ]
+}

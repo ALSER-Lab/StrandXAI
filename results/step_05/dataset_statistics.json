@@ -1,0 +1,53 @@
+{
+  "v2a": {
+    "benchmark": "v2a",
+    "class_counts": {
+      "0": 2000,
+      "1": 2000
+    },
+    "gc_mean": 0.5000033333333334,
+    "gc_sd": 0.034588694202971386,
+    "hamming_distribution": {
+      "2": 2000
+    },
+    "lengths": [
+      150,
+      300
+    ],
+    "n_pairs": 2000,
+    "n_records": 4000,
+    "splits": {
+      "test": 600,
+      "train": 2800,
+      "val": 600
+    }
+  },
+  "v2b": {
+    "benchmark": "v2b",
+    "class_counts": {
+      "0": 2000,
+      "1": 2000
+    },
+    "gap_max": 30,
+    "gap_mean": 19.979,
+    "gap_min": 10,
+    "gc_mean": 0.50011,
+    "gc_sd": 0.03406789153049149,
+    "lengths": [
+      150,
+      300
+    ],
+    "n_pairs": 2000,
+    "n_records": 4000,
+    "negative_kinds": {
+      "a_only": 668,
+      "b_only": 666,
+      "bad_spacing": 666
+    },
+    "splits": {
+      "test": 600,
+      "train": 2800,
+      "val": 600
+    }
+  }
+}

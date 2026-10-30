@@ -1,0 +1,63 @@
+{
+  "_comment": "Step 5 faithfulness. Primary operators are the two DNA-preserving ones; all-A and zero-mask are retained as out-of-distribution controls, as Step 4 recommended.",
+  "top_k": 8,
+  "motif_width": 8,
+  "batch_size": 512,
+  "perturbation_seed": 20260104,
+  "normalisation_floor": 1e-06,
+  "curve_operators": [
+    "random_substitution",
+    "composition_matched",
+    "all_a",
+    "zero_mask"
+  ],
+  "targeted_operator": "matched_negative",
+  "methods": [
+    "input_x_gradient",
+    "saliency_l2",
+    "integrated_gradients_zero",
+    "integrated_gradients_uniform",
+    "deeplift_zero",
+    "in_silico_mutagenesis"
+  ],
+  "_methods_note": "saliency_signed is omitted: Step 3 established it is analytically identical to input_x_gradient under the observed-channel projection on one-hot input, so including both would double-count one measurement.",
+  "controls": [
+    "random",
+    "reversed",
+    "oracle_motif"
+  ],
+  "control_seed": 4242,
+  "primary_response": "logit",
+  "subset": {
+    "size": 60,
+    "rule": "the exact 60-positive-per-length subset used for in silico mutagenesis in Step 3, i.e. the first 60 positive test records per length by ascending record_id"
+  },
+  "threshold_quantiles": [
+    0.0,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "bootstrap": {
+    "n_resamples": 4000,
+    "seed": 99,
+    "confidence": 0.95
+  },
+  "negatives": {
+    "evaluate": true,
+    "size": 30,
+    "note": "Analysed separately. The positive-class logit is still the response, but a negative has no motif, so localization-referenced quantities are undefined for it."
+  },
+  "primary_operators": [
+    "random_substitution",
+    "composition_matched"
+  ],
+  "ood_control_operators": [
+    "all_a",
+    "zero_mask"
+  ],
+  "quality_control_seed": 505,
+  "_statistics_note": "Step 4 compared methods by whether their individual CIs overlapped, which is the wrong test. Step 5 bootstraps the PAIRED per-sequence difference between methods, resampling sequences, so shared-sequence correlation is retained."
+}

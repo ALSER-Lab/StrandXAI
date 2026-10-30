@@ -62,9 +62,19 @@ def _step03_array_dir() -> Path:
     return base / "step_03" / "attributions"
 
 
-def _verify_step03_arrays() -> list[dict[str, Any]]:
+def _verify_step03_arrays(
+    summary_path: Path | str | None = None,
+) -> list[dict[str, Any]]:
+    """Checksum the attribution arrays an earlier step recorded.
+
+    ``summary_path`` lets a later step point at its own attribution run; the
+    default keeps Step 4 reading Step 3's, unchanged.
+    """
     summary = json.loads(
-        (REPO_ROOT / "results" / "step_03" / "experiment_summary.json").read_text()
+        Path(
+            summary_path
+            or (REPO_ROOT / "results" / "step_03" / "experiment_summary.json")
+        ).read_text()
     )
     checks = []
     for entry in summary["array_manifest"]:
@@ -165,9 +175,23 @@ def run_experiment(
     array_dir: Path | str | None = None,
     limit_models: int | None = None,
     verbose: bool = True,
+    manifest_path: Path | str | None = None,
+    attribution_dir: Path | str | None = None,
+    attribution_summary_path: Path | str | None = None,
+    data_dir: Path | str | None = None,
+    extra_maps: dict[str, dict[str, np.ndarray]] | None = None,
 ) -> dict[str, Any]:
+    """Run Experiments A-F.
+
+    The four path arguments let a later step evaluate its *own* checkpoints and
+    attribution arrays; their defaults reproduce Step 4 exactly.
+    ``extra_maps`` injects additional attribution maps keyed by checkpoint, used
+    by Step 5 to score synthetic explanations of known quality alongside the
+    real methods on identical sequences.
+    """
     device = resolve_device(device) if isinstance(device, str) else device
     array_dir = Path(array_dir or default_array_dir())
+    attribution_dir = Path(attribution_dir or _step03_array_dir())
     array_dir.mkdir(parents=True, exist_ok=True)
 
     top_k = int(config["top_k"])
@@ -178,19 +202,19 @@ def run_experiment(
     targeted = config["targeted_operator"]
     floor = float(config["normalisation_floor"])
 
-    checkpoint_checks = [verify_checkpoint(e) for e in load_manifest()]
+    checkpoint_checks = [verify_checkpoint(e) for e in load_manifest(manifest_path)]
     if not all(c["matches"] for c in checkpoint_checks):
-        raise RuntimeError("Step 2 checkpoint verification failed")
-    array_checks = _verify_step03_arrays()
+        raise RuntimeError("checkpoint verification failed")
+    array_checks = _verify_step03_arrays(attribution_summary_path)
 
-    records = load_records()
+    records = load_records(data_dir)
     test_records = {r.record_id: r for r in records if r.split == "test"}
     partners: dict[str, SequenceRecord] = {}
     for record in records:
         if record.split == "test" and record.label == 0:
             partners[record.pair_id] = record
 
-    entries = load_manifest()
+    entries = load_manifest(manifest_path)
     if limit_models:
         entries = entries[:limit_models]
 
@@ -203,7 +227,7 @@ def run_experiment(
     started = time.time()
 
     for entry in entries:
-        arrays = np.load(_step03_array_dir() / f"{entry.key}.npz", allow_pickle=True)
+        arrays = np.load(attribution_dir / f"{entry.key}.npz", allow_pickle=True)
         record_ids = [str(r) for r in arrays["record_ids"]]
         labels = arrays["labels"]
         masks = arrays["motif_mask"]
@@ -252,6 +276,20 @@ def run_experiment(
             ).items():
                 maps[name] = values
                 rc_maps[name] = values  # controls are orientation-independent by design
+            # Step 5 injects synthetic explanations of known localization
+            # quality here, so they are scored on exactly the same sequences,
+            # operators and schedule as the real methods.
+            # Contract: an injected array is aligned to the checkpoint's full
+            # record order, exactly like Step 3's stored arrays, so it indexes
+            # with the same `index` and stays paired with the real methods.
+            for name, values in (extra_maps or {}).get(entry.key, {}).items():
+                if values.shape[0] != len(record_ids):
+                    raise ValueError(
+                        f"injected map {name!r} has {values.shape[0]} rows, "
+                        f"expected {len(record_ids)} for {entry.key}"
+                    )
+                maps[name] = values[index]
+                rc_maps[name] = values[index]
 
             # Coupled replacement tables, drawn once per operator per population.
             for operator in operators:

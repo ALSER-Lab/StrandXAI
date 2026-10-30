@@ -1,0 +1,71 @@
+{
+  "_comment": "Step 5 attribution. Identical to Step 3 (configs/xai_step03.json) so localization numbers are directly comparable with v1.",
+  "top_k": 8,
+  "motif_width": 8,
+  "batch_size": 128,
+  "methods": [
+    {
+      "name": "saliency_signed",
+      "kind": "saliency",
+      "projection": "observed",
+      "scope": "all_test"
+    },
+    {
+      "name": "saliency_l2",
+      "kind": "saliency",
+      "projection": "channel_l2",
+      "scope": "all_test"
+    },
+    {
+      "name": "input_x_gradient",
+      "kind": "input_x_gradient",
+      "projection": "observed",
+      "scope": "all_test"
+    },
+    {
+      "name": "integrated_gradients_zero",
+      "kind": "integrated_gradients",
+      "baseline": "zero",
+      "steps": 64,
+      "projection": "observed",
+      "scope": "all_test"
+    },
+    {
+      "name": "integrated_gradients_uniform",
+      "kind": "integrated_gradients",
+      "baseline": "uniform",
+      "steps": 64,
+      "projection": "observed",
+      "scope": "all_test"
+    },
+    {
+      "name": "deeplift_zero",
+      "kind": "deeplift",
+      "baseline": "zero",
+      "projection": "observed",
+      "scope": "all_test",
+      "optional": true
+    },
+    {
+      "name": "in_silico_mutagenesis",
+      "kind": "in_silico_mutagenesis",
+      "projection": "non_observed_mean",
+      "scope": "positive_subset"
+    }
+  ],
+  "positive_subset": {
+    "size": 60,
+    "rule": "first N positive test records per length, ordered by ascending record_id"
+  },
+  "thresholds": {
+    "large_abs_prob_difference": 0.1,
+    "small_abs_prob_difference": 0.01,
+    "_note": "Strata for Experiment C, fixed before inspecting any result."
+  },
+  "randomization_check": {
+    "subset_size": 20,
+    "init_seed": 1234,
+    "method": "saliency_signed"
+  },
+  "_projection_note": "saliency_signed and input_x_gradient are analytically identical under the 'observed' projection on one-hot input; both are reported so the identity is visible rather than assumed. saliency_l2 is the distinct saliency measurement."
+}

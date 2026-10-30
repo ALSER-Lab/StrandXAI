@@ -58,11 +58,47 @@ def encode_one_hot(sequences: list[str], length: int) -> torch.Tensor:
     return torch.from_numpy(array)
 
 
+def expected_label(record: SequenceRecord) -> int:
+    """Re-derive a record's label from its sequence, whichever benchmark it is.
+
+    The rule lives with the data, not with the loader: ``v1`` and ``v2a`` are
+    "contains the motif on either strand", while ``v2b`` is an *interaction* —
+    both motif families present at a valid spacing. Dispatching here keeps the
+    leakage check honest across benchmarks instead of assuming one rule.
+    """
+    generation = record.generation or {}
+    if generation.get("benchmark") == "v2b":
+        from strandxai.data.synthetic_v2 import label_v2b
+
+        return label_v2b(
+            record.sequence,
+            generation["motif_a"],
+            generation["motif_b"],
+            tuple(generation["gap_range"]),
+        )
+    return label_sequence(record.sequence, generation["motif"])
+
+
+def _expected_label_rc(record: SequenceRecord) -> int:
+    """Same rule applied to the reverse complement."""
+    generation = record.generation or {}
+    if generation.get("benchmark") == "v2b":
+        from strandxai.data.synthetic_v2 import label_v2b
+
+        return label_v2b(
+            record.rc_sequence,
+            generation["motif_a"],
+            generation["motif_b"],
+            tuple(generation["gap_range"]),
+        )
+    return label_sequence(record.rc_sequence, generation["motif"])
+
+
 def validate_splits(records: list[SequenceRecord]) -> dict[str, object]:
-    """Re-check the Step 1 leakage guarantees before training on them.
+    """Re-check the dataset's leakage guarantees before training on them.
 
     Training is the point where a leak would silently inflate every number, so
-    the guarantees are re-asserted here rather than trusted from Step 1.
+    the guarantees are re-asserted here rather than trusted from generation.
     """
     splits_by_pair: dict[str, set[str]] = defaultdict(set)
     splits_by_sequence: dict[str, set[str]] = defaultdict(set)
@@ -72,11 +108,11 @@ def validate_splits(records: list[SequenceRecord]) -> dict[str, object]:
     for rec in records:
         splits_by_pair[rec.pair_id].add(rec.split)
         splits_by_sequence[rec.sequence].add(rec.split)
-        if label_sequence(rec.sequence, rec.generation["motif"]) != rec.label:
+        if expected_label(rec) != rec.label:
             label_mismatches.append(rec.record_id)
         # A reverse complement must carry the same label, or RC augmentation
         # would be training the model on wrong targets.
-        if label_sequence(rec.rc_sequence, rec.generation["motif"]) != rec.label:
+        if _expected_label_rc(rec) != rec.label:
             rc_label_mismatches.append(rec.record_id)
 
     leaked_pairs = [p for p, s in splits_by_pair.items() if len(s) > 1]
@@ -100,7 +136,7 @@ def validate_splits(records: list[SequenceRecord]) -> dict[str, object]:
         or rc_label_mismatches
     )
     if not report["passed"]:
-        raise ValueError(f"Step 1 split guarantees violated: {report}")
+        raise ValueError(f"split guarantees violated: {report}")
     return report
 
 
