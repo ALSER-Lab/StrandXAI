@@ -1,0 +1,56 @@
+{
+  "model": "InstaDeepAI/nucleotide-transformer-v2-50m-multi-species",
+  "revision": "81b29e5786726d891dbf929404ef20adca5b36f1",
+  "checks": {
+    "forward": {
+      "ok": true,
+      "detail": {
+        "logits_shape": [
+          8,
+          2
+        ],
+        "finite": true
+      }
+    },
+    "backward": {
+      "ok": true,
+      "detail": {
+        "n_param_grads": 175,
+        "all_finite": true
+      }
+    },
+    "embedding_attribution": {
+      "ok": true,
+      "detail": {
+        "embed_shape": [
+          8,
+          26,
+          512
+        ],
+        "grad_shape": [
+          8,
+          26,
+          512
+        ],
+        "finite": true,
+        "nonzero": 82.86466979980469
+      }
+    },
+    "throughput": {
+      "ok": true,
+      "detail": {
+        "sec_per_32x300bp_batch": 0.0122
+      }
+    }
+  },
+  "rocm_blas_workaround": {
+    "disabled": false,
+    "addmm_env": "1",
+    "preferred_blas": "hipblas",
+    "env_applied": true,
+    "backend_applied": true
+  },
+  "n_parameters": 53798083,
+  "peak_memory_mb": 510.5,
+  "all_passed": true
+}

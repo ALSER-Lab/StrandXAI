@@ -1,0 +1,138 @@
+{
+  "step": "6b",
+  "config": {
+    "_comment": "Step 6B. Nucleotide Transformer v2 on the SAME V2-B data and splits as Steps 5/6A. Primary contrasts are fixed here before the test set is read.",
+    "model": {
+      "model_id": "InstaDeepAI/nucleotide-transformer-v2-50m-multi-species",
+      "revision": "81b29e5786726d891dbf929404ef20adca5b36f1",
+      "license": "cc-by-nc-sa-4.0",
+      "_license_note": "Non-commercial. Compatible with this cluster's academic terms of use; do not redistribute derivatives without the ShareAlike terms.",
+      "trust_remote_code": true,
+      "_remote_code_note": "esm_config.py and modeling_esm.py were read before enabling this: torch/transformers/stdlib imports only, no exec/eval/subprocess/network/filesystem writes.",
+      "tokenizer": "non-overlapping 6-mers with single-nucleotide fallback; 150 bp -> 25 body tokens"
+    },
+    "systems": {
+      "C_nt_frozen": {
+        "mode": "frozen",
+        "_desc": "pretrained encoder frozen, linear head trained"
+      },
+      "D_nt_finetune": {
+        "mode": "finetune",
+        "_desc": "whole stack trained"
+      }
+    },
+    "benchmark": "v2b",
+    "lengths": [
+      150,
+      300
+    ],
+    "models": [
+      "standard",
+      "rc_augmented"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "training": {
+      "frozen": {
+        "epochs": 40,
+        "batch_size": 32,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "patience": 12,
+        "monitor": "roc_auc",
+        "threshold": 0.5
+      },
+      "finetune": {
+        "epochs": 40,
+        "batch_size": 32,
+        "learning_rate": 3e-05,
+        "weight_decay": 0.01,
+        "patience": 12,
+        "monitor": "roc_auc",
+        "threshold": 0.5
+      }
+    },
+    "counterfactuals": {
+      "n_per_config": 60,
+      "rule": "the first N positive test records per length by ascending record_id, identical to Steps 5 and 6A",
+      "conditions": [
+        "intact",
+        "disrupt_a",
+        "disrupt_b",
+        "disrupt_both",
+        "bad_spacing"
+      ]
+    },
+    "xai": {
+      "subset_size": 40,
+      "_subset_note": "Smaller than Step 6A's 60 because base-resolution ISM retokenizes every one of 3L mutants. Same deterministic rule, same IDs across methods and models.",
+      "token_methods": [
+        "saliency_signed",
+        "input_x_gradient",
+        "integrated_gradients_zero"
+      ],
+      "_token_note": "Gradients are taken with respect to TOKEN EMBEDDINGS, summed over the embedding dimension, then projected uniformly across each token's nucleotide span. This is token resolution, not base resolution.",
+      "base_methods": [
+        "in_silico_mutagenesis"
+      ],
+      "_base_note": "ISM edits one nucleotide and RETOKENIZES the whole sequence, so it is a genuine base-resolution probe.",
+      "integrated_gradient_steps": 32,
+      "top_k": 16
+    },
+    "faithfulness": {
+      "operators": [
+        "random_substitution",
+        "composition_matched",
+        "all_a"
+      ],
+      "_excluded_operator": "zero_mask",
+      "_exclusion_reason": "An all-zero one-hot column is not a nucleotide. Mapping it to N collapses the region from 6-mers to single-base tokens, changing the model's representation granularity rather than its content, so it is not comparable to the CNN's zero-masking and is not run.",
+      "primary_operators": [
+        "random_substitution",
+        "composition_matched"
+      ],
+      "ood_control_operators": [
+        "all_a"
+      ],
+      "top_k": 16,
+      "bootstrap": {
+        "n_resamples": 2000,
+        "seed": 606,
+        "confidence": 0.95
+      }
+    },
+    "primary_contrasts": [
+      "C_nt_frozen vs D_nt_finetune: V2-B accuracy (Q2)",
+      "D_nt_finetune vs C_dilated_cnn: invalid-spacing negative accuracy (Q1)",
+      "standard vs rc_augmented within the best NT system: RC prediction agreement (Q3)"
+    ],
+    "_multiplicity": "Three pre-specified contrasts; Bonferroni alpha = 0.05/3 = 0.0167 reported alongside nominal 95% intervals. All other comparisons are exploratory.",
+    "_budget_note": "The first full run used 10 epochs at lr 2e-5 for fine-tuning and reached chance (AUC 0.56). Its validation AUC was still RISING at the epoch cap, so that was an undertrained model, not a demonstrated limit. A pilot (job 488857) selected on VALIDATION AUC ONLY -- the test split was not read -- found lr 3e-5 for 40 epochs reaches val AUC 0.9643, breaking out of the plateau around epoch 15. Both systems were given the same 40-epoch budget for fairness. The superseded run is reported rather than hidden."
+  },
+  "primary_contrasts": [
+    "C_nt_frozen vs D_nt_finetune: V2-B accuracy (Q2)",
+    "D_nt_finetune vs C_dilated_cnn: invalid-spacing negative accuracy (Q1)",
+    "standard vs rc_augmented within the best NT system: RC prediction agreement (Q3)"
+  ],
+  "bonferroni_alpha": 0.016666666666666666,
+  "systems": [
+    "C_nt_frozen",
+    "D_nt_finetune"
+  ],
+  "n_classification_rows": 24,
+  "n_localization_rows": 3840,
+  "n_faithfulness_rows": 11520,
+  "n_checkpoints": 24,
+  "runtime_seconds": 2708.3,
+  "environment": {
+    "python": "3.12.12",
+    "torch": "2.10.0+rocm7.1",
+    "hostname": "k006-005-v6.hpcfund",
+    "gpu": "AMD Instinct MI210",
+    "transformers": "4.46.3",
+    "slurm_job_id": "488967"
+  }
+}

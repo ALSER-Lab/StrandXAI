@@ -1,0 +1,246 @@
+{
+  "C_nt_frozen": [
+    {
+      "tag": "C_nt_frozen_L150_standard_seed0",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L150_standard_seed0.pt",
+      "bytes": 1055757,
+      "sha256": "fbb14d34c04cca531aed14351b71a0f4f8c26d7b3b665138e21866ad09623904",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 34.0,
+      "peak_gpu_memory_mb": 320.6
+    },
+    {
+      "tag": "C_nt_frozen_L150_standard_seed1",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L150_standard_seed1.pt",
+      "bytes": 1055757,
+      "sha256": "93d377b24101efc43ca07f5e3db8b3dfb67adc5cb42b9acd93c8402cdd5c8731",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 10.8,
+      "peak_gpu_memory_mb": 538.2
+    },
+    {
+      "tag": "C_nt_frozen_L150_standard_seed2",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L150_standard_seed2.pt",
+      "bytes": 1055757,
+      "sha256": "38493545d6501730cfb7af2d4d421cadec3db2b132535cbea3334d0e928497b8",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 17.8,
+      "peak_gpu_memory_mb": 538.2
+    },
+    {
+      "tag": "C_nt_frozen_L150_rc_augmented_seed0",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L150_rc_augmented_seed0.pt",
+      "bytes": 1055861,
+      "sha256": "e4c7142186a1750a79b94e80800508157c5ac650936dbe7898597620ae9c7f1c",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 19.2,
+      "peak_gpu_memory_mb": 538.2
+    },
+    {
+      "tag": "C_nt_frozen_L150_rc_augmented_seed1",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L150_rc_augmented_seed1.pt",
+      "bytes": 1055861,
+      "sha256": "c72f7a498c6651066b8b097d60f217cfac8235e745f8f83a16ec9991b0e123b6",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 11.0,
+      "peak_gpu_memory_mb": 538.2
+    },
+    {
+      "tag": "C_nt_frozen_L150_rc_augmented_seed2",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L150_rc_augmented_seed2.pt",
+      "bytes": 1055861,
+      "sha256": "62c161ef3787765b0f2603bd559dadb84595303f61b3d96177484004be49f4fa",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 24.5,
+      "peak_gpu_memory_mb": 538.2
+    },
+    {
+      "tag": "C_nt_frozen_L300_standard_seed0",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L300_standard_seed0.pt",
+      "bytes": 1055757,
+      "sha256": "2b29a9d5bcb1469fdd66bc9dbd37783d0c95a5c87df23a853b3bfd28f2dca030",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 14.5,
+      "peak_gpu_memory_mb": 572.2
+    },
+    {
+      "tag": "C_nt_frozen_L300_standard_seed1",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L300_standard_seed1.pt",
+      "bytes": 1055757,
+      "sha256": "c9a25026a0c1b76e3754161e5f4e1cb82d8aede306d35db69d7e5d2a21ffe7b4",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 17.9,
+      "peak_gpu_memory_mb": 572.3
+    },
+    {
+      "tag": "C_nt_frozen_L300_standard_seed2",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L300_standard_seed2.pt",
+      "bytes": 1055757,
+      "sha256": "ce569053ad2738734f682f9dab6a0cf91e45a614f4783f9ffa6d012d0b387f57",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 12.0,
+      "peak_gpu_memory_mb": 572.3
+    },
+    {
+      "tag": "C_nt_frozen_L300_rc_augmented_seed0",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L300_rc_augmented_seed0.pt",
+      "bytes": 1055861,
+      "sha256": "609fb0b7e12d236145557b30993402eabba55b01c506feffa0e7068ec865e4f7",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 16.4,
+      "peak_gpu_memory_mb": 572.3
+    },
+    {
+      "tag": "C_nt_frozen_L300_rc_augmented_seed1",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L300_rc_augmented_seed1.pt",
+      "bytes": 1055861,
+      "sha256": "2748aedce85981965aab7f9be122ab1c2f341aa528420cc5d6ad7e9e3504335c",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 21.0,
+      "peak_gpu_memory_mb": 572.3
+    },
+    {
+      "tag": "C_nt_frozen_L300_rc_augmented_seed2",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/C_nt_frozen/C_nt_frozen_L300_rc_augmented_seed2.pt",
+      "bytes": 1055861,
+      "sha256": "cd675ad5459d0eb3a2338fc5a8e82ba18277f058d50e9d4a0e620def4a9b4b89",
+      "trainable_parameters": 263169,
+      "total_parameters": 53797570,
+      "training_seconds": 18.8,
+      "peak_gpu_memory_mb": 572.3
+    }
+  ],
+  "D_nt_finetune": [
+    {
+      "tag": "D_nt_finetune_L150_standard_seed0",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L150_standard_seed0.pt",
+      "bytes": 215253707,
+      "sha256": "e1606391a6d3f0adea34e38b81242edf6c7ea9857e97239163a45020a4b012cf",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 44.9,
+      "peak_gpu_memory_mb": 1130.3
+    },
+    {
+      "tag": "D_nt_finetune_L150_standard_seed1",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L150_standard_seed1.pt",
+      "bytes": 215253707,
+      "sha256": "fa0b79e98dbdbd450b0baa017640ded892efd0c3f13e49c7b44b3ee9a6c24ed1",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 45.8,
+      "peak_gpu_memory_mb": 1558.2
+    },
+    {
+      "tag": "D_nt_finetune_L150_standard_seed2",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L150_standard_seed2.pt",
+      "bytes": 215253707,
+      "sha256": "06e4ff1ba5328e9ef71c9b62ea7ed2ded8362ce0d490a919b5da95b27e911a78",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 46.5,
+      "peak_gpu_memory_mb": 1555.9
+    },
+    {
+      "tag": "D_nt_finetune_L150_rc_augmented_seed0",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L150_rc_augmented_seed0.pt",
+      "bytes": 215254443,
+      "sha256": "38815292b4a104fd946d72599f8d4f0a0aaf94992f0eed322059e81d8d3762fc",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 47.6,
+      "peak_gpu_memory_mb": 1555.1
+    },
+    {
+      "tag": "D_nt_finetune_L150_rc_augmented_seed1",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L150_rc_augmented_seed1.pt",
+      "bytes": 215254443,
+      "sha256": "22290898bd445fcbe8dce585e9a0d0effd2955f900123e9300fdb63d31997d18",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 50.0,
+      "peak_gpu_memory_mb": 1556.0
+    },
+    {
+      "tag": "D_nt_finetune_L150_rc_augmented_seed2",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L150_rc_augmented_seed2.pt",
+      "bytes": 215254443,
+      "sha256": "7173f9f8068431795d002dd93ca29a80071489d69e7bfb9612271b1da6e1dad8",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 49.2,
+      "peak_gpu_memory_mb": 1555.9
+    },
+    {
+      "tag": "D_nt_finetune_L300_standard_seed0",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L300_standard_seed0.pt",
+      "bytes": 215253707,
+      "sha256": "36b9ecdf74b5f049c50cf91b894fe3fd5d6023e78835a6e0cdb7110b334932ce",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 48.9,
+      "peak_gpu_memory_mb": 1693.1
+    },
+    {
+      "tag": "D_nt_finetune_L300_standard_seed1",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L300_standard_seed1.pt",
+      "bytes": 215253707,
+      "sha256": "31ac6206f66d3e1688c723cccdff2524f2157da77b2748b0415ecb9ee77b417b",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 47.9,
+      "peak_gpu_memory_mb": 1698.8
+    },
+    {
+      "tag": "D_nt_finetune_L300_standard_seed2",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L300_standard_seed2.pt",
+      "bytes": 215253707,
+      "sha256": "50e470c6478d1736473920d1b401afd5d97385bc864538467a6ffd69ce5505a4",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 50.1,
+      "peak_gpu_memory_mb": 1700.7
+    },
+    {
+      "tag": "D_nt_finetune_L300_rc_augmented_seed0",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L300_rc_augmented_seed0.pt",
+      "bytes": 215254443,
+      "sha256": "bb6579bca3ba84969fb8ccbabfdbd7af0953583dedb9d695525b78425c891f0a",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 48.4,
+      "peak_gpu_memory_mb": 1705.3
+    },
+    {
+      "tag": "D_nt_finetune_L300_rc_augmented_seed1",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L300_rc_augmented_seed1.pt",
+      "bytes": 215254443,
+      "sha256": "1c59ac325dffec075f20005e5f106197df0faf0e40f621498a5ea1d3e40148fb",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 50.0,
+      "peak_gpu_memory_mb": 1705.7
+    },
+    {
+      "tag": "D_nt_finetune_L300_rc_augmented_seed2",
+      "path": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_06b/D_nt_finetune/D_nt_finetune_L300_rc_augmented_seed2.pt",
+      "bytes": 215254443,
+      "sha256": "6ff04fb13ed72abe26675cb9d2fa54365b65063f22d1015b849decac3c2a6b37",
+      "trainable_parameters": 53797570,
+      "total_parameters": 53797570,
+      "training_seconds": 50.1,
+      "peak_gpu_memory_mb": 1704.1
+    }
+  ]
+}

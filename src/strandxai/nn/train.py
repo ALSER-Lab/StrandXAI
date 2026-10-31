@@ -107,6 +107,7 @@ def train_model(
     *,
     verbose: bool = True,
     model_factory=None,
+    state_filter=None,
 ) -> dict[str, Any]:
     """Train one model and return its best weights plus the training history.
 
@@ -116,15 +117,27 @@ def train_model(
     set_seed(train_config.seed)
     model = (model_factory(cnn_config) if model_factory else DNACNN(cnn_config)).to(device)
     criterion = nn.BCEWithLogitsLoss()
+    # Only trainable tensors go to the optimizer. For a frozen pretrained
+    # encoder this is the difference between training a head and silently
+    # carrying 54M dead parameters through every step.
+    trainable = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(
-        model.parameters(),
+        trainable,
         lr=train_config.learning_rate,
         weight_decay=train_config.weight_decay,
     )
 
     history: list[dict[str, float]] = []
     best_score = -float("inf")
-    best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+    # A frozen encoder never changes, so checkpointing it once per seed would
+    # write gigabytes of identical weights. state_filter lets the caller keep
+    # only what actually trains; the default keeps everything.
+    def _snapshot() -> dict[str, torch.Tensor]:
+        full = model.state_dict()
+        keys = state_filter(model) if state_filter else list(full)
+        return {k: full[k].detach().cpu().clone() for k in keys}
+
+    best_state = _snapshot()
     best_epoch = 0
     epochs_without_improvement = 0
     started = time.time()
@@ -167,9 +180,7 @@ def train_model(
         if score > best_score:
             best_score = score
             best_epoch = epoch
-            best_state = {
-                k: v.detach().cpu().clone() for k, v in model.state_dict().items()
-            }
+            best_state = _snapshot()
             epochs_without_improvement = 0
         else:
             epochs_without_improvement += 1
@@ -191,7 +202,9 @@ def train_model(
                 )
             break
 
-    model.load_state_dict(best_state)
+    # A filtered snapshot is partial by design (a frozen encoder is not
+    # saved), so restoring it cannot be strict.
+    model.load_state_dict(best_state, strict=state_filter is None)
     return {
         "model": model,
         "state_dict": best_state,

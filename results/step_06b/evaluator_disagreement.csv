@@ -1,0 +1,7 @@
+system,evaluator_a,evaluator_b,n_methods,spearman,kendall_tau_b,pairwise_reversal_rate,n_reversals,n_comparable_pairs
+C_nt_frozen,all_a,composition_matched,4,-0.2,0.0,0.5,3,6
+C_nt_frozen,all_a,random_substitution,4,0.8,0.6666666666666666,0.16666666666666666,1,6
+C_nt_frozen,composition_matched,random_substitution,4,-0.4,-0.3333333333333333,0.6666666666666666,4,6
+D_nt_finetune,all_a,composition_matched,4,1.0,1.0,0.0,0,6
+D_nt_finetune,all_a,random_substitution,4,0.4,0.3333333333333333,0.3333333333333333,2,6
+D_nt_finetune,composition_matched,random_substitution,4,0.4,0.3333333333333333,0.3333333333333333,2,6
