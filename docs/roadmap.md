@@ -12,7 +12,7 @@ biologically meaningful and artificial DNA sequence transformations?
 | 4 | Faithfulness metrics under perturbation baselines | **Complete** |
 | 5 | Challenging synthetic benchmark and evaluator discrimination | **Complete** |
 | 6A | Resolving the receptive-field confound | **Complete** |
-| 6 | Genomic foundation models | Not started |
+| 6B | Genomic foundation models | **Complete** |
 | 7 | Real sequencing-data validation | Not started |
 
 ## Step 1 — Synthetic benchmark (Complete)
@@ -200,14 +200,39 @@ equivariant it is without augmentation: RC agreement for the unaugmented
 dilated model is 0.483, i.e. chance, against 0.930 when augmented.
 → [report](../reports/step_06a_architecture_confound.md)
 
-## Step 6 — Foundation models (Not started)
+## Step 6B — Foundation models (Complete)
 
-Extend to pretrained genomic models (e.g. DNABERT-family, Nucleotide
-Transformer) to test whether the metric artifacts are architecture-specific.
-These models carry positional attention, so they should find V2-B easy — Step
-6A showed the task is learnable at 0.948 once the receptive field covers the
-46 bp evidence span. The open question becomes whether their *explanations*
-converge the way the dilated CNN's did, and how strand-equivariant they are.
+Commit `e48b238`, job `488967` on `mi2101x` (1x MI210, 46 min). Nucleotide
+Transformer v2 (50M, multi-species, revision `81b29e57`, CC-BY-NC-SA) on the
+same V2-B data and splits, frozen-encoder and fine-tuned, 24 systems.
+
+**A 164k-parameter CNN beats a 54M-parameter pretrained transformer here.**
+Fine-tuned NT reaches 0.872 accuracy / 0.931 AUC against the dilated CNN's
+0.948 / 0.987, and 0.779 vs 0.904 on spacing-violating negatives. Fine-tuning
+is essential: the frozen encoder with a mean-pooled linear probe stays at
+chance (0.501) after 40 epochs.
+
+**The strand finding replicates on a second architecture.** Unaugmented, the
+fine-tuned transformer agrees with itself across strands 47.4 % of the time —
+chance — while classifying at 0.872 forward. Its augmentation gain (+0.427)
+nearly matches the dilated CNN's (+0.447). Pretraining on multi-species
+genomes did not confer strand invariance.
+
+**Capability and explainability came apart.** The transformer classifies worse
+than the CNN but its base-resolution mutagenesis localizes the motifs far
+better (0.788 vs 0.444) — while ranking *last* for faithfulness under every
+operator, the Step 5 dissociation re-appearing on a new architecture.
+
+**A false negative was caught and withdrawn.** The first full run found both
+systems at chance and would have concluded that foundation models cannot learn
+V2-B. Its validation AUC was still rising at the epoch cap; a validation-only
+pilot found lr 3e-5 over 40 epochs reaches val AUC 0.9643. The superseded run
+is kept rather than deleted. Tokenization work (6-mers, an 8 bp motif always
+straddling 2–3 tokens, a measured 0.80 token-resolution ceiling) means token
+and base attributions are never pooled.
+→ [report](../reports/step_06b_foundation_models.md)
+
+
 
 ## Step 7 — Real sequencing-data validation (Not started)
 
