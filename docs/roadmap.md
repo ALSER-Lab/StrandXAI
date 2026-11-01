@@ -13,7 +13,7 @@ biologically meaningful and artificial DNA sequence transformations?
 | 5 | Challenging synthetic benchmark and evaluator discrimination | **Complete** |
 | 6A | Resolving the receptive-field confound | **Complete** |
 | 6B | Genomic foundation models | **Complete** |
-| 7 | Real sequencing-data validation | Not started |
+| 7 | Real sequencing-data validation | **Complete** |
 
 ## Step 1 — Synthetic benchmark (Complete)
 
@@ -238,3 +238,40 @@ and base attributions are never pooled.
 
 Replicate the key findings on a real benchmark (e.g. TF ChIP-seq), where the
 ground truth is approximate rather than exact.
+
+## Step 7 — Real sequencing-read validation (Complete)
+
+Commit `7b09081`, job `491306` on `mi2101x` (1x MI210, 26 min). Four Illumina
+runs from PRJEB29504, verified against ENA before download. Two arms of the
+dilated CNN differing in one thing — authentic read backgrounds versus a
+length-matched 101 bp synthetic control — plus exploratory species
+classification on held-out runs from independent studies.
+
+**The strand finding replicates on real reads.** Unaugmented models agree with
+themselves across strands 52.3 % of the time on real backgrounds and 48.7 % on
+synthetic — both chance — while classifying at 0.99 forward. Across a CNN, a
+pretrained transformer and real sequencing data, RC augmentation is a
+requirement, not an option.
+
+**Evaluator behaviour transfers from synthetic to real** (rank Spearman +0.84
+to +0.92), so the Steps 3–6 results are not an artifact of uniform synthetic
+background.
+
+**But operator disagreement largely vanishes here** — reversal rates
+0.017–0.056 against up to 0.51 in Steps 5–6A. Reported as a scope condition:
+the instability needs a hard task or near-tied methods, and at 101 bp with
+AUC 1.000 the operators agree. The report states this rather than repeating the
+earlier headline unconditionally.
+
+**Which method wins depends on the background.** In silico mutagenesis leads on
+synthetic (0.600) and falls to 4th on real (0.434), while integrated gradients
+leads on real (0.620) — qualifying a Step 5 claim. Real backgrounds also widen
+the between-method spread (0.266 vs 0.165), discriminating methods better than
+uniform synthetic sequence.
+
+Two deviations from the brief, both deliberate and recorded: the verified runs
+are 101 bp rather than 150, and the study has one run per species, so 150 bp
+alternatives would have confounded species with study and platform. Batch
+control was preferred, with a length-matched synthetic control added so the
+real-vs-synthetic contrast varies background realism only.
+→ [report](../reports/step_07_real_sequencing_validation.md)
