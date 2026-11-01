@@ -1,0 +1,167 @@
+{
+  "_comment": "Step 7. Real Illumina reads as backgrounds for the V2-B rule, plus a length-matched synthetic control so the synthetic-vs-real contrast varies only background realism.",
+  "accessions": {
+    "primary_study": "PRJEB29504",
+    "_study_note": "All four primary runs share one study, one platform (Illumina HiSeq 1500) and one library strategy (WGS, paired). That is deliberate: taking 150 bp runs instead would have meant a different study and platform per species, confounding species with batch. Batch control was preferred over matching the synthetic 150 bp length.",
+    "primary": [
+      {
+        "run": "ERR2935850",
+        "sample": "SAMEA5138297",
+        "organism": "Enterococcus faecalis",
+        "platform": "Illumina HiSeq 1500",
+        "layout": "PAIRED",
+        "read_count": 18870511
+      },
+      {
+        "run": "ERR2935851",
+        "sample": "SAMEA5138298",
+        "organism": "Bacillus subtilis",
+        "platform": "Illumina HiSeq 1500",
+        "layout": "PAIRED",
+        "read_count": 23164220
+      },
+      {
+        "run": "ERR2935852",
+        "sample": "SAMEA5138299",
+        "organism": "Escherichia coli",
+        "platform": "Illumina HiSeq 1500",
+        "layout": "PAIRED",
+        "read_count": 7099045
+      },
+      {
+        "run": "ERR2935853",
+        "sample": "SAMEA5138300",
+        "organism": "Pseudomonas aeruginosa",
+        "platform": "Illumina HiSeq 1500",
+        "layout": "PAIRED",
+        "read_count": 7386928
+      }
+    ],
+    "heldout": [
+      {
+        "run": "DRR058053",
+        "study": "PRJDB4712",
+        "organism": "Bacillus subtilis",
+        "platform": "Illumina MiSeq"
+      },
+      {
+        "run": "DRR018435",
+        "study": "PRJDB2638",
+        "organism": "Escherichia coli",
+        "platform": "Illumina MiSeq",
+        "_swap_note": "DRR002018 was replaced: its 100 bp reads are shorter than the 101 bp model input, so every read was dropped and E. coli silently had no held-out test set."
+      },
+      {
+        "run": "DRR021795",
+        "study": "PRJDB2736",
+        "organism": "Pseudomonas aeruginosa",
+        "platform": "Illumina MiSeq"
+      },
+      {
+        "run": "DRR126419",
+        "study": "PRJDB6823",
+        "organism": "Enterococcus faecalis",
+        "platform": "Illumina MiSeq"
+      }
+    ],
+    "_heldout_note": "Independent runs from different studies, used only as the Experiment B test set. They also differ in platform, so a drop there confounds run and platform; this is stated rather than claimed as pure run-independence."
+  },
+  "read_length": 101,
+  "_read_length_note": "The verified runs are uniformly 101 bp. The brief anticipated 150 bp; using the genuine length was preferred over selecting worse-controlled accessions or concatenating reads.",
+  "quality_filters": {
+    "min_length": 101,
+    "min_mean_quality": 20,
+    "max_ambiguous": 0
+  },
+  "controlled": {
+    "motif_a": "ACGTTGCA",
+    "motif_b": "TGACCATG",
+    "gap_range": [
+      10,
+      30
+    ],
+    "pairs_per_run": 1500,
+    "seed": 7,
+    "split_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "synthetic_control": {
+    "benchmark": "v2b",
+    "lengths": [
+      101
+    ],
+    "n_per_length": 4000,
+    "seed": 2026,
+    "_purpose": "Length-matched synthetic background. The real-vs-synthetic contrast then varies background realism only."
+  },
+  "species": {
+    "per_species": 4000,
+    "read_length": 101,
+    "seed": 11
+  },
+  "training": {
+    "cnn": {
+      "epochs": 60,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "patience": 10,
+      "monitor": "roc_auc",
+      "threshold": 0.5
+    },
+    "nt_finetune": {
+      "epochs": 40,
+      "batch_size": 32,
+      "learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "patience": 12,
+      "monitor": "roc_auc",
+      "threshold": 0.5
+    }
+  },
+  "models": [
+    "standard",
+    "rc_augmented"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "xai": {
+    "subset_size": 80,
+    "top_k": 16,
+    "integrated_gradient_steps": 32,
+    "_subset_note": "Raised from Step 6B's 40 per cell, as the brief asked, now that budgets are known."
+  },
+  "faithfulness": {
+    "operators": [
+      "random_substitution",
+      "composition_matched",
+      "all_a"
+    ],
+    "primary_operators": [
+      "random_substitution",
+      "composition_matched"
+    ],
+    "ood_control_operators": [
+      "all_a"
+    ],
+    "_excluded": "zero_mask, for the transformer only, for the Step 6B tokenization reason",
+    "top_k": 16,
+    "bootstrap": {
+      "n_resamples": 2000,
+      "seed": 707,
+      "confidence": 0.95
+    }
+  },
+  "primary_contrasts": [
+    "real-read background vs length-matched synthetic: evaluator ranking stability",
+    "standard vs RC-augmented training: strand consistency",
+    "composition-aware vs random substitution: faithfulness scores and ranking"
+  ],
+  "_multiplicity": "Three pre-specified contrasts; Bonferroni alpha = 0.0167 reported with nominal 95% intervals. Everything else exploratory."
+}

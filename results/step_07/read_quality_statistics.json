@@ -1,0 +1,180 @@
+{
+  "ERR2935850": {
+    "n_reads": 5000,
+    "run_accessions": [
+      "ERR2935850"
+    ],
+    "length_min": 101,
+    "length_max": 101,
+    "length_mean": 101.0,
+    "length_unique": [
+      101
+    ],
+    "gc_mean": 0.3739287128712871,
+    "gc_sd": 0.06516086566245873,
+    "phred_mean": 33.334730693069304,
+    "phred_mean_sd": 3.652596811881332,
+    "phred_min_observed": 14,
+    "reads_with_ambiguous_bases": 0,
+    "duplicate_sequences": 0,
+    "exact_rc_pairs": 0
+  },
+  "ERR2935851": {
+    "n_reads": 5000,
+    "run_accessions": [
+      "ERR2935851"
+    ],
+    "length_min": 101,
+    "length_max": 101,
+    "length_mean": 101.0,
+    "length_unique": [
+      101
+    ],
+    "gc_mean": 0.4238930693069307,
+    "gc_sd": 0.0807706641196856,
+    "phred_mean": 30.227378217821784,
+    "phred_mean_sd": 3.4064454148816443,
+    "phred_min_observed": 14,
+    "reads_with_ambiguous_bases": 0,
+    "duplicate_sequences": 0,
+    "exact_rc_pairs": 0
+  },
+  "ERR2935852": {
+    "n_reads": 5000,
+    "run_accessions": [
+      "ERR2935852"
+    ],
+    "length_min": 101,
+    "length_max": 101,
+    "length_mean": 101.0,
+    "length_unique": [
+      101
+    ],
+    "gc_mean": 0.5049188118811881,
+    "gc_sd": 0.07754895728760298,
+    "phred_mean": 33.60219405940594,
+    "phred_mean_sd": 3.3914064196912737,
+    "phred_min_observed": 14,
+    "reads_with_ambiguous_bases": 0,
+    "duplicate_sequences": 0,
+    "exact_rc_pairs": 0
+  },
+  "ERR2935853": {
+    "n_reads": 5000,
+    "run_accessions": [
+      "ERR2935853"
+    ],
+    "length_min": 101,
+    "length_max": 101,
+    "length_mean": 101.0,
+    "length_unique": [
+      101
+    ],
+    "gc_mean": 0.6630732673267327,
+    "gc_sd": 0.07544705427142577,
+    "phred_mean": 33.52197227722772,
+    "phred_mean_sd": 3.395541047481657,
+    "phred_min_observed": 14,
+    "reads_with_ambiguous_bases": 0,
+    "duplicate_sequences": 0,
+    "exact_rc_pairs": 0
+  },
+  "DRR058053": {
+    "n_reads": 3000,
+    "run_accessions": [
+      "DRR058053"
+    ],
+    "length_min": 251,
+    "length_max": 251,
+    "length_mean": 251.0,
+    "length_unique": [
+      251
+    ],
+    "gc_mean": 0.45307835325365203,
+    "gc_sd": 0.05032317049730202,
+    "phred_mean": 32.29517928286853,
+    "phred_mean_sd": 3.9890501316863096,
+    "phred_min_observed": 12,
+    "reads_with_ambiguous_bases": 0,
+    "duplicate_sequences": 0,
+    "exact_rc_pairs": 0
+  },
+  "DRR018435": {
+    "n_reads": 3000,
+    "run_accessions": [
+      "DRR018435"
+    ],
+    "length_min": 151,
+    "length_max": 151,
+    "length_mean": 151.0,
+    "length_unique": [
+      151
+    ],
+    "gc_mean": 0.5054959644030051,
+    "gc_sd": 0.07550116205238559,
+    "phred_mean": 29.62215673289183,
+    "phred_mean_sd": 7.404804607028657,
+    "phred_min_observed": 2,
+    "reads_with_ambiguous_bases": 1984,
+    "duplicate_sequences": 5,
+    "exact_rc_pairs": 0
+  },
+  "DRR021795": {
+    "n_reads": 3000,
+    "run_accessions": [
+      "DRR021795"
+    ],
+    "length_min": 41,
+    "length_max": 301,
+    "length_mean": 286.09833333333336,
+    "length_unique": [
+      41,
+      49,
+      62,
+      65,
+      68,
+      70,
+      74,
+      80,
+      83,
+      86
+    ],
+    "gc_mean": 0.6540975482208606,
+    "gc_sd": 0.057924497191928444,
+    "phred_mean": 33.95954513878777,
+    "phred_mean_sd": 3.5072702223483163,
+    "phred_min_observed": 7,
+    "reads_with_ambiguous_bases": 0,
+    "duplicate_sequences": 0,
+    "exact_rc_pairs": 0
+  },
+  "DRR126419": {
+    "n_reads": 3000,
+    "run_accessions": [
+      "DRR126419"
+    ],
+    "length_min": 35,
+    "length_max": 350,
+    "length_mean": 337.44933333333336,
+    "length_unique": [
+      35,
+      57,
+      72,
+      81,
+      84,
+      103,
+      106,
+      119,
+      125,
+      127
+    ],
+    "gc_mean": 0.3722007188742852,
+    "gc_sd": 0.047974533550161555,
+    "phred_mean": 34.65707966941893,
+    "phred_mean_sd": 3.6615066987050113,
+    "phred_min_observed": 2,
+    "reads_with_ambiguous_bases": 4,
+    "duplicate_sequences": 3,
+    "exact_rc_pairs": 1
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "real_v1": {
+    "dir": "/work1/malser/ssalemghahfarokhi1/strandxai/data/real_v1",
+    "n_records": 12000,
+    "validation_passed": true,
+    "n_checks_passed": "12/12",
+    "failed_checks": [],
+    "summary": {
+      "benchmark": "v2b",
+      "n_records": 12000,
+      "n_pairs": 6000,
+      "lengths": [
+        101
+      ],
+      "splits": {
+        "test": 1800,
+        "train": 8400,
+        "val": 1800
+      },
+      "class_counts": {
+        "1": 6000,
+        "0": 6000
+      },
+      "gc_mean": 0.49317326732673267,
+      "gc_sd": 0.11318449526893716,
+      "gap_mean": 19.933666666666667,
+      "gap_min": 10,
+      "gap_max": 30,
+      "negative_kinds": {
+        "a_only": 2000,
+        "b_only": 2000,
+        "bad_spacing": 2000
+      }
+    }
+  },
+  "synth101": {
+    "dir": "/work1/malser/ssalemghahfarokhi1/strandxai/data/synth101",
+    "n_records": 4000,
+    "validation_passed": true,
+    "n_checks_passed": "12/12"
+  },
+  "species101": {
+    "dir": "/work1/malser/ssalemghahfarokhi1/strandxai/data/species101",
+    "n_rows": 38284,
+    "counts": {
+      "Bacillus subtilis": {
+        "train": 4000,
+        "val": 1739,
+        "test_heldout_run": 4000
+      },
+      "Enterococcus faecalis": {
+        "train": 4000,
+        "val": 1740,
+        "test_heldout_run": 4000
+      },
+      "Escherichia coli": {
+        "train": 4000,
+        "val": 1748,
+        "test_heldout_run": 4000
+      },
+      "Pseudomonas aeruginosa": {
+        "train": 4000,
+        "val": 1057,
+        "test_heldout_run": 4000
+      }
+    },
+    "species": [
+      "Bacillus subtilis",
+      "Enterococcus faecalis",
+      "Escherichia coli",
+      "Pseudomonas aeruginosa"
+    ],
+    "sha256": "975203e0ff5a3a1402911154a356e9fa7f5266451f34320d2d5c3dbf09311880"
+  }
+}

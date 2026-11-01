@@ -1,0 +1,367 @@
+{
+  "accessions": {
+    "primary_study": "PRJEB29504",
+    "_study_note": "All four primary runs share one study, one platform (Illumina HiSeq 1500) and one library strategy (WGS, paired). That is deliberate: taking 150 bp runs instead would have meant a different study and platform per species, confounding species with batch. Batch control was preferred over matching the synthetic 150 bp length.",
+    "primary": [
+      {
+        "run": "ERR2935850",
+        "sample": "SAMEA5138297",
+        "organism": "Enterococcus faecalis",
+        "platform": "Illumina HiSeq 1500",
+        "layout": "PAIRED",
+        "read_count": 18870511
+      },
+      {
+        "run": "ERR2935851",
+        "sample": "SAMEA5138298",
+        "organism": "Bacillus subtilis",
+        "platform": "Illumina HiSeq 1500",
+        "layout": "PAIRED",
+        "read_count": 23164220
+      },
+      {
+        "run": "ERR2935852",
+        "sample": "SAMEA5138299",
+        "organism": "Escherichia coli",
+        "platform": "Illumina HiSeq 1500",
+        "layout": "PAIRED",
+        "read_count": 7099045
+      },
+      {
+        "run": "ERR2935853",
+        "sample": "SAMEA5138300",
+        "organism": "Pseudomonas aeruginosa",
+        "platform": "Illumina HiSeq 1500",
+        "layout": "PAIRED",
+        "read_count": 7386928
+      }
+    ],
+    "heldout": [
+      {
+        "run": "DRR058053",
+        "study": "PRJDB4712",
+        "organism": "Bacillus subtilis",
+        "platform": "Illumina MiSeq"
+      },
+      {
+        "run": "DRR018435",
+        "study": "PRJDB2638",
+        "organism": "Escherichia coli",
+        "platform": "Illumina MiSeq",
+        "_swap_note": "DRR002018 was replaced: its 100 bp reads are shorter than the 101 bp model input, so every read was dropped and E. coli silently had no held-out test set."
+      },
+      {
+        "run": "DRR021795",
+        "study": "PRJDB2736",
+        "organism": "Pseudomonas aeruginosa",
+        "platform": "Illumina MiSeq"
+      },
+      {
+        "run": "DRR126419",
+        "study": "PRJDB6823",
+        "organism": "Enterococcus faecalis",
+        "platform": "Illumina MiSeq"
+      }
+    ],
+    "_heldout_note": "Independent runs from different studies, used only as the Experiment B test set. They also differ in platform, so a drop there confounds run and platform; this is stated rather than claimed as pure run-independence."
+  },
+  "runs": [
+    {
+      "accession": "ERR2935850",
+      "organism": "Enterococcus faecalis",
+      "read_subset_path": "/work1/malser/ssalemghahfarokhi1/strandxai/real_reads/raw/ERR2935850_1.subset.fastq",
+      "read_subset_sha256": "14fc4c93254abd4813e947d2880e17f6daeb35435e7ea72865dea6d8f577de6d",
+      "reads_read": 9000,
+      "reads_after_filters": 8719,
+      "reads_after_dedup": 8709,
+      "excluded_by_reason": {
+        "ambiguous_bases": 19,
+        "low_mean_quality": 262
+      },
+      "duplicates_removed": {
+        "exact_duplicate": 6,
+        "rc_duplicate": 4
+      },
+      "quality": {
+        "n_reads": 5000,
+        "run_accessions": [
+          "ERR2935850"
+        ],
+        "length_min": 101,
+        "length_max": 101,
+        "length_mean": 101.0,
+        "length_unique": [
+          101
+        ],
+        "gc_mean": 0.3739287128712871,
+        "gc_sd": 0.06516086566245873,
+        "phred_mean": 33.334730693069304,
+        "phred_mean_sd": 3.652596811881332,
+        "phred_min_observed": 14,
+        "reads_with_ambiguous_bases": 0,
+        "duplicate_sequences": 0,
+        "exact_rc_pairs": 0
+      },
+      "controlled_pairs": 1500,
+      "controlled_rejections": {
+        "background_already_contains_motif": 11,
+        "junction_created_extra_motif": 11
+      }
+    },
+    {
+      "accession": "ERR2935851",
+      "organism": "Bacillus subtilis",
+      "read_subset_path": "/work1/malser/ssalemghahfarokhi1/strandxai/real_reads/raw/ERR2935851_1.subset.fastq",
+      "read_subset_sha256": "d80473d34decd5dc8f5db7d1f222363bc7ff983ca65ff0730e5777787cbc26ba",
+      "reads_read": 9000,
+      "reads_after_filters": 8704,
+      "reads_after_dedup": 8698,
+      "excluded_by_reason": {
+        "ambiguous_bases": 14,
+        "low_mean_quality": 282
+      },
+      "duplicates_removed": {
+        "exact_duplicate": 4,
+        "rc_duplicate": 2
+      },
+      "quality": {
+        "n_reads": 5000,
+        "run_accessions": [
+          "ERR2935851"
+        ],
+        "length_min": 101,
+        "length_max": 101,
+        "length_mean": 101.0,
+        "length_unique": [
+          101
+        ],
+        "gc_mean": 0.4238930693069307,
+        "gc_sd": 0.0807706641196856,
+        "phred_mean": 30.227378217821784,
+        "phred_mean_sd": 3.4064454148816443,
+        "phred_min_observed": 14,
+        "reads_with_ambiguous_bases": 0,
+        "duplicate_sequences": 0,
+        "exact_rc_pairs": 0
+      },
+      "controlled_pairs": 1500,
+      "controlled_rejections": {
+        "background_already_contains_motif": 3,
+        "junction_created_extra_motif": 23,
+        "negative_junction": 3
+      }
+    },
+    {
+      "accession": "ERR2935852",
+      "organism": "Escherichia coli",
+      "read_subset_path": "/work1/malser/ssalemghahfarokhi1/strandxai/real_reads/raw/ERR2935852_1.subset.fastq",
+      "read_subset_sha256": "e5ec7d220353eca35f0810dc3c6859887e1f2accc17813c1992f8ef85047181b",
+      "reads_read": 9000,
+      "reads_after_filters": 8768,
+      "reads_after_dedup": 8758,
+      "excluded_by_reason": {
+        "low_mean_quality": 222,
+        "ambiguous_bases": 10
+      },
+      "duplicates_removed": {
+        "exact_duplicate": 9,
+        "rc_duplicate": 1
+      },
+      "quality": {
+        "n_reads": 5000,
+        "run_accessions": [
+          "ERR2935852"
+        ],
+        "length_min": 101,
+        "length_max": 101,
+        "length_mean": 101.0,
+        "length_unique": [
+          101
+        ],
+        "gc_mean": 0.5049188118811881,
+        "gc_sd": 0.07754895728760298,
+        "phred_mean": 33.60219405940594,
+        "phred_mean_sd": 3.3914064196912737,
+        "phred_min_observed": 14,
+        "reads_with_ambiguous_bases": 0,
+        "duplicate_sequences": 0,
+        "exact_rc_pairs": 0
+      },
+      "controlled_pairs": 1500,
+      "controlled_rejections": {
+        "junction_created_extra_motif": 27,
+        "background_already_contains_motif": 12,
+        "negative_junction": 1
+      }
+    },
+    {
+      "accession": "ERR2935853",
+      "organism": "Pseudomonas aeruginosa",
+      "read_subset_path": "/work1/malser/ssalemghahfarokhi1/strandxai/real_reads/raw/ERR2935853_1.subset.fastq",
+      "read_subset_sha256": "a3e694dac53b1dfb37b26797204aded55a9ad5b59cdb5eb202485d5e2cd2aedb",
+      "reads_read": 9000,
+      "reads_after_filters": 5267,
+      "reads_after_dedup": 5266,
+      "excluded_by_reason": {
+        "ambiguous_bases": 17,
+        "low_mean_quality": 3716
+      },
+      "duplicates_removed": {
+        "exact_duplicate": 0,
+        "rc_duplicate": 1
+      },
+      "quality": {
+        "n_reads": 5000,
+        "run_accessions": [
+          "ERR2935853"
+        ],
+        "length_min": 101,
+        "length_max": 101,
+        "length_mean": 101.0,
+        "length_unique": [
+          101
+        ],
+        "gc_mean": 0.6630732673267327,
+        "gc_sd": 0.07544705427142577,
+        "phred_mean": 33.52197227722772,
+        "phred_mean_sd": 3.395541047481657,
+        "phred_min_observed": 14,
+        "reads_with_ambiguous_bases": 0,
+        "duplicate_sequences": 0,
+        "exact_rc_pairs": 0
+      },
+      "controlled_pairs": 1500,
+      "controlled_rejections": {
+        "junction_created_extra_motif": 9,
+        "negative_junction": 3,
+        "background_already_contains_motif": 6
+      }
+    },
+    {
+      "accession": "DRR058053",
+      "organism": "Bacillus subtilis",
+      "role": "heldout_test",
+      "platform": "Illumina MiSeq",
+      "read_subset_sha256": "8175a6e0a9331f16ccfe5306e77efd980c339be531e04cb5ddb5261891741872",
+      "quality": {
+        "n_reads": 3000,
+        "run_accessions": [
+          "DRR058053"
+        ],
+        "length_min": 251,
+        "length_max": 251,
+        "length_mean": 251.0,
+        "length_unique": [
+          251
+        ],
+        "gc_mean": 0.45307835325365203,
+        "gc_sd": 0.05032317049730202,
+        "phred_mean": 32.29517928286853,
+        "phred_mean_sd": 3.9890501316863096,
+        "phred_min_observed": 12,
+        "reads_with_ambiguous_bases": 0,
+        "duplicate_sequences": 0,
+        "exact_rc_pairs": 0
+      }
+    },
+    {
+      "accession": "DRR018435",
+      "organism": "Escherichia coli",
+      "role": "heldout_test",
+      "platform": "Illumina MiSeq",
+      "read_subset_sha256": "9c570561b72b4df57719453e480455af9201eacec25742fc5fc201bd1f8e75bb",
+      "quality": {
+        "n_reads": 3000,
+        "run_accessions": [
+          "DRR018435"
+        ],
+        "length_min": 151,
+        "length_max": 151,
+        "length_mean": 151.0,
+        "length_unique": [
+          151
+        ],
+        "gc_mean": 0.5054959644030051,
+        "gc_sd": 0.07550116205238559,
+        "phred_mean": 29.62215673289183,
+        "phred_mean_sd": 7.404804607028657,
+        "phred_min_observed": 2,
+        "reads_with_ambiguous_bases": 1984,
+        "duplicate_sequences": 5,
+        "exact_rc_pairs": 0
+      }
+    },
+    {
+      "accession": "DRR021795",
+      "organism": "Pseudomonas aeruginosa",
+      "role": "heldout_test",
+      "platform": "Illumina MiSeq",
+      "read_subset_sha256": "e5fc3a4cf243e6fbaf6182550f1e4ef8f815aa89b5a5f48a127146345b7298fd",
+      "quality": {
+        "n_reads": 3000,
+        "run_accessions": [
+          "DRR021795"
+        ],
+        "length_min": 41,
+        "length_max": 301,
+        "length_mean": 286.09833333333336,
+        "length_unique": [
+          41,
+          49,
+          62,
+          65,
+          68,
+          70,
+          74,
+          80,
+          83,
+          86
+        ],
+        "gc_mean": 0.6540975482208606,
+        "gc_sd": 0.057924497191928444,
+        "phred_mean": 33.95954513878777,
+        "phred_mean_sd": 3.5072702223483163,
+        "phred_min_observed": 7,
+        "reads_with_ambiguous_bases": 0,
+        "duplicate_sequences": 0,
+        "exact_rc_pairs": 0
+      }
+    },
+    {
+      "accession": "DRR126419",
+      "organism": "Enterococcus faecalis",
+      "role": "heldout_test",
+      "platform": "Illumina MiSeq",
+      "read_subset_sha256": "8b4b74da3757c09b6ffc01b042bfb682ebaa2d411acc28c7639e6c3f16b191c8",
+      "quality": {
+        "n_reads": 3000,
+        "run_accessions": [
+          "DRR126419"
+        ],
+        "length_min": 35,
+        "length_max": 350,
+        "length_mean": 337.44933333333336,
+        "length_unique": [
+          35,
+          57,
+          72,
+          81,
+          84,
+          103,
+          106,
+          119,
+          125,
+          127
+        ],
+        "gc_mean": 0.3722007188742852,
+        "gc_sd": 0.047974533550161555,
+        "phred_mean": 34.65707966941893,
+        "phred_mean_sd": 3.6615066987050113,
+        "phred_min_observed": 2,
+        "reads_with_ambiguous_bases": 4,
+        "duplicate_sequences": 3,
+        "exact_rc_pairs": 1
+      }
+    }
+  ]
+}
