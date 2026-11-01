@@ -234,11 +234,6 @@ and base attributions are never pooled.
 
 
 
-## Step 7 — Real sequencing-data validation (Not started)
-
-Replicate the key findings on a real benchmark (e.g. TF ChIP-seq), where the
-ground truth is approximate rather than exact.
-
 ## Step 7 — Real sequencing-read validation (Complete)
 
 Commit `7b09081`, job `491306` on `mi2101x` (1x MI210, 26 min). Four Illumina
@@ -275,3 +270,22 @@ alternatives would have confounded species with study and platform. Batch
 control was preferred, with a length-matched synthetic control added so the
 real-vs-synthetic contrast varies background realism only.
 → [report](../reports/step_07_real_sequencing_validation.md)
+
+
+## Next phase — StrandGuard (proposed; execution gated)
+
+**Step 8 — Final scientific audit:** Pending result and scientific review. Do not mark complete without a verified report. Includes dataset-size matching, reference-region leakage audit, RC validation, foundation-model real-read feasibility, and claim reconciliation.
+
+**Steps 9–14 — StrandGuard applied-methods research:** Proposed only, NOT started. Full scope, data/label safeguards, go/no-go criteria and deliverables: [StrandGuard application roadmap](strandguard_roadmap.md).
+
+| Step | Focus | Status |
+|---|---|---|
+| 8 | Final StrandXAI scientific validation and audit | Pending review |
+| 9 | TB drug-resistance application feasibility, phenotype and variant provenance | Proposed |
+| 10 | Leakage-resistant resistance prediction and biological controls | Proposed |
+| 11 | StrandGuard calibrated explanation-reliability algorithm | Proposed |
+| 12 | Strong baseline comparisons, ablations, selective risk–coverage evaluation | Proposed |
+| 13 | External-isolate validation, mutation rarity, triage utility | Proposed |
+| 14 | Evidence-based venue decision and manuscript planning | Proposed |
+
+**Execution rule:** Finish and scientifically review Step 8 first. Start each subsequent step only after explicit authorization; no new downloads, training jobs, or manuscript work are initiated by this roadmap change.
