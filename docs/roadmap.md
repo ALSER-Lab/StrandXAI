@@ -14,6 +14,7 @@ biologically meaningful and artificial DNA sequence transformations?
 | 6A | Resolving the receptive-field confound | **Complete** |
 | 6B | Genomic foundation models | **Complete** |
 | 7 | Real sequencing-data validation | **Complete** |
+| 8 | Final scientific validation and claim audit | **Complete** |
 
 ## Step 1 — Synthetic benchmark (Complete)
 
@@ -271,16 +272,46 @@ control was preferred, with a length-matched synthetic control added so the
 real-vs-synthetic contrast varies background realism only.
 → [report](../reports/step_07_real_sequencing_validation.md)
 
+## Step 8 — Final scientific validation (Complete)
+
+Jobs `491346`, `492494`, `492514` on `mi2101x`. This step tried to break the
+project's claims rather than extend them.
+
+**The strand result survived falsification.** A model strand-invariant *by
+construction* scores exactly 1.0000 agreement through the identical pipeline,
+a deliberately asymmetric one 0.577, and the RC transform is an involution
+preserving labels and masks. The chance-level agreement is a model property,
+not a measurement artifact. It then replicated a fourth time after leakage
+correction: CNN 0.5017, fine-tuned Nucleotide Transformer 0.4923 ± 0.0162.
+
+**Two claims were withdrawn.** The Step 7 real-vs-synthetic XAI reversal does
+not replicate under matched subsampling — and, more strongly, three analyses of
+the same real backgrounds give three different winning methods, so no ranking
+of XAI methods on real reads is supportable under this design.
+
+**Genomic leakage was real and is now fixed by construction** — 4.7–20.6 % of
+placed reads sat in split-spanning windows; 10 kb blocks with 200 bp buffers
+give 1391 blocks and 0 spanning splits. Correcting it left classification and
+strand results unchanged (planted-motif labels give no incentive to memorise
+background) but moved XAI localization by up to 0.135. The guarantee covers
+mapped, retained reads only (65.5 %), and retention is strongly species-biased
+(*B. subtilis* 22.9 %).
+
+**Mapping is specific but incomplete** (24–86 %). *B. subtilis* aligns at 0.950
+identity — a divergent strain; the *spizizenii* hypothesis was tested and
+refuted.
+→ [report](../reports/step_08_final_scientific_validation.md)
+ · [claims](paper_claims.md) · [manuscript outline](manuscript_outline.md)
 
 ## Next phase — StrandGuard (proposed; execution gated)
 
-**Step 8 — Final scientific audit:** Pending result and scientific review. Do not mark complete without a verified report. Includes dataset-size matching, reference-region leakage audit, RC validation, foundation-model real-read feasibility, and claim reconciliation.
+**Step 8 — Final scientific audit:** Experiments complete and reported ([report](../reports/step_08_final_scientific_validation.md)); **awaiting scientific review**. Covered dataset-size matching, reference-region leakage audit and correction, RC falsification, foundation-model real-read evaluation, and claim reconciliation ([claims](paper_claims.md)).
 
 **Steps 9–14 — StrandGuard applied-methods research:** Proposed only, NOT started. Full scope, data/label safeguards, go/no-go criteria and deliverables: [StrandGuard application roadmap](strandguard_roadmap.md).
 
 | Step | Focus | Status |
 |---|---|---|
-| 8 | Final StrandXAI scientific validation and audit | Pending review |
+| 8 | Final StrandXAI scientific validation and audit | **Experiments complete; pending review** |
 | 9 | TB drug-resistance application feasibility, phenotype and variant provenance | Proposed |
 | 10 | Leakage-resistant resistance prediction and biological controls | Proposed |
 | 11 | StrandGuard calibrated explanation-reliability algorithm | Proposed |

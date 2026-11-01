@@ -1,0 +1,51 @@
+{
+  "retention": {
+    "ERR2935850": {
+      "organism": "Enterococcus_faecalis",
+      "source_reads": 1500,
+      "confidently_placed": 1250,
+      "placed": 1250,
+      "dropped_at_boundary": 66,
+      "retained": 1184,
+      "retention_rate": 0.7893333333333333
+    },
+    "ERR2935851": {
+      "organism": "Bacillus_subtilis",
+      "source_reads": 1500,
+      "confidently_placed": 362,
+      "placed": 362,
+      "dropped_at_boundary": 19,
+      "retained": 343,
+      "retention_rate": 0.22866666666666666
+    },
+    "ERR2935852": {
+      "organism": "Escherichia_coli",
+      "source_reads": 1500,
+      "confidently_placed": 1285,
+      "placed": 1285,
+      "dropped_at_boundary": 56,
+      "retained": 1229,
+      "retention_rate": 0.8193333333333334
+    },
+    "ERR2935853": {
+      "organism": "Pseudomonas_aeruginosa",
+      "source_reads": 1500,
+      "confidently_placed": 1244,
+      "placed": 1244,
+      "dropped_at_boundary": 72,
+      "retained": 1172,
+      "retention_rate": 0.7813333333333333
+    }
+  },
+  "block_check": {
+    "n_blocks": 1391,
+    "n_blocks_spanning_splits": 0,
+    "clean": true,
+    "examples": []
+  },
+  "block_size": 10000,
+  "buffer": 200,
+  "records_before": 12000,
+  "records_after": 7856,
+  "overall_retention": 0.6546666666666666
+}

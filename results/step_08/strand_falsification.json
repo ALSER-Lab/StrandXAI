@@ -1,0 +1,24 @@
+{
+  "symmetric_by_construction": {
+    "agreement_rate": 1.0,
+    "mean_abs_prob_difference": 1.183720492181628e-09,
+    "max_abs_prob_difference": 7.363064158383281e-09,
+    "mean_abs_logit_difference": 4.793206850687663e-09,
+    "expected": "~1.0 \u2014 invariant by construction"
+  },
+  "asymmetric_by_construction": {
+    "agreement_rate": 0.5766666666666667,
+    "mean_abs_prob_difference": 0.41325323015654214,
+    "max_abs_prob_difference": 0.9999998993392346,
+    "mean_abs_logit_difference": 9.961511019865672,
+    "expected": "low \u2014 strand-dependent by construction"
+  },
+  "rc_transform": {
+    "double_rc_equals_original": true,
+    "labels_invariant_under_rc": true,
+    "masks_align_under_rc": true,
+    "expected": "all True"
+  },
+  "n_sequences": 600,
+  "verdict": "pipeline validated"
+}

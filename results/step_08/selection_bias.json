@@ -1,0 +1,33 @@
+{
+  "before": {
+    "n": 12000,
+    "species": {
+      "Enterococcus faecalis": 3000,
+      "Bacillus subtilis": 3000,
+      "Escherichia coli": 3000,
+      "Pseudomonas aeruginosa": 3000
+    },
+    "gc_mean": 0.491042904290429,
+    "phred_mean": 32.71444224422442
+  },
+  "after": {
+    "n": 7856,
+    "species": {
+      "Enterococcus faecalis": 2368,
+      "Bacillus subtilis": 686,
+      "Escherichia coli": 2458,
+      "Pseudomonas aeruginosa": 2344
+    },
+    "gc_mean": 0.5110125829283539,
+    "phred_mean": 33.71426770986671
+  },
+  "species_retention": {
+    "Enterococcus faecalis": 0.7893333333333333,
+    "Bacillus subtilis": 0.22866666666666666,
+    "Escherichia coli": 0.8193333333333334,
+    "Pseudomonas aeruginosa": 0.7813333333333333
+  },
+  "gc_shift": 0.019969678637924926,
+  "phred_shift": 0.9998254656422887,
+  "note": "Unplaced reads are EXCLUDED from the leakage-controlled experiment rather than assumed independent. Retention is strongly species-dependent, so the corrected dataset is not a random subsample of the original."
+}

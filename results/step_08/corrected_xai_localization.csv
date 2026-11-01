@@ -1,0 +1,8 @@
+split_scheme,method,precision_at_k_mean
+real_blocked,saliency_signed,0.43466070414537195
+real_blocked,saliency_l2,0.46536059057353774
+real_blocked,input_x_gradient,0.43466070414537195
+real_blocked,integrated_gradients_zero,0.6129684838160137
+real_blocked,integrated_gradients_uniform,0.5900056785917093
+real_blocked,deeplift_zero,0.5759511641113004
+real_blocked,in_silico_mutagenesis,0.48819444444444443

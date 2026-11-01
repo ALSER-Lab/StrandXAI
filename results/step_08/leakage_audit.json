@@ -1,0 +1,235 @@
+{
+  "per_run": {
+    "ERR2935850": {
+      "organism": "Enterococcus faecalis",
+      "reference": "Enterococcus_faecalis.fna",
+      "n_source_reads": 1500,
+      "mapped": 1250,
+      "unmapped": 177,
+      "low_mapq": 73,
+      "fraction_confidently_placed": 0.8333333333333334,
+      "n_windows": 953,
+      "n_windows_spanning_splits": 112,
+      "fraction_windows_spanning_splits": 0.11752360965372508,
+      "n_reads_in_spanning_windows": 257,
+      "n_reads_placed": 1250,
+      "fraction_reads_in_spanning_windows": 0.2056,
+      "examples": [
+        {
+          "contig": "NC_004668.1",
+          "window": 2556,
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "contig": "NC_004668.1",
+          "window": 3066,
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "contig": "NC_004668.1",
+          "window": 31,
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "contig": "NC_004668.1",
+          "window": 875,
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "contig": "NC_004668.1",
+          "window": 3204,
+          "splits": [
+            "test",
+            "train"
+          ]
+        }
+      ]
+    },
+    "ERR2935851": {
+      "organism": "Bacillus subtilis",
+      "reference": "Bacillus_subtilis.fna",
+      "n_source_reads": 1500,
+      "mapped": 362,
+      "low_mapq": 302,
+      "unmapped": 836,
+      "fraction_confidently_placed": 0.24133333333333334,
+      "n_windows": 340,
+      "n_windows_spanning_splits": 8,
+      "fraction_windows_spanning_splits": 0.023529411764705882,
+      "n_reads_in_spanning_windows": 17,
+      "n_reads_placed": 362,
+      "fraction_reads_in_spanning_windows": 0.04696132596685083,
+      "examples": [
+        {
+          "contig": "NC_000964.3",
+          "window": 4018,
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "contig": "NC_000964.3",
+          "window": 1024,
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "contig": "NC_000964.3",
+          "window": 3127,
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "contig": "NC_000964.3",
+          "window": 1007,
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "contig": "NC_000964.3",
+          "window": 3385,
+          "splits": [
+            "test",
+            "train"
+          ]
+        }
+      ]
+    },
+    "ERR2935852": {
+      "organism": "Escherichia coli",
+      "reference": "Escherichia_coli.fna",
+      "n_source_reads": 1500,
+      "unmapped": 166,
+      "mapped": 1285,
+      "low_mapq": 49,
+      "fraction_confidently_placed": 0.8566666666666667,
+      "n_windows": 1118,
+      "n_windows_spanning_splits": 58,
+      "fraction_windows_spanning_splits": 0.0518783542039356,
+      "n_reads_in_spanning_windows": 124,
+      "n_reads_placed": 1285,
+      "fraction_reads_in_spanning_windows": 0.09649805447470818,
+      "examples": [
+        {
+          "contig": "NC_000913.3",
+          "window": 2633,
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "contig": "NC_000913.3",
+          "window": 2166,
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "contig": "NC_000913.3",
+          "window": 3518,
+          "splits": [
+            "test",
+            "train",
+            "val"
+          ]
+        },
+        {
+          "contig": "NC_000913.3",
+          "window": 2234,
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "contig": "NC_000913.3",
+          "window": 2522,
+          "splits": [
+            "test",
+            "train"
+          ]
+        }
+      ]
+    },
+    "ERR2935853": {
+      "organism": "Pseudomonas aeruginosa",
+      "reference": "Pseudomonas_aeruginosa.fna",
+      "n_source_reads": 1500,
+      "mapped": 1244,
+      "unmapped": 214,
+      "low_mapq": 42,
+      "fraction_confidently_placed": 0.8293333333333334,
+      "n_windows": 1123,
+      "n_windows_spanning_splits": 56,
+      "fraction_windows_spanning_splits": 0.04986642920747997,
+      "n_reads_in_spanning_windows": 118,
+      "n_reads_placed": 1244,
+      "fraction_reads_in_spanning_windows": 0.09485530546623794,
+      "examples": [
+        {
+          "contig": "NC_002516.2",
+          "window": 2107,
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "contig": "NC_002516.2",
+          "window": 3760,
+          "splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "contig": "NC_002516.2",
+          "window": 3108,
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "contig": "NC_002516.2",
+          "window": 2352,
+          "splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "contig": "NC_002516.2",
+          "window": 1101,
+          "splits": [
+            "train",
+            "val"
+          ]
+        }
+      ]
+    }
+  },
+  "overall_fraction_placed": 0.6901666666666667,
+  "interpretation": "Mapping is specific but incomplete: reads map to their own species reference far more than to others, yet fewer than half are placed at MAPQ>=20. The audit therefore yields a LOWER BOUND on locus leakage and does not resolve the question. Reads that cannot be placed are kept as singleton groups rather than dropped or merged."
+}
