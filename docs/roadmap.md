@@ -312,7 +312,7 @@ refuted.
 | Step | Focus | Status |
 |---|---|---|
 | 8 | Final StrandXAI scientific validation and audit | **Experiments complete; pending review** |
-| 9 | TB drug-resistance application feasibility, phenotype and variant provenance | Proposed |
+| 9 | TB drug-resistance application feasibility, phenotype and variant provenance | **Complete — CONDITIONAL GO** |
 | 10 | Leakage-resistant resistance prediction and biological controls | Proposed |
 | 11 | StrandGuard calibrated explanation-reliability algorithm | Proposed |
 | 12 | Strong baseline comparisons, ablations, selective risk–coverage evaluation | Proposed |
@@ -320,3 +320,33 @@ refuted.
 | 14 | Evidence-based venue decision and manuscript planning | Proposed |
 
 **Execution rule:** Finish and scientifically review Step 8 first. Start each subsequent step only after explicit authorization; no new downloads, training jobs, or manuscript work are initiated by this roadmap change.
+
+## Step 9 — Biomedical application feasibility (Complete)
+
+Feasibility study only; no training and no StrandGuard implementation.
+**Decision: CONDITIONAL GO** for *M. tuberculosis* rifampicin resistance on the
+CRyPTIC compendium.
+→ [report](../reports/step_09_application_feasibility.md)
+
+Every source was probed live rather than taken from a publication. CRyPTIC is
+openly retrievable from EMBL-EBI (HTTP 200): 12,287 isolates, of which
+**10,310 are usable** for rifampicin (HIGH/MEDIUM phenotype quality, binary
+R/S) at **41.2 % resistant** — 6,063 S / 4,247 R. Per-isolate masked VCFs are
+~24 KB each (~258 MB for the cohort), and lineage joins at 100 % coverage.
+
+**Conditional, because of confounding rather than availability.** Per-site
+resistance ranges 0.097–0.935 across 11 sites — a **9.7-fold spread** — so the
+primary evaluation must hold out entire sites; the proposed split does that
+(test sites 03/10, n=2,159, rate 0.421 against an overall 0.412) with subjects
+grouped within site. Lineage still shifts after site-holdout (test 46 % L2 /
+45 % L4 vs train 31 % / 48 %) and is reported, not hidden. Clonality beyond
+subject is listed as a condition, to be audited with the published pairwise
+SNP-distance matrix rather than assumed benign.
+
+**The binding scientific constraint is explanation ground truth.** Of 1,599
+rpoB × rifampicin catalogue entries, only **141** are graded "Associated with
+resistance" while **825 (52 %) are "Uncertain significance"** — so catalogue
+silence is not evidence of an explanation error, and overlap alone cannot be
+the error target. WHO grades are used strictly as independent evidence and
+never as training labels. No external cohort was established; site-holdout is
+within-study independence only.

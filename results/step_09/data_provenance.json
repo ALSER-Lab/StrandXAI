@@ -1,0 +1,40 @@
+{
+  "generated": "Step 9 feasibility study",
+  "verification_method": "Live HTTP probing of every URL; files downloaded only where small enough for metadata verification. No field was assumed from a publication.",
+  "cryptic": {
+    "ftp_root": "https://ftp.ebi.ac.uk/pub/databases/cryptic/release_june2022/",
+    "reuse_table": "CRyPTIC_reuse_table_20240917.csv",
+    "reuse_table_sha256": "f785ae87f2bfb7f39f08d2ca2618a1925a290c39bfdfd5a535995b1827541c1b",
+    "excluded_samples": "CRyPTIC_excluded_samples_20220607.tsv (2,922 rows)",
+    "excluded_sha256": "f43bc90e9399667bd532c250e2e4094a40d739e8c6c02659cd603f3462bb36ad",
+    "lineage_sha256": "02a9e0fa90b6a1b1356d65ee1bd5f4ba752fd7a950646b3a2363e28bbbf9d64a",
+    "n_isolates_total": 12287,
+    "citation_required": "The CRyPTIC Consortium, A data compendium of Mycobacterium tuberculosis antibiotic resistance, doi:10.1101/2021.09.14.460274",
+    "phenotype_assay": "UKMYC 96-well broth microdilution MIC plate; binary R/S from CRyPTIC ECOFF methodology",
+    "notes": "VCF paths in the reuse table are relative to the reuse/ directory and resolve into reproducibility/."
+  },
+  "who_catalogue": {
+    "record": "https://iris.who.int/handle/10665/374061",
+    "edition": "2nd edition, 2023",
+    "licence": "CC BY-NC-SA 3.0 IGO (verified on the IRIS record page)",
+    "machine_readable_proxy": "https://raw.githubusercontent.com/jodyphelan/tbdb/master/mutations.csv",
+    "proxy_sha256": "9dcaa790ca50a921289bbb255532f44d673851926017d5769f334e67244b3d30",
+    "rpoB_rifampicin_entries": 1599,
+    "rpoB_confidence_grades": {
+      "Assoc w R": 26,
+      "Assoc w R - Interim": 115,
+      "Not assoc w R": 15,
+      "Not assoc w R - Interim": 544,
+      "Uncertain significance": 825,
+      "ungraded": 74
+    },
+    "circularity_control": "WHO grades are used ONLY as independent supporting evidence for explanation assessment. They are never used as a training label, never used to define the phenotype, and the phenotype never informs the grading."
+  },
+  "not_downloaded": {
+    "MUTATIONS.csv.gz": "1.4 GB - VCFs are smaller and sufficient",
+    "GPI_SNP_DISTANCES_VALUES.npy": "442 MB - recommended for Step 10 clonality control",
+    "EFFECTS.csv.gz": "192 MB"
+  },
+  "local_cache": "/work1/malser/ssalemghahfarokhi1/strandxai/step09",
+  "total_downloaded_mb": 11
+}

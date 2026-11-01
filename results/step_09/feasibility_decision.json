@@ -1,0 +1,108 @@
+{
+  "step": 9,
+  "recommendation": "CONDITIONAL GO",
+  "application": "Mycobacterium tuberculosis rifampicin resistance from CRyPTIC whole-genome variant data",
+  "rationale": [
+    "Data, phenotypes and independent biological evidence all VERIFIED to exist and be retrievable, not inferred from publications.",
+    "Cohort size and class balance are strong: 10,310 usable isolates at 41.2% resistant, which is unusually favourable for a resistance task.",
+    "Isolate-, subject- and site-level identifiers are present, so leakage-aware splits are constructible rather than aspirational.",
+    "The conditions below are about CONFOUNDING and EXPLANATION GROUND TRUTH, not about data availability."
+  ],
+  "conditions_that_must_be_met_before_step_10": [
+    "Site confounding must be handled explicitly. Per-site rifampicin resistance ranges from 0.097 to 0.935 (a 9.6x spread) across 11 sites, so a model can score well by learning site signatures. The primary evaluation must hold out entire sites.",
+    "Lineage confounding must be reported. Per-lineage resistance ranges 0.197 (L1) to 0.515 (L2). Site-held-out splits do not remove it: the proposed test split is 46% L2 / 45% L4 against 31% / 48% in train.",
+    "Clonality must be controlled using the published pairwise SNP-distance matrix (GPI_SNP_DISTANCES, 442 MB), not assumed absent. Near-identical isolates across splits are the TB analogue of the Step 8 locus-leakage problem.",
+    "The explanation-error target must not be WHO catalogue overlap alone. Only 141 of 1,599 rpoB x rifampicin entries are graded Associated with resistance, while 825 are Uncertain significance, so absence from the graded set is not evidence of an explanation error.",
+    "Phenotype quality filtering must be pre-specified. Restricting to HIGH quality alone costs 1,355 isolates (10,310 -> 8,955)."
+  ],
+  "usable_cohort": {
+    "definition": "RIF_PHENOTYPE_QUALITY in {HIGH, MEDIUM} and RIF_BINARY_PHENOTYPE in {R, S}",
+    "n_isolates": 10310,
+    "class_counts": {
+      "S": 6063,
+      "R": 4247
+    },
+    "resistance_prevalence": 0.4119,
+    "high_quality_only": {
+      "n": 8955,
+      "R": 3448,
+      "S": 5507
+    },
+    "n_subjects": 10062,
+    "n_sites": 11,
+    "lineage_distribution": {
+      "Lineage 4": 4866,
+      "Lineage 2": 3785,
+      "Mixed": 166,
+      "Lineage 3": 887,
+      "Unknown": 12,
+      "Lineage 1": 578,
+      "Lineage 6": 5,
+      "Lineage Bovis": 11
+    }
+  },
+  "confounding": {
+    "site_resistance_rate_min": 0.0965,
+    "site_resistance_rate_max": 0.935,
+    "site_spread_fold": 9.7,
+    "lineage_resistance_rate_range": [
+      0.197,
+      0.515
+    ],
+    "subjects_with_multiple_isolates": 165,
+    "isolates_in_multi_isolate_subjects": 413,
+    "phenotype_discordant_subjects": 20,
+    "mixed_lineage_isolates": 166
+  },
+  "proposed_split": {
+    "strategy": "site-held-out, subject-grouped",
+    "train_sites": [
+      "04",
+      "05",
+      "06",
+      "08",
+      "11",
+      "17",
+      "20"
+    ],
+    "val_sites": [
+      "02",
+      "14"
+    ],
+    "test_sites": [
+      "03",
+      "10"
+    ],
+    "train_n": 6886,
+    "val_n": 1265,
+    "test_n": 2159
+  },
+  "proposed_split_notes": "Entire sites held out; subjects grouped within a site so repeat isolates cannot cross splits. Test sites 03 and 10 chosen for mid-range resistance rate (0.421) close to the overall 0.412, so the test set is not trivially easy or hard.",
+  "external_cohort": {
+    "status": "NOT ESTABLISHED",
+    "note": "No second, independent TB cohort was verified in this step. CRyPTIC site-holdout gives within-study independence only. A genuinely external cohort (different study and sequencing programme) remains an open requirement and is a stated limitation, not a solved problem."
+  },
+  "baselines_available": [
+    "Transparent rule baseline: presence of a WHO-graded 'Assoc w R' rpoB variant (directly implementable from tbdb)",
+    "Regularised logistic regression / gradient boosting on variant presence-absence",
+    "Neural sequence model over the rpoB region or genome-wide variant encoding"
+  ],
+  "computational_estimate": {
+    "download_gb": 0.26,
+    "download_gb_with_snp_distances": 0.71,
+    "training": "Small. Variant-matrix models train in minutes on CPU; a sequence model over rpoB is far below the Step 6B transformer cost.",
+    "partition": "mi2101x (0.1x charge) is sufficient; no multi-GPU requirement anticipated."
+  },
+  "limitations": [
+    "Single study (CRyPTIC); site-holdout is not external validation.",
+    "WHO catalogue grading is incomplete for rpoB (52% Uncertain significance), limiting its use as explanation ground truth.",
+    "Binary R/S derives from MIC thresholds; borderline MICs carry phenotype uncertainty that the binary label hides.",
+    "166 isolates are mixed-lineage, consistent with mixed infection; heteroresistance is visible in VCF FRS but not yet characterised.",
+    "2,922 samples appear in the excluded-samples file and must be screened out.",
+    "Association is not causality, and neither is evidence that a model used a variant: three distinct claims to keep separate."
+  ],
+  "alternative_if_no_go": {
+    "application": "Not required - CRyPTIC meets the data bar.",
+    "note": "Had it failed, the fallback with stronger independent ground truth would be a bacterial promoter / transcription-factor binding task with orthogonal experimental evidence (e.g. ChIP-seq or MPRA), where evidence positions are measured rather than catalogued."
+  }
+}
