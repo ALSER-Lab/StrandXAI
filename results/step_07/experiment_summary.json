@@ -1,0 +1,208 @@
+{
+  "step": 7,
+  "config": {
+    "_comment": "Step 7. Real Illumina reads as backgrounds for the V2-B rule, plus a length-matched synthetic control so the synthetic-vs-real contrast varies only background realism.",
+    "accessions": {
+      "primary_study": "PRJEB29504",
+      "_study_note": "All four primary runs share one study, one platform (Illumina HiSeq 1500) and one library strategy (WGS, paired). That is deliberate: taking 150 bp runs instead would have meant a different study and platform per species, confounding species with batch. Batch control was preferred over matching the synthetic 150 bp length.",
+      "primary": [
+        {
+          "run": "ERR2935850",
+          "sample": "SAMEA5138297",
+          "organism": "Enterococcus faecalis",
+          "platform": "Illumina HiSeq 1500",
+          "layout": "PAIRED",
+          "read_count": 18870511
+        },
+        {
+          "run": "ERR2935851",
+          "sample": "SAMEA5138298",
+          "organism": "Bacillus subtilis",
+          "platform": "Illumina HiSeq 1500",
+          "layout": "PAIRED",
+          "read_count": 23164220
+        },
+        {
+          "run": "ERR2935852",
+          "sample": "SAMEA5138299",
+          "organism": "Escherichia coli",
+          "platform": "Illumina HiSeq 1500",
+          "layout": "PAIRED",
+          "read_count": 7099045
+        },
+        {
+          "run": "ERR2935853",
+          "sample": "SAMEA5138300",
+          "organism": "Pseudomonas aeruginosa",
+          "platform": "Illumina HiSeq 1500",
+          "layout": "PAIRED",
+          "read_count": 7386928
+        }
+      ],
+      "heldout": [
+        {
+          "run": "DRR058053",
+          "study": "PRJDB4712",
+          "organism": "Bacillus subtilis",
+          "platform": "Illumina MiSeq"
+        },
+        {
+          "run": "DRR018435",
+          "study": "PRJDB2638",
+          "organism": "Escherichia coli",
+          "platform": "Illumina MiSeq",
+          "_swap_note": "DRR002018 was replaced: its 100 bp reads are shorter than the 101 bp model input, so every read was dropped and E. coli silently had no held-out test set."
+        },
+        {
+          "run": "DRR021795",
+          "study": "PRJDB2736",
+          "organism": "Pseudomonas aeruginosa",
+          "platform": "Illumina MiSeq"
+        },
+        {
+          "run": "DRR126419",
+          "study": "PRJDB6823",
+          "organism": "Enterococcus faecalis",
+          "platform": "Illumina MiSeq"
+        }
+      ],
+      "_heldout_note": "Independent runs from different studies, used only as the Experiment B test set. They also differ in platform, so a drop there confounds run and platform; this is stated rather than claimed as pure run-independence."
+    },
+    "read_length": 101,
+    "_read_length_note": "The verified runs are uniformly 101 bp. The brief anticipated 150 bp; using the genuine length was preferred over selecting worse-controlled accessions or concatenating reads.",
+    "quality_filters": {
+      "min_length": 101,
+      "min_mean_quality": 20,
+      "max_ambiguous": 0
+    },
+    "controlled": {
+      "motif_a": "ACGTTGCA",
+      "motif_b": "TGACCATG",
+      "gap_range": [
+        10,
+        30
+      ],
+      "pairs_per_run": 1500,
+      "seed": 7,
+      "split_fractions": [
+        0.7,
+        0.15,
+        0.15
+      ]
+    },
+    "synthetic_control": {
+      "benchmark": "v2b",
+      "lengths": [
+        101
+      ],
+      "n_per_length": 4000,
+      "seed": 2026,
+      "_purpose": "Length-matched synthetic background. The real-vs-synthetic contrast then varies background realism only."
+    },
+    "species": {
+      "per_species": 4000,
+      "read_length": 101,
+      "seed": 11
+    },
+    "training": {
+      "cnn": {
+        "epochs": 60,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "patience": 10,
+        "monitor": "roc_auc",
+        "threshold": 0.5
+      },
+      "nt_finetune": {
+        "epochs": 40,
+        "batch_size": 32,
+        "learning_rate": 3e-05,
+        "weight_decay": 0.01,
+        "patience": 12,
+        "monitor": "roc_auc",
+        "threshold": 0.5
+      }
+    },
+    "models": [
+      "standard",
+      "rc_augmented"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "xai": {
+      "subset_size": 80,
+      "top_k": 16,
+      "integrated_gradient_steps": 32,
+      "_subset_note": "Raised from Step 6B's 40 per cell, as the brief asked, now that budgets are known."
+    },
+    "faithfulness": {
+      "operators": [
+        "random_substitution",
+        "composition_matched",
+        "all_a"
+      ],
+      "primary_operators": [
+        "random_substitution",
+        "composition_matched"
+      ],
+      "ood_control_operators": [
+        "all_a"
+      ],
+      "_excluded": "zero_mask, for the transformer only, for the Step 6B tokenization reason",
+      "top_k": 16,
+      "bootstrap": {
+        "n_resamples": 2000,
+        "seed": 707,
+        "confidence": 0.95
+      }
+    },
+    "primary_contrasts": [
+      "real-read background vs length-matched synthetic: evaluator ranking stability",
+      "standard vs RC-augmented training: strand consistency",
+      "composition-aware vs random substitution: faithfulness scores and ranking"
+    ],
+    "_multiplicity": "Three pre-specified contrasts; Bonferroni alpha = 0.0167 reported with nominal 95% intervals. Everything else exploratory."
+  },
+  "primary_contrasts": [
+    "real-read background vs length-matched synthetic: evaluator ranking stability",
+    "standard vs RC-augmented training: strand consistency",
+    "composition-aware vs random substitution: faithfulness scores and ranking"
+  ],
+  "bonferroni_alpha": 0.016666666666666666,
+  "arms": [
+    "real_v1",
+    "synth101"
+  ],
+  "n_classification_rows": 21,
+  "n_localization_rows": 28,
+  "n_faithfulness_rows": 63360,
+  "artifacts": {
+    "real_v1": {
+      "checkpoint_manifest": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_07/real_v1/checkpoint_manifest.json",
+      "attribution_checksums": {
+        "L101_rc_augmented_seed0.npz": "3fd950dc96a8a8eee7a2bf3ddb7e3cb7d899c7624eabf3ba8b7d81b4ccede31e",
+        "L101_rc_augmented_seed1.npz": "14fc26d05862014801083539a2a681c3b4f952b0f874530ae08cbc2570fbe727",
+        "L101_rc_augmented_seed2.npz": "7823629c28b51620cb24dee4d917f27a578959a51ad93e3c6b8ea2a2d9aa4298",
+        "L101_standard_seed0.npz": "c1e95c2040323cc3225a0f11d6ee3bd6b08a66166440e1187cbd48a376f4e7a1",
+        "L101_standard_seed1.npz": "098e127d84e442df5554d4aa50f71254496f97bdd53c63b9055c0e4edd1f89b9",
+        "L101_standard_seed2.npz": "f2cca18118e90f97b6875e44381e9caab9fd292958ecce696169e7b784ca272e"
+      }
+    },
+    "synth101": {
+      "checkpoint_manifest": "/work1/malser/ssalemghahfarokhi1/strandxai/outputs/step_07/synth101/checkpoint_manifest.json",
+      "attribution_checksums": {
+        "L101_rc_augmented_seed0.npz": "698ab05ba933433b1a60bf094b6a58edec4e94eaab386606f0c3fb3a3549e206",
+        "L101_rc_augmented_seed1.npz": "946d608f9ce4c926b1d898b982518ce2fee5fe1179c79be806c823bc8ca45217",
+        "L101_rc_augmented_seed2.npz": "560d7073a235acbf38f3b28d8ef85699f384a5b08fc063333a3b29bd42a93ced",
+        "L101_standard_seed0.npz": "4879571dd1240b77268ec77ebb80573245ac69aef2ef4429973993f10d203621",
+        "L101_standard_seed1.npz": "75fae0748e512a74610d12b2c27f8f0648fc548289d56401c6a0503786656f81",
+        "L101_standard_seed2.npz": "fe16356bb3d564448762f76a9fd9e78a5a7ccf6f65bb5b1ef3a0d958b49a0261"
+      }
+    }
+  },
+  "runtime_seconds": 1508.5
+}

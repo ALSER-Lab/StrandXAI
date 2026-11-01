@@ -1,0 +1,25 @@
+seed,split,species,n,accuracy
+0,val,Bacillus subtilis,1739,0.667625071880391
+0,val,Enterococcus faecalis,1740,0.8373563218390805
+0,val,Escherichia coli,1748,0.7425629290617849
+0,val,Pseudomonas aeruginosa,1057,0.8789025543992431
+0,test,Bacillus subtilis,4000,0.6375
+0,test,Enterococcus faecalis,4000,0.81125
+0,test,Escherichia coli,4000,0.695
+0,test,Pseudomonas aeruginosa,4000,0.8455
+1,val,Bacillus subtilis,1739,0.7561817136285222
+1,val,Enterococcus faecalis,1740,0.7994252873563218
+1,val,Escherichia coli,1748,0.6762013729977117
+1,val,Pseudomonas aeruginosa,1057,0.879848628192999
+1,test,Bacillus subtilis,4000,0.744
+1,test,Enterococcus faecalis,4000,0.768
+1,test,Escherichia coli,4000,0.62175
+1,test,Pseudomonas aeruginosa,4000,0.8485
+2,val,Bacillus subtilis,1739,0.648073605520414
+2,val,Enterococcus faecalis,1740,0.8344827586206897
+2,val,Escherichia coli,1748,0.7374141876430206
+2,val,Pseudomonas aeruginosa,1057,0.923368022705771
+2,test,Bacillus subtilis,4000,0.6125
+2,test,Enterococcus faecalis,4000,0.79675
+2,test,Escherichia coli,4000,0.70225
+2,test,Pseudomonas aeruginosa,4000,0.9005

@@ -210,12 +210,19 @@ def run_architecture(
     device: str = "auto",
     stages: tuple[str, ...] = ("train", "counterfactuals", "attribute", "faithfulness"),
     verbose: bool = True,
+    work_dir: Path | str | None = None,
 ) -> dict[str, Any]:
+    """``work_dir`` scopes outputs per run.
+
+    Without it the directory is keyed on the architecture alone, so a later
+    step reusing the same architecture on different data would read the
+    earlier step's stale attribution arrays.
+    """
     started = time.time()
     device_obj = resolve_device(device) if isinstance(device, str) else device
     spec = config["architectures"][architecture]
     cnn_config = DilatedCNNConfig.from_dict(spec)
-    work_dir = work_dir_for(architecture)
+    work_dir = Path(work_dir) if work_dir else work_dir_for(architecture)
     checkpoint_dir = work_dir / "checkpoints"
     attribution_dir = work_dir / "attributions"
     for directory in (checkpoint_dir, attribution_dir):
