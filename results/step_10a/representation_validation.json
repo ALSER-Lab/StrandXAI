@@ -1,0 +1,165 @@
+{
+  "step": "10A",
+  "task": "3 (input representations)",
+  "isolates_used": 28824,
+  "is_sample": false,
+  "reference": {
+    "accession": "NC_000962.3",
+    "length": 4411532,
+    "annotation": "RefSeq GCF_000195955.2_ASM19595v2"
+  },
+  "coordinate_validation": {
+    "region": "rpoB",
+    "locus_tag": "Rv0667",
+    "span": "NC_000962.3:759807-763325",
+    "strand": "+",
+    "length_bp": 3519,
+    "codons": 1173,
+    "start_codon": "TTG",
+    "stop_codon": "TAA",
+    "internal_stops": 0,
+    "sentinel_codons": {
+      "435": "D",
+      "445": "H",
+      "450": "S"
+    },
+    "rrdr_codons": [
+      426,
+      452
+    ],
+    "annotation_source": "RefSeq GCF_000195955.2_ASM19595v2"
+  },
+  "regions": {
+    "rpoB": {
+      "locus_tag": "Rv0667",
+      "start": 759807,
+      "end": 763325,
+      "strand": "+",
+      "length": 3519,
+      "role": "target"
+    },
+    "dnaE1": {
+      "locus_tag": "Rv1547",
+      "start": 1747694,
+      "end": 1751248,
+      "strand": "+",
+      "length": 3555,
+      "role": "control"
+    },
+    "narG": {
+      "locus_tag": "Rv1161",
+      "start": 1287328,
+      "end": 1291026,
+      "strand": "+",
+      "length": 3699,
+      "role": "control"
+    }
+  },
+  "control_region_rule": "forward-strand CDS within +/-20% of rpoB length, absent from the WHO v2 catalogue for every drug, not PE/PPE, valid ORF; then closest GC to rpoB. Selects dnaE1; narG retained as a declared secondary control.",
+  "variant_representation": {
+    "encoding": {
+      "reference": 0,
+      "alternate": 1,
+      "missing": 2
+    },
+    "missing_is_explicit": true,
+    "genome_wide_min_freq": 0.01,
+    "feature_counts": {
+      "rpoB": 808,
+      "dnaE1": 523,
+      "narG": 674,
+      "genome_wide_baseline": 6727
+    },
+    "missingness_rpoB": {
+      "n_features": 808,
+      "n_isolates": 28824,
+      "missing_per_isolate_median": 0,
+      "missing_per_isolate_max": 52,
+      "missing_fraction_mean": 0.00043916235920011653
+    },
+    "missingness_control": {
+      "n_features": 523,
+      "n_isolates": 28824,
+      "missing_per_isolate_median": 0,
+      "missing_per_isolate_max": 3,
+      "missing_fraction_mean": 2.1558940950525083e-05
+    }
+  },
+  "sequence_representation": {
+    "region": "rpoB",
+    "length_bp": 3519,
+    "coordinate_anchored": true,
+    "indel_handling": "not applied as length changes; the region stays 3519 bp so position i always means the same genomic base, which is what makes reverse-complement attribution alignment well defined. Indels are carried as separate variant features.",
+    "uncertain_alleles": "uncallable and heteroresistant positions become N",
+    "reconstruction_report": {
+      "isolates_reconstructed": 28824,
+      "substitutions_applied": 34185,
+      "positions_masked_uncallable": 4722,
+      "positions_masked_heteroresistant": 1055,
+      "positions_masked_indel_span": 0,
+      "indel_calls_inside_region": 0
+    },
+    "n_bases_per_isolate_median": 0,
+    "n_bases_per_isolate_p95": 0,
+    "per_isolate_checks_sample": [
+      {
+        "uniqueid": "site.02.subj.0001.lab.2014222001.iso.1",
+        "length": 3519,
+        "differences_from_reference": 0,
+        "n_count": 0,
+        "rc_involution_ok": true,
+        "rc_length_ok": true
+      },
+      {
+        "uniqueid": "site.02.subj.0002.lab.2014222005.iso.1",
+        "length": 3519,
+        "differences_from_reference": 1,
+        "n_count": 0,
+        "rc_involution_ok": true,
+        "rc_length_ok": true
+      },
+      {
+        "uniqueid": "site.02.subj.0004.lab.2014222010.iso.1",
+        "length": 3519,
+        "differences_from_reference": 0,
+        "n_count": 0,
+        "rc_involution_ok": true,
+        "rc_length_ok": true
+      },
+      {
+        "uniqueid": "site.02.subj.0005.lab.2014222011.iso.1",
+        "length": 3519,
+        "differences_from_reference": 1,
+        "n_count": 0,
+        "rc_involution_ok": true,
+        "rc_length_ok": true
+      },
+      {
+        "uniqueid": "site.02.subj.0006.lab.2014222013.iso.1",
+        "length": 3519,
+        "differences_from_reference": 1,
+        "n_count": 0,
+        "rc_involution_ok": true,
+        "rc_length_ok": true
+      }
+    ],
+    "reverse_complement_checks": {
+      "double_rc_is_identity": true,
+      "rc_length_preserved": true,
+      "rc_position_mapping_is_involution": true,
+      "rc_of_codon450_maps_to_expected_index": 2171
+    }
+  },
+  "strand_caveat": "Reverse-complement agreement is a meaningful test for the sequence model, where the input genuinely changes. It is close to vacuous for an orientation-normalised variant matrix, whose features are defined on the forward reference regardless of read strand. Phase B must not report one as though it were the other.",
+  "call_audit": {
+    "variant_rows_scanned": 43814354,
+    "rows_null_uncallable": 3218343,
+    "rows_minor_heteroresistant": 4719215,
+    "rows_indel": 3279458,
+    "rows_clean_homozygous_snp": 32597296,
+    "rows_dropped_low_coverage": 716028,
+    "rows_dropped_repeat_region": 3746833,
+    "rows_unclassified": 42,
+    "isolates_with_variant_rows": 28589
+  }
+}

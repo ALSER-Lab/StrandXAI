@@ -421,3 +421,61 @@ are reported, not corrected away.
 validation; do not cite the 3rd edition for specific grades until Annex B
 resolves. **Required:** compute the SNP-distance matrix and verify no clonal
 cluster straddles the dev/test boundary.
+
+## Step 10 Phase A — Genomic preparation and leakage validation (Complete)
+
+Data preparation, clonality audit and representation construction only. No
+model trained, no StrandGuard code, no test labels used.
+**Decision: CONDITIONAL GO for Phase B (prediction training).**
+→ [report](../reports/step_10a_genomic_preparation.md)
+
+**The cohort reproduces Step 9A exactly** from Release 3 phenotypes — 28,824
+isolates, 16 sites, 15 countries, test 8,051 / development 20,773 — with every
+excluded isolate accounted for and SHA-256 pinned for every source file. R1
+labels are never read. Of 43.8M cohort variant rows, 74.4% are clean
+homozygous SNPs, 10.8% heteroresistant, 7.3% uncallable and 7.5% indels.
+
+**A blocking assumption was refuted by its own test.** The audit was first
+built on sublineage blocking; the validation showed sublineage labels are
+hierarchical, so **30.05% of isolates carry a parent-level label** and
+near-identical genomes land in different blocks. Blocking would have missed
+**55,561 of 149,451 close pairs (37.2%)** — under-counting clonality, the one
+direction a leakage audit must never err. Blocking was removed, not replaced.
+
+**The search is exact.** All **415,397,076** pairs compared, streamed so no
+dense matrix is built, gated by the provable bound
+`d ≥ |A xor B| − |skip_a| − |skip_b|`, which can only understate the distance.
+82.4% discarded by the bound; 589 min single-core on `mi2101x` (~1 node-hour).
+
+**A validity floor was needed.** 41,341 raw close pairs had *zero* comparable
+positions, from 495 isolates with almost no usable calls — "no data" read as
+"identical". A floor of 100 comparable positions retains 99,910 pairs.
+
+**Cross-partition leakage exists.** At ≤12 SNPs: 2,164 clusters, 300 spanning
+the development/test boundary, and **474 test isolates (5.9%) have a
+development clone**. Country separation did not prevent genomic leakage.
+Single-linkage chains inflate clusters (largest 2,284 across 14 countries), so
+the correction operates on pairs: **drop the 912 development isolates within 12
+SNPs of any test isolate**, phenotype never consulted, **test partition
+preserved in full** (27,912 total; development 19,861 at prev 0.2754).
+
+**rpoB coordinates validated against the reference** (`Rv0667`,
+759,807–763,325): 3,519 bp, TTG…TAA, 1,173 codons, no internal stops, and
+codons 435=D / 445=H / 450=S — tying annotation, reference and WHO codon
+numbering together. Both representations built with missingness as an explicit
+third state; RC involution verified.
+
+**No non-circular explanation ground truth exists.** WHO v2 is frozen and
+version-pinned (confirmed identical to what Release 3's `EFFECTS.parquet`
+ships), but only **8 of 26** WHO-associated codons are rifampicin contacts in
+PDB 5UHB — **S450 (7.49 Å) and H445 (11.70 Å) are not** — so structural
+contact would score the most important explanation a model could give as
+wrong. CARD is a strict superset of the WHO set, so it is broader curation,
+not independent confirmation. Causality is reported **NOT MEASURABLE**.
+
+**Conditions before Phase B:** apply the ≤12 SNP correction; never touch the
+test partition until everything is frozen; report with and without the 293
+non-*M. tuberculosis* isolates (incl. 80 BCG vaccine strains, near-
+deterministically susceptible); never use WHO grades or `EFFECTS` predictions
+as training labels; claim agreement, not explanation correctness.
+

@@ -1,0 +1,1842 @@
+{
+  "step": "10A",
+  "task": "2 (genomic clonality audit)",
+  "distance_definition": {
+    "unit": "core-genome SNP differences over positions callable in BOTH isolates",
+    "min_coverage": 10,
+    "repeat_regions_excluded": [
+      "PE",
+      "PPE"
+    ],
+    "indels": "excluded from the distance and counted separately",
+    "uncallable_positions": "excluded for that isolate; never read as reference",
+    "heteroresistant_positions": "excluded; neither reference nor alternate",
+    "multi_allelic_positions": "counted once, not twice",
+    "absence_of_a_row": "treated as a called reference base, justified because the release emits a row for every non-reference and every uncallable position"
+  },
+  "thresholds": [
+    5,
+    12,
+    20
+  ],
+  "primary_threshold": 12,
+  "call_audit": {
+    "variant_rows_scanned": 43814354,
+    "rows_null_uncallable": 3218343,
+    "rows_minor_heteroresistant": 4719215,
+    "rows_indel": 3279458,
+    "rows_clean_homozygous_snp": 32597296,
+    "rows_dropped_low_coverage": 716028,
+    "rows_dropped_repeat_region": 3746833,
+    "rows_unclassified": 42,
+    "isolates_with_variant_rows": 28589
+  },
+  "isolates": {
+    "n": 28824,
+    "with_no_variant_rows": 235,
+    "snps_per_isolate_median": 973,
+    "snps_per_isolate_p05": 434,
+    "snps_per_isolate_p95": 1745,
+    "uncallable_positions_median": 82,
+    "uncallable_positions_p95": 357,
+    "heteroresistant_positions_median": 139,
+    "heteroresistant_positions_p95": 287
+  },
+  "search": {
+    "strategy": "EXACT all-pairs; no blocking. The dense matrix is never materialised: pairs are streamed and only close ones kept.",
+    "total_pairs": 415397076,
+    "pairs_examined": 415397076,
+    "discarded_by_provable_early_exit": 342403405,
+    "pairs_fully_evaluated": 72993671,
+    "early_exit_bound": "d(a,b) >= |A xor B| - |skip_a| - |skip_b|; it can only understate the distance, so no close pair is discarded",
+    "runtime_minutes": 589.0
+  },
+  "rejected_blocking_approach": {
+    "approach_rejected": "blocking pairwise comparisons by SUBLINEAGE",
+    "reason": "sublineage labels are hierarchical, so an isolate called at a parent level (e.g. lineage2.2) and a near-identical one called at a child level (lineage2.2.7) fall in different blocks",
+    "isolates_with_a_parent_level_label": 8661,
+    "fraction_of_cohort": 0.3005,
+    "ambiguous_labels_containing_slash": 333,
+    "close_pairs_that_cross_sublineage_blocks": 55561,
+    "close_pairs_total": 149451,
+    "fraction_of_close_pairs_blocking_would_have_missed": 0.3718,
+    "resolution": "blocking abandoned; every pair is compared exactly"
+  },
+  "comparison_validity": {
+    "note": "a distance is only meaningful over positions callable in both isolates; this records how many differing-or-variant positions were actually evaluable for each reported pair",
+    "comparable_positions_median": 672,
+    "comparable_positions_p05": 0,
+    "pairs_with_fewer_than_100_comparable_positions": 49541
+  },
+  "raw_by_threshold_unfiltered": {
+    "5": {
+      "valid_pairs_at_or_below_threshold": 10638,
+      "clusters": 1370,
+      "isolates_in_clusters": 4488,
+      "largest_cluster": 372,
+      "cluster_size_p50": 2,
+      "clusters_spanning_sites": 264,
+      "clusters_spanning_countries": 264,
+      "clusters_spanning_partitions": 244,
+      "isolates_in_partition_spanning_clusters": 967,
+      "development_side_isolates": 673,
+      "test_side_isolates": 294,
+      "largest_spanning_clusters": [
+        {
+          "size": 372,
+          "countries": [
+            "Brazil",
+            "China",
+            "Germany",
+            "India",
+            "Italy",
+            "Peru",
+            "South Africa",
+            "Switzerland",
+            "United Kingdom",
+            "Vietnam"
+          ],
+          "n_test": 21,
+          "n_development": 351
+        },
+        {
+          "size": 32,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Sweden"
+          ],
+          "n_test": 9,
+          "n_development": 23
+        },
+        {
+          "size": 31,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 30
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 5,
+          "n_development": 7
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 3,
+          "n_development": 9
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 10,
+          "n_development": 2
+        },
+        {
+          "size": 10,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 8,
+          "n_development": 2
+        },
+        {
+          "size": 7,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 6
+        },
+        {
+          "size": 5,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 1,
+          "n_development": 4
+        },
+        {
+          "size": 4,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 3
+        },
+        {
+          "size": 4,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 3
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        }
+      ]
+    },
+    "12": {
+      "valid_pairs_at_or_below_threshold": 40724,
+      "clusters": 2164,
+      "isolates_in_clusters": 9182,
+      "largest_cluster": 2284,
+      "cluster_size_p50": 2,
+      "clusters_spanning_sites": 398,
+      "clusters_spanning_countries": 389,
+      "clusters_spanning_partitions": 300,
+      "isolates_in_partition_spanning_clusters": 3085,
+      "development_side_isolates": 2180,
+      "test_side_isolates": 905,
+      "largest_spanning_clusters": [
+        {
+          "size": 2284,
+          "countries": [
+            "Brazil",
+            "Canada",
+            "China",
+            "Germany",
+            "India",
+            "Italy",
+            "Peru",
+            "South Africa",
+            "Spain",
+            "Sweden",
+            "Switzerland",
+            "United Kingdom",
+            "United States",
+            "Vietnam"
+          ],
+          "n_test": 535,
+          "n_development": 1749
+        },
+        {
+          "size": 22,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 21,
+          "n_development": 1
+        },
+        {
+          "size": 19,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 4,
+          "n_development": 15
+        },
+        {
+          "size": 17,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 6,
+          "n_development": 11
+        },
+        {
+          "size": 17,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 1,
+          "n_development": 16
+        },
+        {
+          "size": 14,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 7,
+          "n_development": 7
+        },
+        {
+          "size": 14,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 12,
+          "n_development": 2
+        },
+        {
+          "size": 14,
+          "countries": [
+            "Italy",
+            "South Africa",
+            "United Kingdom"
+          ],
+          "n_test": 11,
+          "n_development": 3
+        },
+        {
+          "size": 11,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 10
+        },
+        {
+          "size": 11,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 1,
+          "n_development": 10
+        },
+        {
+          "size": 11,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 10
+        },
+        {
+          "size": 10,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Sweden",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 9
+        },
+        {
+          "size": 8,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 7
+        },
+        {
+          "size": 7,
+          "countries": [
+            "Italy",
+            "Sweden"
+          ],
+          "n_test": 6,
+          "n_development": 1
+        },
+        {
+          "size": 7,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Sweden"
+          ],
+          "n_test": 2,
+          "n_development": 5
+        },
+        {
+          "size": 6,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 5
+        },
+        {
+          "size": 6,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 5
+        },
+        {
+          "size": 6,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 1,
+          "n_development": 5
+        },
+        {
+          "size": 6,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 5,
+          "n_development": 1
+        },
+        {
+          "size": 6,
+          "countries": [
+            "Germany",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 5
+        }
+      ]
+    },
+    "20": {
+      "valid_pairs_at_or_below_threshold": 99910,
+      "clusters": 2513,
+      "isolates_in_clusters": 13409,
+      "largest_cluster": 4693,
+      "cluster_size_p50": 2,
+      "clusters_spanning_sites": 549,
+      "clusters_spanning_countries": 525,
+      "clusters_spanning_partitions": 370,
+      "isolates_in_partition_spanning_clusters": 6101,
+      "development_side_isolates": 4417,
+      "test_side_isolates": 1684,
+      "largest_spanning_clusters": [
+        {
+          "size": 4693,
+          "countries": [
+            "Australia",
+            "Brazil",
+            "Canada",
+            "China",
+            "Germany",
+            "India",
+            "Italy",
+            "Peru",
+            "South Africa",
+            "Spain",
+            "Sweden",
+            "Switzerland",
+            "United Kingdom",
+            "United States",
+            "Vietnam"
+          ],
+          "n_test": 1169,
+          "n_development": 3524
+        },
+        {
+          "size": 109,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 1,
+          "n_development": 108
+        },
+        {
+          "size": 68,
+          "countries": [
+            "Germany",
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 67
+        },
+        {
+          "size": 39,
+          "countries": [
+            "Canada",
+            "Italy",
+            "United Kingdom",
+            "United States"
+          ],
+          "n_test": 4,
+          "n_development": 35
+        },
+        {
+          "size": 27,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Sweden"
+          ],
+          "n_test": 1,
+          "n_development": 26
+        },
+        {
+          "size": 24,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Spain",
+            "United Kingdom"
+          ],
+          "n_test": 19,
+          "n_development": 5
+        },
+        {
+          "size": 22,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 21,
+          "n_development": 1
+        },
+        {
+          "size": 21,
+          "countries": [
+            "Germany",
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 5,
+          "n_development": 16
+        },
+        {
+          "size": 19,
+          "countries": [
+            "Germany",
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 6,
+          "n_development": 13
+        },
+        {
+          "size": 17,
+          "countries": [
+            "Italy",
+            "South Africa",
+            "United Kingdom"
+          ],
+          "n_test": 11,
+          "n_development": 6
+        },
+        {
+          "size": 16,
+          "countries": [
+            "Germany",
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 15
+        },
+        {
+          "size": 15,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 8,
+          "n_development": 7
+        },
+        {
+          "size": 15,
+          "countries": [
+            "Canada",
+            "India"
+          ],
+          "n_test": 14,
+          "n_development": 1
+        },
+        {
+          "size": 14,
+          "countries": [
+            "Canada",
+            "Germany",
+            "Vietnam"
+          ],
+          "n_test": 2,
+          "n_development": 12
+        },
+        {
+          "size": 13,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 2,
+          "n_development": 11
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 11
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 9,
+          "n_development": 3
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 11,
+          "n_development": 1
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Spain",
+            "United Kingdom"
+          ],
+          "n_test": 2,
+          "n_development": 10
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 2,
+          "n_development": 10
+        }
+      ]
+    }
+  },
+  "validity_filter": {
+    "floor_comparable_positions": 100,
+    "pairs_total": 149451,
+    "pairs_with_zero_comparable_positions": 41341,
+    "pairs_below_floor": 49541,
+    "pairs_retained": 99910,
+    "isolates_involved_in_below_floor_pairs": 495,
+    "interpretation": "below-floor pairs cannot distinguish an identical genome from absent data and are excluded; counting them would invent leakage"
+  },
+  "isolates_with_insufficient_callable_data": {
+    "count": 495,
+    "note": "these isolates appear only in pairs with too few mutually callable positions; the search cannot tell an identical genome from absent data for them, so they support no relatedness judgement",
+    "examples": [
+      "site.02.subj.0070.lab.22A021.iso.1",
+      "site.02.subj.0071.lab.22A022.iso.1",
+      "site.02.subj.0072.lab.22A023.iso.1",
+      "site.02.subj.0163.lab.2013232018.iso.1",
+      "site.02.subj.0164.lab.2013232013.iso.1",
+      "site.02.subj.0165.lab.2013232011.iso.1",
+      "site.02.subj.0166.lab.2013232010.iso.1",
+      "site.02.subj.0167.lab.2013232005.iso.1",
+      "site.02.subj.0168.lab.2013232003.iso.1",
+      "site.02.subj.0169.lab.2013232002.iso.1"
+    ]
+  },
+  "leakage_correction": {
+    "5": {
+      "rule": "drop the development-side isolates of every cluster that spans the development/test boundary; the sequestered test countries are preserved",
+      "phenotype_consulted": false,
+      "threshold_used": 5,
+      "floor_comparable_positions": 100,
+      "isolates_dropped": 673,
+      "fraction_of_cohort_dropped": 0.02335,
+      "before": {
+        "all": {
+          "n": 28824,
+          "R": 9145,
+          "S": 19679,
+          "prevalence": 0.3173
+        },
+        "development": {
+          "n": 20773,
+          "R": 5989,
+          "S": 14784,
+          "prevalence": 0.2883
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "after": {
+        "all": {
+          "n": 28151,
+          "R": 8772,
+          "S": 19379,
+          "prevalence": 0.3116
+        },
+        "development": {
+          "n": 20100,
+          "R": 5616,
+          "S": 14484,
+          "prevalence": 0.2794
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "test_partition_unchanged": true
+    },
+    "12": {
+      "rule": "drop the development-side isolates of every cluster that spans the development/test boundary; the sequestered test countries are preserved",
+      "phenotype_consulted": false,
+      "threshold_used": 12,
+      "floor_comparable_positions": 100,
+      "isolates_dropped": 2180,
+      "fraction_of_cohort_dropped": 0.07563,
+      "before": {
+        "all": {
+          "n": 28824,
+          "R": 9145,
+          "S": 19679,
+          "prevalence": 0.3173
+        },
+        "development": {
+          "n": 20773,
+          "R": 5989,
+          "S": 14784,
+          "prevalence": 0.2883
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "after": {
+        "all": {
+          "n": 26644,
+          "R": 7827,
+          "S": 18817,
+          "prevalence": 0.2938
+        },
+        "development": {
+          "n": 18593,
+          "R": 4671,
+          "S": 13922,
+          "prevalence": 0.2512
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "test_partition_unchanged": true
+    },
+    "20": {
+      "rule": "drop the development-side isolates of every cluster that spans the development/test boundary; the sequestered test countries are preserved",
+      "phenotype_consulted": false,
+      "threshold_used": 20,
+      "floor_comparable_positions": 100,
+      "isolates_dropped": 4417,
+      "fraction_of_cohort_dropped": 0.15324,
+      "before": {
+        "all": {
+          "n": 28824,
+          "R": 9145,
+          "S": 19679,
+          "prevalence": 0.3173
+        },
+        "development": {
+          "n": 20773,
+          "R": 5989,
+          "S": 14784,
+          "prevalence": 0.2883
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "after": {
+        "all": {
+          "n": 24407,
+          "R": 6569,
+          "S": 17838,
+          "prevalence": 0.2691
+        },
+        "development": {
+          "n": 16356,
+          "R": 3413,
+          "S": 12943,
+          "prevalence": 0.2087
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "test_partition_unchanged": true
+    }
+  },
+  "headline": {
+    "primary_threshold": 12,
+    "valid_clonal_pairs": 40724,
+    "clusters": 2164,
+    "clusters_spanning_partitions": 300,
+    "isolates_affected": 3085,
+    "cross_partition_leakage_exists": true,
+    "test_isolates_with_a_development_clone": 474,
+    "recommended_correction_drops": 912,
+    "cohort_after_correction": 27912
+  },
+  "by_threshold": {
+    "5": {
+      "valid_pairs_at_or_below_threshold": 10638,
+      "clusters": 1370,
+      "isolates_in_clusters": 4488,
+      "largest_cluster": 372,
+      "cluster_size_p50": 2,
+      "clusters_spanning_sites": 264,
+      "clusters_spanning_countries": 264,
+      "clusters_spanning_partitions": 244,
+      "isolates_in_partition_spanning_clusters": 967,
+      "development_side_isolates": 673,
+      "test_side_isolates": 294,
+      "largest_spanning_clusters": [
+        {
+          "size": 372,
+          "countries": [
+            "Brazil",
+            "China",
+            "Germany",
+            "India",
+            "Italy",
+            "Peru",
+            "South Africa",
+            "Switzerland",
+            "United Kingdom",
+            "Vietnam"
+          ],
+          "n_test": 21,
+          "n_development": 351
+        },
+        {
+          "size": 32,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Sweden"
+          ],
+          "n_test": 9,
+          "n_development": 23
+        },
+        {
+          "size": 31,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 30
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 5,
+          "n_development": 7
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 3,
+          "n_development": 9
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 10,
+          "n_development": 2
+        },
+        {
+          "size": 10,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 8,
+          "n_development": 2
+        },
+        {
+          "size": 7,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 6
+        },
+        {
+          "size": 5,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 1,
+          "n_development": 4
+        },
+        {
+          "size": 4,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 3
+        },
+        {
+          "size": 4,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 3
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        },
+        {
+          "size": 2,
+          "countries": [
+            "Australia",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 1
+        }
+      ]
+    },
+    "12": {
+      "valid_pairs_at_or_below_threshold": 40724,
+      "clusters": 2164,
+      "isolates_in_clusters": 9182,
+      "largest_cluster": 2284,
+      "cluster_size_p50": 2,
+      "clusters_spanning_sites": 398,
+      "clusters_spanning_countries": 389,
+      "clusters_spanning_partitions": 300,
+      "isolates_in_partition_spanning_clusters": 3085,
+      "development_side_isolates": 2180,
+      "test_side_isolates": 905,
+      "largest_spanning_clusters": [
+        {
+          "size": 2284,
+          "countries": [
+            "Brazil",
+            "Canada",
+            "China",
+            "Germany",
+            "India",
+            "Italy",
+            "Peru",
+            "South Africa",
+            "Spain",
+            "Sweden",
+            "Switzerland",
+            "United Kingdom",
+            "United States",
+            "Vietnam"
+          ],
+          "n_test": 535,
+          "n_development": 1749
+        },
+        {
+          "size": 22,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 21,
+          "n_development": 1
+        },
+        {
+          "size": 19,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 4,
+          "n_development": 15
+        },
+        {
+          "size": 17,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 6,
+          "n_development": 11
+        },
+        {
+          "size": 17,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 1,
+          "n_development": 16
+        },
+        {
+          "size": 14,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 7,
+          "n_development": 7
+        },
+        {
+          "size": 14,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 12,
+          "n_development": 2
+        },
+        {
+          "size": 14,
+          "countries": [
+            "Italy",
+            "South Africa",
+            "United Kingdom"
+          ],
+          "n_test": 11,
+          "n_development": 3
+        },
+        {
+          "size": 11,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 10
+        },
+        {
+          "size": 11,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 1,
+          "n_development": 10
+        },
+        {
+          "size": 11,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 10
+        },
+        {
+          "size": 10,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Sweden",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 9
+        },
+        {
+          "size": 8,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 7
+        },
+        {
+          "size": 7,
+          "countries": [
+            "Italy",
+            "Sweden"
+          ],
+          "n_test": 6,
+          "n_development": 1
+        },
+        {
+          "size": 7,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Sweden"
+          ],
+          "n_test": 2,
+          "n_development": 5
+        },
+        {
+          "size": 6,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 5
+        },
+        {
+          "size": 6,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 5
+        },
+        {
+          "size": 6,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 1,
+          "n_development": 5
+        },
+        {
+          "size": 6,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 5,
+          "n_development": 1
+        },
+        {
+          "size": 6,
+          "countries": [
+            "Germany",
+            "Vietnam"
+          ],
+          "n_test": 1,
+          "n_development": 5
+        }
+      ]
+    },
+    "20": {
+      "valid_pairs_at_or_below_threshold": 99910,
+      "clusters": 2513,
+      "isolates_in_clusters": 13409,
+      "largest_cluster": 4693,
+      "cluster_size_p50": 2,
+      "clusters_spanning_sites": 549,
+      "clusters_spanning_countries": 525,
+      "clusters_spanning_partitions": 370,
+      "isolates_in_partition_spanning_clusters": 6101,
+      "development_side_isolates": 4417,
+      "test_side_isolates": 1684,
+      "largest_spanning_clusters": [
+        {
+          "size": 4693,
+          "countries": [
+            "Australia",
+            "Brazil",
+            "Canada",
+            "China",
+            "Germany",
+            "India",
+            "Italy",
+            "Peru",
+            "South Africa",
+            "Spain",
+            "Sweden",
+            "Switzerland",
+            "United Kingdom",
+            "United States",
+            "Vietnam"
+          ],
+          "n_test": 1169,
+          "n_development": 3524
+        },
+        {
+          "size": 109,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 1,
+          "n_development": 108
+        },
+        {
+          "size": 68,
+          "countries": [
+            "Germany",
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 67
+        },
+        {
+          "size": 39,
+          "countries": [
+            "Canada",
+            "Italy",
+            "United Kingdom",
+            "United States"
+          ],
+          "n_test": 4,
+          "n_development": 35
+        },
+        {
+          "size": 27,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Sweden"
+          ],
+          "n_test": 1,
+          "n_development": 26
+        },
+        {
+          "size": 24,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Spain",
+            "United Kingdom"
+          ],
+          "n_test": 19,
+          "n_development": 5
+        },
+        {
+          "size": 22,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 21,
+          "n_development": 1
+        },
+        {
+          "size": 21,
+          "countries": [
+            "Germany",
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 5,
+          "n_development": 16
+        },
+        {
+          "size": 19,
+          "countries": [
+            "Germany",
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 6,
+          "n_development": 13
+        },
+        {
+          "size": 17,
+          "countries": [
+            "Italy",
+            "South Africa",
+            "United Kingdom"
+          ],
+          "n_test": 11,
+          "n_development": 6
+        },
+        {
+          "size": 16,
+          "countries": [
+            "Germany",
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 1,
+          "n_development": 15
+        },
+        {
+          "size": 15,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 8,
+          "n_development": 7
+        },
+        {
+          "size": 15,
+          "countries": [
+            "Canada",
+            "India"
+          ],
+          "n_test": 14,
+          "n_development": 1
+        },
+        {
+          "size": 14,
+          "countries": [
+            "Canada",
+            "Germany",
+            "Vietnam"
+          ],
+          "n_test": 2,
+          "n_development": 12
+        },
+        {
+          "size": 13,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 2,
+          "n_development": 11
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 1,
+          "n_development": 11
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Germany",
+            "Italy"
+          ],
+          "n_test": 9,
+          "n_development": 3
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "n_test": 11,
+          "n_development": 1
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Germany",
+            "Italy",
+            "Spain",
+            "United Kingdom"
+          ],
+          "n_test": 2,
+          "n_development": 10
+        },
+        {
+          "size": 12,
+          "countries": [
+            "Italy",
+            "Peru"
+          ],
+          "n_test": 2,
+          "n_development": 10
+        }
+      ]
+    }
+  },
+  "leakage_correction_recommended": {
+    "5": {
+      "rule": "drop every development isolate that lies within the threshold of any test isolate, judged on valid pairs only; the sequestered test countries are preserved in full",
+      "preferred_over_cluster_rule_because": "single-linkage chaining produced a 2,284-isolate component spanning 14 countries at 12 SNPs, which is a graph artifact, not a clonal group",
+      "phenotype_consulted": false,
+      "threshold_used": 5,
+      "floor_comparable_positions": 100,
+      "cross_partition_valid_pairs": 399,
+      "test_isolates_with_a_development_clone": 268,
+      "test_isolates_with_a_development_clone_fraction": 0.0333,
+      "isolates_dropped": 359,
+      "fraction_of_cohort_dropped": 0.01245,
+      "before": {
+        "all": {
+          "n": 28824,
+          "R": 9145,
+          "S": 19679,
+          "prevalence": 0.3173
+        },
+        "development": {
+          "n": 20773,
+          "R": 5989,
+          "S": 14784,
+          "prevalence": 0.2883
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "after": {
+        "all": {
+          "n": 28465,
+          "R": 9026,
+          "S": 19439,
+          "prevalence": 0.3171
+        },
+        "development": {
+          "n": 20414,
+          "R": 5870,
+          "S": 14544,
+          "prevalence": 0.2875
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "test_partition_unchanged": true
+    },
+    "12": {
+      "rule": "drop every development isolate that lies within the threshold of any test isolate, judged on valid pairs only; the sequestered test countries are preserved in full",
+      "preferred_over_cluster_rule_because": "single-linkage chaining produced a 2,284-isolate component spanning 14 countries at 12 SNPs, which is a graph artifact, not a clonal group",
+      "phenotype_consulted": false,
+      "threshold_used": 12,
+      "floor_comparable_positions": 100,
+      "cross_partition_valid_pairs": 2053,
+      "test_isolates_with_a_development_clone": 474,
+      "test_isolates_with_a_development_clone_fraction": 0.0589,
+      "isolates_dropped": 912,
+      "fraction_of_cohort_dropped": 0.03164,
+      "before": {
+        "all": {
+          "n": 28824,
+          "R": 9145,
+          "S": 19679,
+          "prevalence": 0.3173
+        },
+        "development": {
+          "n": 20773,
+          "R": 5989,
+          "S": 14784,
+          "prevalence": 0.2883
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "after": {
+        "all": {
+          "n": 27912,
+          "R": 8626,
+          "S": 19286,
+          "prevalence": 0.309
+        },
+        "development": {
+          "n": 19861,
+          "R": 5470,
+          "S": 14391,
+          "prevalence": 0.2754
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "test_partition_unchanged": true
+    },
+    "20": {
+      "rule": "drop every development isolate that lies within the threshold of any test isolate, judged on valid pairs only; the sequestered test countries are preserved in full",
+      "preferred_over_cluster_rule_because": "single-linkage chaining produced a 2,284-isolate component spanning 14 countries at 12 SNPs, which is a graph artifact, not a clonal group",
+      "phenotype_consulted": false,
+      "threshold_used": 20,
+      "floor_comparable_positions": 100,
+      "cross_partition_valid_pairs": 6832,
+      "test_isolates_with_a_development_clone": 898,
+      "test_isolates_with_a_development_clone_fraction": 0.1115,
+      "isolates_dropped": 1596,
+      "fraction_of_cohort_dropped": 0.05537,
+      "before": {
+        "all": {
+          "n": 28824,
+          "R": 9145,
+          "S": 19679,
+          "prevalence": 0.3173
+        },
+        "development": {
+          "n": 20773,
+          "R": 5989,
+          "S": 14784,
+          "prevalence": 0.2883
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "after": {
+        "all": {
+          "n": 27228,
+          "R": 8224,
+          "S": 19004,
+          "prevalence": 0.302
+        },
+        "development": {
+          "n": 19177,
+          "R": 5068,
+          "S": 14109,
+          "prevalence": 0.2643
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "test_partition_unchanged": true
+    }
+  },
+  "leakage_correction_cluster_level_alternative": {
+    "5": {
+      "rule": "drop the development-side isolates of every cluster that spans the development/test boundary; the sequestered test countries are preserved",
+      "phenotype_consulted": false,
+      "threshold_used": 5,
+      "floor_comparable_positions": 100,
+      "isolates_dropped": 673,
+      "fraction_of_cohort_dropped": 0.02335,
+      "before": {
+        "all": {
+          "n": 28824,
+          "R": 9145,
+          "S": 19679,
+          "prevalence": 0.3173
+        },
+        "development": {
+          "n": 20773,
+          "R": 5989,
+          "S": 14784,
+          "prevalence": 0.2883
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "after": {
+        "all": {
+          "n": 28151,
+          "R": 8772,
+          "S": 19379,
+          "prevalence": 0.3116
+        },
+        "development": {
+          "n": 20100,
+          "R": 5616,
+          "S": 14484,
+          "prevalence": 0.2794
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "test_partition_unchanged": true
+    },
+    "12": {
+      "rule": "drop the development-side isolates of every cluster that spans the development/test boundary; the sequestered test countries are preserved",
+      "phenotype_consulted": false,
+      "threshold_used": 12,
+      "floor_comparable_positions": 100,
+      "isolates_dropped": 2180,
+      "fraction_of_cohort_dropped": 0.07563,
+      "before": {
+        "all": {
+          "n": 28824,
+          "R": 9145,
+          "S": 19679,
+          "prevalence": 0.3173
+        },
+        "development": {
+          "n": 20773,
+          "R": 5989,
+          "S": 14784,
+          "prevalence": 0.2883
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "after": {
+        "all": {
+          "n": 26644,
+          "R": 7827,
+          "S": 18817,
+          "prevalence": 0.2938
+        },
+        "development": {
+          "n": 18593,
+          "R": 4671,
+          "S": 13922,
+          "prevalence": 0.2512
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "test_partition_unchanged": true
+    },
+    "20": {
+      "rule": "drop the development-side isolates of every cluster that spans the development/test boundary; the sequestered test countries are preserved",
+      "phenotype_consulted": false,
+      "threshold_used": 20,
+      "floor_comparable_positions": 100,
+      "isolates_dropped": 4417,
+      "fraction_of_cohort_dropped": 0.15324,
+      "before": {
+        "all": {
+          "n": 28824,
+          "R": 9145,
+          "S": 19679,
+          "prevalence": 0.3173
+        },
+        "development": {
+          "n": 20773,
+          "R": 5989,
+          "S": 14784,
+          "prevalence": 0.2883
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "after": {
+        "all": {
+          "n": 24407,
+          "R": 6569,
+          "S": 17838,
+          "prevalence": 0.2691
+        },
+        "development": {
+          "n": 16356,
+          "R": 3413,
+          "S": 12943,
+          "prevalence": 0.2087
+        },
+        "test": {
+          "n": 8051,
+          "R": 3156,
+          "S": 4895,
+          "prevalence": 0.392
+        }
+      },
+      "test_partition_unchanged": true
+    }
+  }
+}
