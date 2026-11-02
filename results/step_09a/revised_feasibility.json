@@ -1,0 +1,333 @@
+{
+  "step": "9A",
+  "supersedes": "results/step_09/feasibility_decision.json (Step 9 findings retained, not overwritten)",
+  "date": "2026-11-01",
+  "recommendation": "CONDITIONAL GO",
+  "recommendation_change_from_step_9": "unchanged in verdict, but the binding conditions have changed: the WHO-grade condition is now BLOCKING for the 3rd edition and the independence assumption behind the explanation-error metric is WITHDRAWN",
+  "task_1_recommended_release": {
+    "recommended": "CRyPTIC Release 3 v3.4.1 (Zenodo DOI 10.5281/zenodo.22128395)",
+    "not_recommended": "CRyPTIC Release 1 (June 2022) as the primary cohort",
+    "reason": "R3 is the more defensible release on every verified axis, and its advantage is scientific (site and geographic diversity) rather than merely size.",
+    "verified_counts": {
+      "r3_genomes": 54057,
+      "r3_rif_dst_rows": 70175,
+      "r3_rif_phenotype": {
+        "S": 45849,
+        "R": 21951,
+        "U": 2023,
+        "I": 29,
+        "null": 323
+      },
+      "r3_rif_quality": {
+        "MEDIUM": 50779,
+        "HIGH": 17844,
+        "LOW": 1552
+      },
+      "r3_isolates_high_medium_RS": 58866,
+      "r3_discordant_dropped": 430,
+      "r3_usable_rif_with_genome": 48081,
+      "r3_usable_rif_prevalence": 0.3084,
+      "r3_pooled_ENA_label": 16696,
+      "r3_site00_not_cryptic": 1569,
+      "r3_genuine_site_labelled": 29816,
+      "r3_after_subject_dedup": 29223,
+      "r1_usable_rif": 10310,
+      "r1_prevalence": 0.4119,
+      "r1_sites": 11
+    },
+    "caution_the_53000_figure_is_not_usable_labels": "Of 54057 genomes only 48081 carry a usable consistent HIGH/MEDIUM rifampicin R/S label, and only 29816 of those carry a genuine CRyPTIC site label. The headline '~53000 records' overstates the site-holdout-capable cohort by 1.8x.",
+    "identifier_continuity_verified": {
+      "r1_candidates_found_in_r3": 10217,
+      "r1_candidates_total": 10310,
+      "fraction": 0.991,
+      "r1_excluded_found_in_r3": 0,
+      "r1_excluded_total": 2922,
+      "interpretation": "R3 uses the identical UNIQUEID schema and contains 99.1% of the Step 9 cohort verbatim, so Step 9 results remain traceable. The 2922 excluded samples were NOT rehabilitated in R3."
+    },
+    "version_differences": {
+      "phenotype_processing": "TMAS machine-learning plate reading supersedes AMyGDA. Phenotype calls are therefore not guaranteed identical to R1 for the same isolate; any reuse of Step 9 numbers must be recomputed, not carried over.",
+      "variant_calling": "R3 ships VARIANTS/MUTATIONS/EFFECTS parquet in addition to VCFs.",
+      "licensing": "R3 is explicitly CC-BY-4.0. Step 9 recorded only 'open, cite compendium', which was weaker than the actual verified licence."
+    },
+    "study_heterogeneity": {
+      "n_source_studies": 11,
+      "rif_prevalence_by_source": {
+        "CRyPTIC": 0.399,
+        "NEJM2018": 0.276,
+        "KMVALIDATION2025": 0.343,
+        "SEQTREAT2020": 0.397,
+        "CLIRES2020": 0.39,
+        "PHE2019": 0.031,
+        "LID2015": 0.12,
+        "WHO2019": 0.227,
+        "CLIRES2023": 0.565,
+        "MUMBAI2018": 0.521,
+        "KMMYKROBE2025": 0.862
+      },
+      "spread": "28x between PHE2019 (0.031) and KMMYKROBE2025 (0.862)",
+      "isolates_in_more_than_one_source": 6037,
+      "warning": "SOURCE is a confound of the same kind as site, and 12.6% of isolates appear under more than one SOURCE, so SOURCE cannot be used as a clean grouping variable."
+    },
+    "storage_compute": {
+      "download_gb": 4.5,
+      "largest_files": {
+        "VCF_FILES.tar.gz": 1.58,
+        "VARIANTS.parquet": 1.29,
+        "MUTATIONS.parquet": 1.06
+      },
+      "location": "$WORK (not $HOME)",
+      "verdict": "well within budget; no GPU needed for cohort construction"
+    }
+  },
+  "task_2_who_version": {
+    "latest_catalogue": "WHO Catalogue of mutations in MTBC, 3rd edition, 30 October 2026, ISBN 978-92-4-012465-3",
+    "explicit_warning": "The 2023 2nd edition is NOT the latest WHO catalogue. Any statement in earlier Step 9 material implying otherwise is superseded.",
+    "machine_readable_graded_list_available": false,
+    "evidence": {
+      "iris_item": "4dacebe5-ff7a-4ea9-85d3-7814a4725134",
+      "bitstreams_present": [
+        "9789240124653-eng.pdf (86 pages, 4.68 MB)",
+        "thumbnail",
+        "license.txt",
+        "extracted text"
+      ],
+      "annex_dois": {
+        "Web Annex A (methods, data contributors)": "10.2471/B09959",
+        "Web Annex B (Graded Mutation List)": "10.2471/B09960",
+        "Web Annex C (Simplified Graded Mutation List)": "10.2471/B09961"
+      },
+      "annex_doi_status": "all three return HTTP 404 as of 2026-11-01",
+      "conclusion": "The 3rd-edition graded mutation list cannot be obtained today. Only the narrative report is retrievable."
+    },
+    "methods_facts_verified_from_pdf": {
+      "isolates": ">71000",
+      "countries": ">75",
+      "data_cutoff": "2025-07-05",
+      "expert_consultation": "2025-12-15/16",
+      "variant_inclusion_rule": "allele frequency >=75% and quality score >=1000 in at least one isolate with a valid pDST result"
+    },
+    "rpob_grading_differences_vs_2023": "NOT DETERMINABLE. The 3rd-edition rpoB grades live in Web Annex B, which is unavailable. No rpoB-specific counts appear in the narrative PDF.",
+    "status_of_141_825_figures": "The 141 'Assoc w R' / 825 'Uncertain' rpoB figures quoted in Step 9 are 2nd-edition values. They remain valid as a 2nd-edition baseline and must be labelled as such. They CANNOT be recalculated for the 3rd edition at this time.",
+    "tb_profiler_incorporated": false,
+    "tb_profiler_evidence": "tbdb last substantive commit 2026-03-11 ('critical database update to fix codon_initiator_variant and rpoB RRDR disrup'), seven months before the 3rd edition; branches are who_v2, who_v2+, who, who+.",
+    "recommendation": "Use WHO 2nd edition (via the cached tbdb WHO v2 export) as the versioned, frozen operational baseline. Record the 3rd edition as the known-newer reference and re-run the mapping when Web Annex B becomes resolvable. Pin the catalogue version in every result file."
+  },
+  "task_3_independence": {
+    "question": "Did CRyPTIC isolates or underlying observations contribute to WHO 2023/2026 annotations?",
+    "verdict": "NOT INDEPENDENT at the level of study population or underlying observations.",
+    "independent_source_or_document": true,
+    "independent_study_population": false,
+    "independent_functional_biological_evidence": "PARTIAL / UNQUANTIFIED",
+    "direct_evidence_from_who_2nd_edition_text": [
+      "'This category consisted primarily of a very large genotypic and pDST data set from the CRyPTIC Consortium, which used novel BMD plates manufactured by Thermo Fisher for pDST.' (pDST Category 3)",
+      "Dataset code CRyPTIC_MIC: 'MICs from custom BMD Thermo Fisher plates that were converted into categorical results using CRyPTIC CCs (not WHO-endorsed)'",
+      "'the algorithms for identifying variants \"associated with\" and \"not associated with\" resistant phenotypes was adapted from approaches developed by the CRyPTIC Consortium'"
+    ],
+    "first_edition": "The WHO 1st edition (2021) was produced by the CRyPTIC Consortium and the Seq&Treat project; CRyPTIC phenotypes were >20% of 1st-edition isolates.",
+    "third_edition": "CRyPTIC appears in the 3rd-edition PDF only as bibliographic citations (refs 30, 33, 64). The contributor list is in the unavailable Web Annex A, so the exact 3rd-edition CRyPTIC share is UNVERIFIED. Given the cumulative design and the 2nd-edition precedent, overlap should be assumed until Annex A is published.",
+    "consequence_for_claims": [
+      "StrandGuard MUST NOT claim that WHO grading provides independent validation on CRyPTIC isolates. The observations overlap.",
+      "WHO grades may still be used as a reference annotation, but must be described as a partially circular reference, not an independent ground truth.",
+      "An 'explanation error' defined against WHO grades is therefore a measure of agreement with a catalogue that was partly built from the same data, not a measure of biological correctness."
+    ],
+    "unknown_grades_rule": "Mutations with no WHO grade, or graded 'Uncertain significance', MUST be scored as NOT EVALUABLE and reported as a separate denominator. They must never be counted automatically as explanation errors. For rpoB in the 2nd edition this is a large category: 825 Uncertain vs 141 Assoc w R."
+  },
+  "task_4_cohort_reconciliation": {
+    "excluded_vs_candidates": {
+      "n_excluded": 2922,
+      "n_candidates": 10310,
+      "schema_caveat": "reuse.csv uses site.NN.subj.X.lab.Y.iso.N while excluded.tsv uses site.NN.iso.N.subject.X.lab_id.Y.seq_reps.N. A naive string join returns zero overlap by construction and is NOT evidence of disjointness; fields must be parsed before comparison.",
+      "overlap_after_parsing": {
+        "site+subject+lab": 0,
+        "ENA_SAMPLE": 0,
+        "site+subject": 3,
+        "lab_id_only": 1
+      },
+      "conclusion": "The 2922 excluded samples are effectively disjoint from the 10310. The 3 subject-level and 1 lab-level collisions (<0.04%) are consistent with identifier-namespace coincidence across sites and are not evidence of sample reuse.",
+      "excluded_have_no_phenotypes": "excluded.tsv carries only UNIQUEID, ENA_SAMPLE and VCF paths - no phenotype columns - so these samples could not enter a supervised cohort regardless.",
+      "not_rehabilitated_in_r3": "0 of 2922 appear in R3 GENOMES."
+    },
+    "site_reconciliation": {
+      "sites_with_candidates": 11,
+      "sites_appearing_only_among_excluded": {
+        "13": 211,
+        "21": 7
+      },
+      "site_17_status": "PRESENT and reconciled: n=70, 61 R, prevalence 0.8714, 65 distinct subjects. Site 17 = African Health Research Institute, Durban, South Africa. Step 9 printed only the top 10 sites by n and truncated site 17 without saying so; that omission is corrected here.",
+      "exclusion_concentration": "2527 of 2922 exclusions (86.5%) come from site 04 (Hinduja Hospital, Mumbai, India) alone, against 1318 retained candidates at the same site. Exclusion is therefore strongly site-dependent and is itself a potential confound.",
+      "r1_site_prevalence_range": [
+        0.0965,
+        0.935
+      ]
+    },
+    "relatedness": {
+      "r1_candidates": 10310,
+      "r1_distinct_subjects": 10062,
+      "r1_repeat_subject_isolates": 248,
+      "sites_with_repeat_subjects": {
+        "08": 1.259,
+        "17": 1.077,
+        "06": 1.015
+      },
+      "r3_genuine_site_isolates": 29816,
+      "r3_after_subject_dedup": 29223,
+      "r3_removed": 593,
+      "snp_distance_matrix_available": false,
+      "snp_distance_note": "CRyPTIC Release 3 ships no precomputed SNP-distance matrix and no phylogenetic tree. Pairwise distances are computable from VARIANTS.parquet (1.29 GB) but this is an additional, non-trivial step that has NOT been done. Until it is, clonal clustering beyond the subject level is UNMEASURED, and transmission clusters spanning subjects within a site remain a live leakage risk."
+    },
+    "lineage_confounding": {
+      "lineage_coverage_of_r1_cohort": 1.0,
+      "r1_prevalence_by_lineage": {
+        "Lineage 2": 0.5149,
+        "Lineage 3": 0.5039,
+        "Mixed": 0.3735,
+        "Lineage 4": 0.344,
+        "Lineage 1": 0.1972
+      },
+      "spread": "2.6x between Lineage 1 and Lineage 2",
+      "site_lineage_entanglement": "Site composition ranges from 95.3% Lineage 4 (site 14, Brazil) to 67.2% Lineage 2 (site 08, Vietnam). Holding out a site necessarily shifts lineage composition, so site holdout does not isolate site effects from lineage effects and neither can be cleanly attributed."
+    },
+    "phenotype_quality_filtering": {
+      "r3_rule_applied": "PHENOTYPE in {R,S} AND QUALITY in {HIGH,MEDIUM} AND all measurements for the isolate concordant AND a genome present",
+      "dropped_low_quality": 1552,
+      "dropped_discordant": 430,
+      "dropped_U_or_I_or_null": 2375,
+      "note": "HIGH-quality-only would cut the cohort to roughly a third (17844 of 70175 RIF rows) and is not recommended as the primary rule; it is a sensible sensitivity analysis."
+    },
+    "external_cohort_availability": "No fully external cohort was verified in this step. The 11 SOURCE studies inside R3 are not external to R3, and 12.6% of isolates appear in more than one SOURCE. Any 'external validation' claim would require a cohort outside the CRyPTIC compendium and is NOT currently supported."
+  },
+  "task_5_decision": {
+    "recommended_release": "CRyPTIC Release 3 v3.4.1",
+    "recommended_cohort": {
+      "definition": "Isolates with a usable rifampicin label (HIGH/MEDIUM, R or S, all measurements concordant), a genome, and a genuine CRyPTIC site label (pooled 'ENA' and site.00 'Not CRyPTIC' excluded), deduplicated to one isolate per (site, subject).",
+      "n": 29223,
+      "n_eligible_after_site_size_rule": 28824,
+      "eligible_sites": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "10",
+        "11",
+        "14",
+        "19",
+        "20",
+        "24",
+        "26",
+        "27",
+        "28"
+      ],
+      "country_groups": 15
+    },
+    "recommended_who_version": "2nd edition as frozen operational baseline (via cached tbdb WHO v2 export); 3rd edition recorded as known-newer and pending Web Annex B",
+    "evidence_mapping_procedure": [
+      "Pin catalogue version and tbdb commit hash in every result file.",
+      "Map each model-attributed variant to a WHO grade by exact genomic coordinate and alternate allele, not by gene name.",
+      "Partition attributed variants into three reported buckets: GRADED-ASSOCIATED, GRADED-NOT-ASSOCIATED, and NOT EVALUABLE (absent from the catalogue or graded Uncertain).",
+      "Report the NOT EVALUABLE denominator explicitly alongside any explanation-error rate. Never fold it into the error count.",
+      "Label every resulting number as agreement with a partially circular reference, per task_3."
+    ],
+    "is_explanation_error_measurable_independently_of_strandguard_features": {
+      "answer": "PARTIALLY, and only under stated conditions",
+      "reasoning": [
+        "The metric is independent of StrandGuard's architecture and training in the sense that WHO grades are fixed externally and were not derived from StrandGuard.",
+        "It is NOT independent of the data: WHO grades were built in part from CRyPTIC observations (task_3), so agreement is partly self-agreement.",
+        "It is NOT independent of the feature space: if StrandGuard can only attribute to variants it represents, then variants outside its representation can never be scored, and the error rate is conditioned on StrandGuard's own feature set.",
+        "Mitigation: report the metric over a FIXED, model-independent candidate variant set defined before modelling (all variants passing the R3 quality rule in the rpoB region plus a prespecified control region), so the denominator does not move with the model."
+      ],
+      "conclusion": "Usable as a descriptive agreement metric with an explicit denominator. NOT usable as an independent measure of biological correctness."
+    },
+    "leakage_safe_strategy": {
+      "principle": "No site, and no country, may appear in more than one partition. Selection uses SIZE ONLY; resistance prevalence was never consulted at any step.",
+      "eligibility_rule": "site n>=250 after one-isolate-per-subject dedup; phenotype NEVER consulted",
+      "grouping": "country (keeps the three South African sites 10/17/20 and the two UK sites 07/21 from straddling partitions)",
+      "seed": 20260901,
+      "rule": "shuffle eligible country-groups with the fixed seed, then take groups in that order until the test set reaches >=25% of eligible isolates",
+      "rule_revision_disclosed": "An initial variant of this rule drew 25% of country-GROUPS and placed 47% of isolates in the test set. The rule was revised to a 25%-of-ISOLATES stopping condition for statistical efficiency. Prevalence was not consulted before or after either draw, and the revision was made on sample-size grounds alone.",
+      "sequestered_test_countries": [
+        "China",
+        "India",
+        "Italy",
+        "Vietnam"
+      ],
+      "test": {
+        "n": 8051,
+        "n_R": 3156,
+        "n_S": 4895,
+        "prev": 0.392,
+        "lineage_frac": {
+          "lineage2": 0.4142,
+          "lineage4": 0.2656,
+          "lineage3": 0.1938,
+          "lineage1": 0.1074,
+          "mixed": 0.0152
+        }
+      },
+      "development_countries": [
+        "Australia",
+        "Brazil",
+        "Canada",
+        "Germany",
+        "Peru",
+        "South Africa",
+        "Spain",
+        "Sweden",
+        "Switzerland",
+        "United Kingdom",
+        "United States"
+      ],
+      "development": {
+        "n": 20773,
+        "n_R": 5989,
+        "n_S": 14784,
+        "prev": 0.2883,
+        "lineage_frac": {
+          "lineage4": 0.559,
+          "lineage2": 0.2292,
+          "lineage3": 0.1159,
+          "lineage1": 0.0704,
+          "mixed": 0.0105
+        }
+      },
+      "primary_evaluation": "Leave-one-country-out cross-validation over the 11 development country-groups. Report the DISTRIBUTION of per-fold performance, not a single pooled number.",
+      "final_evaluation": "The 4 sequestered test countries are touched exactly once, after all modelling and calibration decisions are frozen.",
+      "calibration": "Calibration set is drawn from development countries only, by a further seeded split of whole countries. The test countries are never used for calibration or threshold selection.",
+      "prevalence_shift_is_expected_and_must_be_reported": {
+        "test_prevalence": 0.392,
+        "dev_prevalence": 0.2883,
+        "note": "The test set's prevalence resembling the overall cohort is INCIDENTAL, not a selection criterion. Because prevalence differs between partitions, report AUROC and AUPRC together with calibration, and interpret PPV at the test partition's own prevalence."
+      },
+      "lineage_shift_must_be_reported": {
+        "test_lineage": {
+          "lineage2": 0.4142,
+          "lineage4": 0.2656,
+          "lineage3": 0.1938,
+          "lineage1": 0.1074,
+          "mixed": 0.0152
+        },
+        "dev_lineage": {
+          "lineage4": 0.559,
+          "lineage2": 0.2292,
+          "lineage3": 0.1159,
+          "lineage1": 0.0704,
+          "mixed": 0.0105
+        },
+        "note": "Test is Lineage-2 dominant, development is Lineage-4 dominant. This is a genuine distribution shift and must be reported, not corrected away."
+      },
+      "residual_risk": "Clonal clusters spanning different subjects within a country are not excluded, because no SNP-distance matrix exists yet. Computing one from VARIANTS.parquet is a prerequisite before any headline generalization claim."
+    }
+  },
+  "conditions_before_step_10": [
+    "BLOCKING: do not describe WHO grading as independent validation on CRyPTIC. Rewrite any such wording inherited from Step 9.",
+    "BLOCKING: the WHO 3rd-edition Graded Mutation List is unavailable (annex DOIs 404). Either freeze on the 2nd edition with an explicit version pin, or wait for Web Annex B. Do not cite the 3rd edition for specific mutation grades.",
+    "REQUIRED: score catalogue-absent and Uncertain-significance mutations as NOT EVALUABLE with their own denominator, never as explanation errors.",
+    "REQUIRED: compute a SNP-distance matrix from VARIANTS.parquet and verify that no clonal cluster straddles the development/test boundary.",
+    "REQUIRED: report lineage composition per partition alongside every performance number.",
+    "REQUIRED: recompute, do not carry over, any Step 9 phenotype-derived number, because TMAS plate reading supersedes AMyGDA in R3.",
+    "RECOMMENDED: report HIGH-quality-only as a sensitivity analysis."
+  ],
+  "step_9_findings_retained": "All Step 9 findings remain on file in results/step_09/ and reports/step_09_application_feasibility.md. This step corrects two of them (site 17 truncation; R3 licence) and withdraws one assumption (WHO independence)."
+}

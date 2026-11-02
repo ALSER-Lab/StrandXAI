@@ -341,12 +341,83 @@ primary evaluation must hold out entire sites; the proposed split does that
 grouped within site. Lineage still shifts after site-holdout (test 46 % L2 /
 45 % L4 vs train 31 % / 48 %) and is reported, not hidden. Clonality beyond
 subject is listed as a condition, to be audited with the published pairwise
-SNP-distance matrix rather than assumed benign.
+SNP-distance matrix rather than assumed benign. *[Superseded by Step 9A: no
+such matrix is published; it must be computed from `VARIANTS.parquet`.]*
 
 **The binding scientific constraint is explanation ground truth.** Of 1,599
 rpoB × rifampicin catalogue entries, only **141** are graded "Associated with
 resistance" while **825 (52 %) are "Uncertain significance"** — so catalogue
 silence is not evidence of an explanation error, and overlap alone cannot be
 the error target. WHO grades are used strictly as independent evidence and
-never as training labels. No external cohort was established; site-holdout is
+never as training labels. *[Superseded by Step 9A: WHO grading is NOT
+independent of CRyPTIC — CRyPTIC data are embedded in the catalogue's
+evidence base. The grades remain usable as a reference annotation, but the
+independence claim is withdrawn.]* No external cohort was established; site-holdout is
 within-study independence only.
+
+## Step 9A — Data and biological evidence reconciliation (Complete)
+
+Re-verification of the data and evidence base Step 9 assumed. No training, no
+Step 10, no StrandGuard implementation.
+**Decision: CONDITIONAL GO** — verdict unchanged, binding conditions changed.
+→ [report](../reports/step_09a_data_evidence_update.md)
+
+Step 9's Step 9 findings are retained in full; this step corrects two of them
+and withdraws one assumption.
+
+**A newer data release and a newer catalogue both exist.** CRyPTIC **Release 3
+v3.4.1** (Zenodo `10.5281/zenodo.22128395`, 12 Sep 2026, **CC-BY-4.0**) is
+recommended over the June-2022 cohort — but on diversity, not size. Of 54,057
+genomes only **48,081** carry a usable rifampicin label, and only **29,816**
+carry a genuine site label (16,696 are pooled `ENA` reads, 1,569 are
+`site.00` "Not CRyPTIC"). The headline record count overstates the
+site-holdout-capable cohort ~1.8-fold. R3 raises real sites 11 → 21 and
+countries 9 → 17, adding the low-prevalence settings R1 lacked. Identifier
+continuity verified: **10,217 of the 10,310** Step 9 isolates appear verbatim
+in R3. Note that **TMAS plate reading supersedes AMyGDA**, so Step 9 phenotype
+numbers must be recomputed, not carried over.
+
+**The WHO 3rd edition (30 Oct 2026) is the latest catalogue — the 2023 2nd
+edition is not.** But its Graded Mutation List lives in Web Annex B, whose DOI
+(`10.2471/B09960`), along with Annexes A and C, returns **HTTP 404**. The IRIS
+record holds only the 86-page narrative report. TB-Profiler's `tbdb` has not
+incorporated it (last substantive commit 2026-03-11; branches `who_v2`).
+So the **141 / 825 rpoB figures are 2nd-edition values** and cannot be
+recalculated. Recommendation: freeze on the 2nd edition with an explicit
+version pin.
+
+**WHO grading is not independent of CRyPTIC.** The 2nd edition states its pDST
+Category 3 "consisted primarily of a very large genotypic and pDST data set
+from the CRyPTIC Consortium", carries a `CRyPTIC_MIC` dataset code, and
+adapted its association algorithm "from approaches developed by the CRyPTIC
+Consortium"; the 1st edition was produced *by* CRyPTIC with >20 % CRyPTIC
+phenotypes. Independent **document**: yes. Independent **study population**:
+no. An explanation-error rate against WHO grades therefore measures agreement
+with a **partially circular** reference, not biological correctness.
+Catalogue-absent and "Uncertain" mutations must be scored **NOT EVALUABLE**
+with their own denominator, never as errors.
+
+**Cohort reconciled.** The 2,922 excluded samples are disjoint from the 10,310
+— but only after parsing two *different* UNIQUEID schemas; a naive string join
+returns zero overlap by construction and proves nothing. **Site 17 exists**
+(n=70, prev 0.871) and was silently truncated from Step 9's top-10 table.
+**86.5 % of all exclusions (2,527/2,922) come from site 04 alone**, so
+exclusion is itself site-dependent. Sites 13 and 21 appear only among the
+excluded. No SNP-distance matrix ships with R3.
+
+**Evaluation design replaced.** Step 9 chose test sites whose prevalence
+resembled the overall cohort — a selection bias. The replacement is
+**prevalence-blind**: eligibility by site size only (n ≥ 250 after
+one-isolate-per-subject dedup), grouping by **country** (so the three South
+African and two UK sites cannot straddle partitions), then a **fixed-seed
+(20260901)** draw until the test set reaches ≥25 % of isolates. Result: test =
+China, India, Italy, Vietnam (n=8,051, prev 0.392); development = 11 countries
+(n=20,773, prev 0.288) evaluated by **leave-one-country-out CV**, reporting the
+distribution of per-fold performance. The test partition is touched once, after
+everything is frozen. Prevalence and lineage both shift between partitions and
+are reported, not corrected away.
+
+**Blocking before Step 10:** do not describe WHO grading as independent
+validation; do not cite the 3rd edition for specific grades until Annex B
+resolves. **Required:** compute the SNP-distance matrix and verify no clonal
+cluster straddles the dev/test boundary.
