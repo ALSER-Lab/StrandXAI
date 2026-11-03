@@ -1,0 +1,100 @@
+{
+  "protocol": "exploratory repair; previous results preserved",
+  "seed": 20261104,
+  "train_countries": [
+    "Brazil",
+    "Canada",
+    "Germany",
+    "Spain",
+    "Switzerland",
+    "United States"
+  ],
+  "calibration_countries": [
+    "Peru",
+    "United Kingdom"
+  ],
+  "evaluation_countries": [
+    "Australia",
+    "South Africa",
+    "Sweden"
+  ],
+  "n_calibration": 250,
+  "n_evaluation": 300,
+  "batchnorm_in_train_mode_during_mc": 0,
+  "model_state_unchanged": true,
+  "noise_components": {
+    "numerical_inference": {
+      "source": "repeated deterministic evaluation of one model",
+      "n": 300,
+      "median": 0.0,
+      "p90": 0.0,
+      "mean": 0.0
+    },
+    "mc_dropout": {
+      "source": "dropout sampling, BatchNorm frozen",
+      "n": 12000,
+      "median": 0.007792565914646587,
+      "p90": 0.04454748830703917,
+      "mean": 0.015605959959392995
+    },
+    "across_trained_seeds": {
+      "source": "different random seeds, same data",
+      "n": 48000,
+      "median": 0.0006428460280100504,
+      "p90": 0.004609843095143634,
+      "mean": 0.0019267294696684175
+    },
+    "across_intervention_operators": {
+      "source": "mask vs substitution",
+      "n": 48000,
+      "median": 0.0004276533921559652,
+      "p90": 0.0031804452339808105,
+      "mean": 0.0013295415977206883
+    },
+    "note": "these are different questions. Faithfulness is defined relative to a particular trained model, so the relevant uncertainty for an oracle label is the within-model variation (numerical + MC dropout + operator), not the across-seed variation."
+  },
+  "by_tau": {
+    "0.5": {
+      "tau": 0.0007796303058664004,
+      "tau_quantile": 0.5,
+      "tau_source": "calibration countries only",
+      "n_positive": 597,
+      "n_negative": 0,
+      "n_not_evaluable": 47403,
+      "fraction_evaluable": 0.0124375,
+      "positive_rate_among_evaluable": 1.0,
+      "isolates_evaluable": 0,
+      "note": "too few evaluable isolates"
+    },
+    "0.7": {
+      "tau": 0.0011981877110277613,
+      "tau_quantile": 0.7,
+      "tau_source": "calibration countries only",
+      "n_positive": 552,
+      "n_negative": 0,
+      "n_not_evaluable": 47448,
+      "fraction_evaluable": 0.0115,
+      "positive_rate_among_evaluable": 1.0,
+      "isolates_evaluable": 0,
+      "note": "too few evaluable isolates"
+    },
+    "0.9": {
+      "tau": 0.0021199782689412436,
+      "tau_quantile": 0.9,
+      "tau_source": "calibration countries only",
+      "n_positive": 469,
+      "n_negative": 0,
+      "n_not_evaluable": 47531,
+      "fraction_evaluable": 0.009770833333333333,
+      "positive_rate_among_evaluable": 1.0,
+      "isolates_evaluable": 0,
+      "note": "too few evaluable isolates"
+    }
+  },
+  "cross_seed": {
+    "spearman_position_level": 0.5952426093955046,
+    "median_abs_difference": 0.0006428460280100504,
+    "median_reliance": 0.0010077251742283504,
+    "framing": "faithfulness is defined relative to a PARTICULAR trained model, so cross-seed disagreement does not make the target unidentifiable. It shows the target is model-specific, which is expected. The relevant stability for an oracle label is within-model (numerical + MC dropout + operator)."
+  }
+}

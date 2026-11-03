@@ -928,3 +928,63 @@ exploratory experiment with a new seed and disjoint held-out countries
 (Australia, Brazil, Peru, South Africa, Switzerland). Any redesigned benchmark
 needs a new frozen protocol and fresh evaluation data.
 
+## Step 10D correctness audit (Complete) — previous negative conclusions withdrawn
+
+Correctness repair of `4cff61e` plus three exploratory experiments. StrandGuard
+is not implemented, the sealed Step 10B test partition was not read, and **no
+protocol has been frozen and no readiness is claimed**.
+→ [report](../reports/step_10d_correctness_audit.md)
+
+**A BatchNorm defect invalidated the noise estimate.** Stochastic inference
+used `model.train()`, but the CNN has four `BatchNorm1d` layers: train mode
+switches them to batch statistics *and mutates* `running_mean`/`running_var`.
+Verified - one forward pass in train mode changes the state-dict fingerprint.
+In the audit script the attributions were therefore computed on a mutated
+model. The fix enables only Dropout modules, keeps BatchNorm in eval, and a
+state fingerprint makes the no-mutation claim checkable: **0 of 4 BatchNorm
+modules in train mode, parameters and buffers unchanged**.
+
+**The four noise sources are now separate**, and they are nothing alike:
+numerical inference **0.000000** (deterministic evaluation is exactly
+repeatable), MC dropout **0.0078**, across trained seeds **0.00064**, across
+intervention operators **0.00043**, against a median reliance of 0.0010. MC
+dropout is the largest perturbation by an order of magnitude and the least
+relevant, since the oracle is defined on a deterministic model.
+
+**The degeneracy was my choice of uncertainty, not a property of the task.** A
+confident negative needs `reliance + k*SD < tau` and reliance is non-negative,
+so whenever `k*SD >= tau` no negative can exist. Building the three-way labels
+under each source separately:
+
+| uncertainty | SD | positives | negatives | isolates | non-degenerate |
+|---|---|---|---|---|---|
+| numerical only | 0.000000 | 13,961 | 34,039 | 230 | **yes** |
+| operator only | 0.000681 | 1,992 | 22,976 | 230 | **yes** |
+| MC dropout only | 0.016236 | 490 | **0** | 0 | no |
+| operator + MC | 0.016250 | 89 | **0** | 0 | no |
+
+**ICC was never 1.** Measured at 0.000-0.495 depending on configuration, giving
+effective n between 6 and **222** - not the 3 previously asserted. Explanation
+error also has real spread under operator-only uncertainty (sd 0.13).
+
+**Cross-seed agreement does not replicate** (+0.0006 previously, **+0.5952**
+recomputed on a clean checkpoint) and was the wrong criterion anyway:
+faithfulness is defined relative to a particular trained model, so two equally
+accurate networks are entitled to rely on different features.
+
+**Headroom: UNDETERMINED.** With direction frozen on calibration countries,
+prediction confidence beats a random ranking in five of six configurations but
+**every interval contains zero**, with effects <= 0.08 AURC over three
+evaluation clusters. That is underpowering, not evidence of absence.
+
+**Withdrawn:** the oracle-not-identifiable claim, the benchmark-is-degenerate
+claim, the effective-n-of-3 figure, and the claim that explanation reliability
+is unidentifiable on this task. All four were artifacts of the defects above.
+
+**Status:** benchmark construction **FEASIBLE** (operator-only uncertainty);
+headroom **UNDETERMINED**; StrandGuard **NOT AUTHORISED** (no frozen protocol);
+robustness contribution **GO**, untouched. A decision needs a frozen protocol,
+more than three evaluation clusters, fresh data, and a pre-registered minimum
+effect size. Do not force StrandGuard and do not switch biological task - the
+pessimism came from measurement error, not from rifampicin resistance.
+

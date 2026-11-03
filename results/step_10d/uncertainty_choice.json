@@ -1,0 +1,347 @@
+{
+  "seed": 20261104,
+  "train_countries": [
+    "Brazil",
+    "Canada",
+    "Germany",
+    "Spain",
+    "Switzerland",
+    "United States"
+  ],
+  "calibration_countries": [
+    "Peru",
+    "United Kingdom"
+  ],
+  "evaluation_countries": [
+    "Australia",
+    "South Africa",
+    "Sweden"
+  ],
+  "n_eval": 300,
+  "median_reliance": 0.002301519115765889,
+  "mc_dropout_sd_median": 0.016235625376516925,
+  "operator_sd_median": 0.0006814704587062199,
+  "rationale": "the oracle is defined on a deterministic model; numerical noise is exactly zero, so the only intrinsic uncertainty is the choice of intervention operator. MC-dropout measures a different model's uncertainty.",
+  "by_source": {
+    "numerical_only": {
+      "sd_median": 0.0,
+      "by_tau": {
+        "0.5": {
+          "tau": 0.002584194764494896,
+          "n_positive": 22311,
+          "n_negative": 25689,
+          "n_not_evaluable": 0,
+          "fraction_evaluable": 1.0,
+          "confident_negatives_possible": true,
+          "isolates_evaluable": 230,
+          "error_spread": {
+            "n": 230,
+            "mean": -0.11533897383609114,
+            "sd": 0.04781503319245427,
+            "iqr": 0.011410715497738477,
+            "range": [
+              -0.2650182677853342,
+              -0.004633624201899167
+            ],
+            "coefficient_of_variation": 0.4145609380954306
+          },
+          "icc": {
+            "icc": 0.303360128836559,
+            "n": 230,
+            "n_clusters": 3,
+            "mean_cluster_size": 76.66666666666667,
+            "design_effect": 23.954249748632964,
+            "effective_n": 9.601636553577546
+          },
+          "confidence_baseline": {
+            "direction_from_calibration": "negated",
+            "aurc": -0.12079290329308186,
+            "random_aurc": -0.11402885922666693,
+            "vs_random": {
+              "observed_aurc_difference": -0.006764044066414926,
+              "ci_lower": -0.0320532205880259,
+              "ci_upper": 0.00086370229528758,
+              "n_boot": 400,
+              "excludes_zero": false,
+              "n_clusters": 3
+            }
+          }
+        },
+        "0.7": {
+          "tau": 0.003654900627831618,
+          "n_positive": 13961,
+          "n_negative": 34039,
+          "n_not_evaluable": 0,
+          "fraction_evaluable": 1.0,
+          "confident_negatives_possible": true,
+          "isolates_evaluable": 230,
+          "error_spread": {
+            "n": 230,
+            "mean": -0.16358837660795617,
+            "sd": 0.04973436426439161,
+            "iqr": 0.01773011027960472,
+            "range": [
+              -0.28718635953521554,
+              -0.013908912929009531
+            ],
+            "coefficient_of_variation": 0.3040213815653989
+          },
+          "icc": {
+            "icc": 0.02888496388276453,
+            "n": 230,
+            "n_clusters": 3,
+            "mean_cluster_size": 76.66666666666667,
+            "design_effect": 3.18562893379585,
+            "effective_n": 72.19924378510164
+          },
+          "confidence_baseline": {
+            "direction_from_calibration": "negated",
+            "aurc": -0.1717406315472529,
+            "random_aurc": -0.16263212645088715,
+            "vs_random": {
+              "observed_aurc_difference": -0.009108505096365738,
+              "ci_lower": -0.014262452207544157,
+              "ci_upper": 0.002071197575234024,
+              "n_boot": 400,
+              "excludes_zero": false,
+              "n_clusters": 3
+            }
+          }
+        },
+        "0.9": {
+          "tau": 0.006114141084253788,
+          "n_positive": 5972,
+          "n_negative": 42028,
+          "n_not_evaluable": 0,
+          "fraction_evaluable": 1.0,
+          "confident_negatives_possible": true,
+          "isolates_evaluable": 229,
+          "error_spread": {
+            "n": 229,
+            "mean": -0.14098103405648252,
+            "sd": 0.04817455982695477,
+            "iqr": 0.030522397254097028,
+            "range": [
+              -0.28043920502023356,
+              0.014967547675450929
+            ],
+            "coefficient_of_variation": 0.3417095082992096
+          },
+          "icc": {
+            "icc": 0.2923317757041105,
+            "n": 229,
+            "n_clusters": 3,
+            "mean_cluster_size": 76.33333333333333,
+            "design_effect": 23.02232710304299,
+            "effective_n": 9.946865882629726
+          },
+          "confidence_baseline": {
+            "direction_from_calibration": "as_is",
+            "aurc": -0.12734468378219868,
+            "random_aurc": -0.14240468993755803,
+            "vs_random": {
+              "observed_aurc_difference": 0.015060006155359351,
+              "ci_lower": -0.0007442794845493039,
+              "ci_upper": 0.046548853189438924,
+              "n_boot": 400,
+              "excludes_zero": false,
+              "n_clusters": 3
+            }
+          }
+        }
+      }
+    },
+    "operator_only": {
+      "sd_median": 0.0006814704587062199,
+      "by_tau": {
+        "0.5": {
+          "tau": 0.002584194764494896,
+          "n_positive": 3451,
+          "n_negative": 19233,
+          "n_not_evaluable": 25316,
+          "fraction_evaluable": 0.47258333333333336,
+          "confident_negatives_possible": true,
+          "isolates_evaluable": 222,
+          "error_spread": {
+            "n": 222,
+            "mean": -0.3215204393091026,
+            "sd": 0.1259786144112961,
+            "iqr": 0.0685274517293133,
+            "range": [
+              -0.7011958138828829,
+              -0.00970462885594181
+            ],
+            "coefficient_of_variation": 0.3918214800962717
+          },
+          "icc": {
+            "icc": 0.0,
+            "n": 222,
+            "n_clusters": 3,
+            "mean_cluster_size": 74.0,
+            "design_effect": 1.0,
+            "effective_n": 222.0
+          },
+          "confidence_baseline": {
+            "direction_from_calibration": "as_is",
+            "aurc": -0.3351521246736718,
+            "random_aurc": -0.31599670812799246,
+            "vs_random": {
+              "observed_aurc_difference": -0.019155416545679316,
+              "ci_lower": -0.02350430369699069,
+              "ci_upper": 0.1627007307479103,
+              "n_boot": 400,
+              "excludes_zero": false,
+              "n_clusters": 3
+            }
+          }
+        },
+        "0.7": {
+          "tau": 0.003654900627831618,
+          "n_positive": 1992,
+          "n_negative": 22976,
+          "n_not_evaluable": 23032,
+          "fraction_evaluable": 0.5201666666666667,
+          "confident_negatives_possible": true,
+          "isolates_evaluable": 230,
+          "error_spread": {
+            "n": 230,
+            "mean": -0.22453326972363166,
+            "sd": 0.13072120025683848,
+            "iqr": 0.03732496420270032,
+            "range": [
+              -0.5851001713451852,
+              0.05994677199865794
+            ],
+            "coefficient_of_variation": 0.5821907836541889
+          },
+          "icc": {
+            "icc": 0.050126718907398095,
+            "n": 230,
+            "n_clusters": 3,
+            "mean_cluster_size": 76.66666666666667,
+            "design_effect": 4.792921730659789,
+            "effective_n": 47.98743082506762
+          },
+          "confidence_baseline": {
+            "direction_from_calibration": "as_is",
+            "aurc": -0.25432516264668303,
+            "random_aurc": -0.22249422746626996,
+            "vs_random": {
+              "observed_aurc_difference": -0.03183093518041308,
+              "ci_lower": -0.03473942710393002,
+              "ci_upper": 0.14391095068017146,
+              "n_boot": 400,
+              "excludes_zero": false,
+              "n_clusters": 3
+            }
+          }
+        },
+        "0.9": {
+          "tau": 0.006114141084253788,
+          "n_positive": 947,
+          "n_negative": 31170,
+          "n_not_evaluable": 15883,
+          "fraction_evaluable": 0.6691041666666667,
+          "confident_negatives_possible": true,
+          "isolates_evaluable": 201,
+          "error_spread": {
+            "n": 201,
+            "mean": -0.045445580742165384,
+            "sd": 0.1342596565047948,
+            "iqr": 0.07018429371057336,
+            "range": [
+              -0.8395037305167554,
+              0.06489624253752986
+            ],
+            "coefficient_of_variation": 2.954295100034354
+          },
+          "icc": {
+            "icc": 0.49496657900368757,
+            "n": 201,
+            "n_clusters": 3,
+            "mean_cluster_size": 67.0,
+            "design_effect": 33.66779421424338,
+            "effective_n": 5.970097082123831
+          },
+          "confidence_baseline": {
+            "direction_from_calibration": "as_is",
+            "aurc": -0.12601721244020364,
+            "random_aurc": -0.04496230401495104,
+            "vs_random": {
+              "observed_aurc_difference": -0.08105490842525259,
+              "ci_lower": -0.1431400046093375,
+              "ci_upper": 0.0008953629872197055,
+              "n_boot": 400,
+              "excludes_zero": false,
+              "n_clusters": 3
+            }
+          }
+        }
+      }
+    },
+    "mc_dropout_only": {
+      "sd_median": 0.016235625376516925,
+      "by_tau": {
+        "0.5": {
+          "tau": 0.002584194764494896,
+          "n_positive": 527,
+          "n_negative": 0,
+          "n_not_evaluable": 47473,
+          "fraction_evaluable": 0.010979166666666667,
+          "confident_negatives_possible": false,
+          "isolates_evaluable": 0
+        },
+        "0.7": {
+          "tau": 0.003654900627831618,
+          "n_positive": 490,
+          "n_negative": 0,
+          "n_not_evaluable": 47510,
+          "fraction_evaluable": 0.010208333333333333,
+          "confident_negatives_possible": false,
+          "isolates_evaluable": 0
+        },
+        "0.9": {
+          "tau": 0.006114141084253788,
+          "n_positive": 437,
+          "n_negative": 0,
+          "n_not_evaluable": 47563,
+          "fraction_evaluable": 0.009104166666666667,
+          "confident_negatives_possible": false,
+          "isolates_evaluable": 0
+        }
+      }
+    },
+    "operator_plus_mc": {
+      "sd_median": 0.016249921026044698,
+      "by_tau": {
+        "0.5": {
+          "tau": 0.002584194764494896,
+          "n_positive": 98,
+          "n_negative": 0,
+          "n_not_evaluable": 47902,
+          "fraction_evaluable": 0.0020416666666666665,
+          "confident_negatives_possible": false,
+          "isolates_evaluable": 0
+        },
+        "0.7": {
+          "tau": 0.003654900627831618,
+          "n_positive": 89,
+          "n_negative": 0,
+          "n_not_evaluable": 47911,
+          "fraction_evaluable": 0.0018541666666666667,
+          "confident_negatives_possible": false,
+          "isolates_evaluable": 0
+        },
+        "0.9": {
+          "tau": 0.006114141084253788,
+          "n_positive": 64,
+          "n_negative": 0,
+          "n_not_evaluable": 47936,
+          "fraction_evaluable": 0.0013333333333333333,
+          "confident_negatives_possible": false,
+          "isolates_evaluable": 0
+        }
+      }
+    }
+  }
+}

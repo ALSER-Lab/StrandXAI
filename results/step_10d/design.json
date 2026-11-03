@@ -393,5 +393,150 @@
       "more independent clusters than 11 development countries - NOT available",
       "multiple explanation methods spanning real quality differences - buildable"
     ]
+  },
+  "correctness_audit": {
+    "date": "2026-11-03",
+    "audits": "4cff61e",
+    "status": "EXPLORATORY; no protocol frozen; no A+ readiness claimed",
+    "batchnorm_defect": {
+      "defect": "model.train() was used to enable dropout, but the CNN has 4 BatchNorm1d layers; train mode switches BatchNorm to batch statistics AND mutates running_mean/running_var",
+      "verified_mutation": true,
+      "consequence": "in step10d_audit.py the attributions were computed after the sampling loop, so on a mutated model; in step10d_identifiability.py the reliance matrices were computed before it, so the cross-seed comparison was not contaminated but its noise reference was",
+      "fix": "strandxai.step10d.stochastic.mc_dropout enables only Dropout modules, keeps BatchNorm in eval, restores the prior mode, and state_fingerprint makes the no-mutation claim checkable",
+      "verification": {
+        "batchnorm_in_train_mode": 0,
+        "of_batchnorm_modules": 4,
+        "parameters_and_buffers_unchanged": true,
+        "deterministic_inference_max_difference": 0.0
+      }
+    },
+    "noise_components_separated": {
+      "numerical_inference": {
+        "source": "repeated deterministic evaluation of one model",
+        "n": 300,
+        "median": 0.0,
+        "p90": 0.0,
+        "mean": 0.0
+      },
+      "mc_dropout": {
+        "source": "dropout sampling, BatchNorm frozen",
+        "n": 12000,
+        "median": 0.007792565914646587,
+        "p90": 0.04454748830703917,
+        "mean": 0.015605959959392995
+      },
+      "across_trained_seeds": {
+        "source": "different random seeds, same data",
+        "n": 48000,
+        "median": 0.0006428460280100504,
+        "p90": 0.004609843095143634,
+        "mean": 0.0019267294696684175
+      },
+      "across_intervention_operators": {
+        "source": "mask vs substitution",
+        "n": 48000,
+        "median": 0.0004276533921559652,
+        "p90": 0.0031804452339808105,
+        "mean": 0.0013295415977206883
+      },
+      "note": "these are different questions. Faithfulness is defined relative to a particular trained model, so the relevant uncertainty for an oracle label is the within-model variation (numerical + MC dropout + operator), not the across-seed variation."
+    },
+    "degeneracy_resolved": {
+      "old_rule": "evaluable iff reliance > 2*SD, which with tau < 2*SD admits only positives",
+      "new_rule": "uncertainty interval around tau: confidently positive, confidently negative, or NOT EVALUABLE",
+      "structural_fact": "a confident negative needs reliance + k*SD < tau and reliance >= 0, so if k*SD >= tau no negative can exist for any position",
+      "by_uncertainty_source": {
+        "numerical_only": {
+          "sd_median": 0.0,
+          "tau_0.7": {
+            "n_positive": 13961,
+            "n_negative": 34039,
+            "n_not_evaluable": 0,
+            "confident_negatives_possible": true,
+            "isolates_evaluable": 230
+          }
+        },
+        "operator_only": {
+          "sd_median": 0.0006814704587062199,
+          "tau_0.7": {
+            "n_positive": 1992,
+            "n_negative": 22976,
+            "n_not_evaluable": 23032,
+            "confident_negatives_possible": true,
+            "isolates_evaluable": 230
+          }
+        },
+        "mc_dropout_only": {
+          "sd_median": 0.016235625376516925,
+          "tau_0.7": {
+            "n_positive": 490,
+            "n_negative": 0,
+            "n_not_evaluable": 47510,
+            "confident_negatives_possible": false,
+            "isolates_evaluable": 0
+          }
+        },
+        "operator_plus_mc": {
+          "sd_median": 0.016249921026044698,
+          "tau_0.7": {
+            "n_positive": 89,
+            "n_negative": 0,
+            "n_not_evaluable": 47911,
+            "confident_negatives_possible": false,
+            "isolates_evaluable": 0
+          }
+        }
+      },
+      "conclusion": "the benchmark is non-degenerate under numerical-only and operator-only uncertainty and degenerate under any uncertainty that includes MC dropout"
+    },
+    "cross_seed_reassessed": {
+      "previous_value": 0.0006,
+      "recomputed_value": 0.5952426093955046,
+      "replicates": false,
+      "framing": "faithfulness is defined relative to a PARTICULAR trained model, so cross-seed disagreement does not make the target unidentifiable. It shows the target is model-specific, which is expected. The relevant stability for an oracle label is within-model (numerical + MC dropout + operator).",
+      "status": "the identifiability claim is WITHDRAWN as unreplicated, and cross-seed agreement was the wrong criterion: faithfulness is defined relative to a particular trained model"
+    },
+    "icc_measured": {
+      "numerical_only": {
+        "0.5": 0.303360128836559,
+        "0.7": 0.02888496388276453,
+        "0.9": 0.2923317757041105
+      },
+      "operator_only": {
+        "0.5": 0.0,
+        "0.7": 0.050126718907398095,
+        "0.9": 0.49496657900368757
+      },
+      "mc_dropout_only": {},
+      "operator_plus_mc": {}
+    },
+    "direction_selection": "chosen on calibration countries and frozen before evaluation",
+    "headroom": {
+      "baseline": "prediction confidence, direction frozen on calibration",
+      "all_intervals_contain_zero": true,
+      "max_absolute_effect_aurc": 0.0811,
+      "n_evaluation_clusters": 3,
+      "status": "UNDETERMINED - underpowered, not refuted"
+    },
+    "withdrawn_claims": {
+      "oracle_not_identifiable": "WITHDRAWN - does not replicate (+0.0006 vs +0.5952) and cross-seed is the wrong criterion",
+      "benchmark_degenerate": "WITHDRAWN - an artifact of using MC-dropout uncertainty",
+      "effective_n_is_3": "WITHDRAWN - ICC measured at 0.00-0.50, effective n 6-222",
+      "explanation_reliability_unidentifiable_on_this_task": "WITHDRAWN - not supported by corrected measurements"
+    },
+    "current_status": {
+      "benchmark_construction": "FEASIBLE with operator-only uncertainty",
+      "headroom_over_strong_baselines": "UNDETERMINED",
+      "novel_algorithm": "UNDETERMINED - cannot be decided from these data",
+      "strandguard_implementation": "NOT AUTHORISED - no frozen protocol exists",
+      "robustness_contribution": "GO - untouched"
+    },
+    "what_a_decision_requires": [
+      "a frozen evaluation protocol fixing uncertainty source, k, tau quantile, explanation method and baselines before any evaluation",
+      "more evaluation clusters; three countries cannot resolve a 0.03-0.08 AURC effect",
+      "fresh evaluation data not used by any experiment in this audit",
+      "a pre-registered minimum effect size that would count as headroom"
+    ],
+    "recommendation": "do not force StrandGuard and do not abandon the task; the reason for pessimism turned out to be measurement error rather than a property of the task"
   }
 }
