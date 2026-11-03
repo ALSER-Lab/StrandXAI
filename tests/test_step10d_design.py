@@ -327,3 +327,118 @@ def test_effective_sample_sizes_are_reported_separately():
     assert e["biological_validation"]["labels_shared_across_isolates"] is True
     assert e["model_faithfulness"]["labels_shared_across_isolates"] is False
     assert "raises neither" in e["warning"]
+
+
+# --- independent audit of the headroom pilot ----------------------------
+
+IDENT = R10D / "identifiability.json"
+AUDITX = R10D / "audit_experiment.json"
+requires_ident = pytest.mark.skipif(not IDENT.exists(), reason="identifiability test not run")
+
+
+@requires_pilot
+def test_original_pilot_contradicted_its_own_conclusion():
+    """rho(S,L)=0.94 was used to claim occlusion-on-S nearly solves the oracle."""
+    d = _strict(HEADROOM)
+    beat = []
+    for e in d["by_tau"].values():
+        if "features" not in e:
+            continue
+        beat.append(e["features"]["occlusion_on_S"]["aurc"] < e["features"]["random"]["aurc"])
+    # it failed to beat random at a majority of thresholds, contradicting the claim
+    assert sum(beat) <= 1, beat
+
+
+@requires_design
+def test_previous_nogo_reasoning_is_withdrawn_not_silently_dropped():
+    w = _strict(DESIGN)["independent_audit"]["withdrawn_reasoning"]
+    assert w["status"] == "WITHDRAWN as unsupported"
+    assert "does not measure" in w["defect"]
+    assert "direction was never checked" in w["second_defect"]
+    assert "assumed to be 1.0" in w["third_defect"]
+
+
+@requires_design
+def test_original_preregistered_pilot_is_preserved():
+    a = _strict(DESIGN)["independent_audit"]
+    assert "unchanged" in a["preserved"]
+    assert a["separate_experiment"]["disjoint_from_original"] is True
+    # the audit used different held-out countries
+    orig = set(_strict(HEADROOM)["held_out_countries"]) if HEADROOM.exists() else set()
+    assert set(a["separate_experiment"]["held_out_countries"]).isdisjoint(orig)
+
+
+@requires_design
+def test_every_threshold_sat_below_the_noise_floor():
+    ne = _strict(DESIGN)["independent_audit"]["not_evaluable_implemented"]
+    assert all(v < 1.0 for v in ne["tau_over_noise"].values()), ne["tau_over_noise"]
+    assert ne["fraction_above_noise"]["2x_dropout_sd"] < 0.1
+
+
+@requires_ident
+def test_oracle_is_not_reproducible_across_equally_good_models():
+    """The decisive result: equal AUROC, unrelated reliance."""
+    d = _strict(IDENT)
+    assert abs(d["auroc_seed_a"] - d["auroc_seed_b"]) < 0.01     # equally good
+    s = d["seed_to_seed"]
+    assert abs(s["spearman_position_level"]) < 0.05              # yet unrelated
+    # the disagreement is the same magnitude as the signal
+    assert s["median_abs_difference"] > 0.5 * s["median_reliance"]
+
+
+@requires_ident
+def test_label_reproducibility_is_near_chance():
+    d = _strict(IDENT)["label_reproducibility"]
+    expected = {"0.7": 0.176, "0.8": 0.111, "0.9": 0.053}
+    for q, v in d.items():
+        j = v["jaccard_of_positive_labels"]
+        assert j < 4 * expected[q], (q, j)       # nowhere near reproducible
+    assert d["0.7"]["jaccard_of_positive_labels"] < expected["0.7"]   # below chance
+
+
+@requires_design
+def test_icc_is_no_longer_assumed():
+    c = _strict(DESIGN)["independent_audit"]["cluster_dependence"]
+    assert "assumed to be 1.0" in c["previous"]
+    assert "must be estimated" in c["correction"]
+    assert "not determined" in c["honest_statement"]
+
+
+def test_best_oriented_rescues_a_backwards_feature():
+    from strandxai.step10d.audit import best_oriented
+    rng = np.random.default_rng(0)
+    err = rng.random(300)
+    backwards = err + rng.normal(0, 0.05, 300)   # higher feature = worse explanation
+    out = best_oriented(backwards, err)
+    assert out["chosen"] == "negated"
+    assert out["aurc"] < out["orientations"]["as_is"]["aurc"]
+
+
+def test_intracluster_correlation_is_estimated_not_assumed():
+    from strandxai.step10d.audit import intracluster_correlation
+    rng = np.random.default_rng(1)
+    g = np.repeat(np.arange(8), 60)
+    clustered = np.repeat(rng.normal(0, 1, 8), 60) + rng.normal(0, 0.2, 480)
+    flat = rng.normal(0, 1, 480)
+    assert intracluster_correlation(clustered, g)["icc"] > 0.7
+    assert intracluster_correlation(flat, g)["icc"] < 0.1
+
+
+def test_partial_correlation_removes_a_common_driver():
+    from strandxai.step10d.audit import partial_spearman
+    from strandxai.step10d.pilot import spearman
+    rng = np.random.default_rng(2)
+    s = rng.normal(0, 1, 600)
+    a, b = s + rng.normal(0, 0.3, 600), s + rng.normal(0, 0.3, 600)
+    assert spearman(a, b) > 0.8
+    assert abs(partial_spearman(a, b, s)) < 0.2
+
+
+@requires_design
+def test_decisions_distinguish_task_specific_from_general_claims():
+    a = _strict(DESIGN)["independent_audit"]
+    assert a["decisions"]["novel_algorithm_on_this_task"].startswith("NO-GO")
+    assert a["decisions"]["ensemble_defined_above_noise_oracle"].startswith("EXPLORATORY")
+    assert a["decisions"]["robustness_and_evaluation_methodology"].startswith("GO")
+    assert "instance" in a["identifiability"]["interpretation"]
+    assert len(a["what_would_establish_headroom"]) >= 5

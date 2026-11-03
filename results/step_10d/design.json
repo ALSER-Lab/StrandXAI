@@ -249,5 +249,149 @@
     ],
     "not_fixable_by_a_better_score": "these are properties of the task: for a convolutional model over one short locus, reliance is spatially smooth",
     "what_would_be_needed": "a task where reliance is not spatially smooth (multiple distant loci or genuinely sparse dependence) and more than 11 independent clusters; neither is available in this project's data"
+  },
+  "independent_audit": {
+    "date": "2026-11-03",
+    "audits": "3929136",
+    "preserved": "the original pre-registered pilot is unchanged in results/step_10d/headroom_pilot.json",
+    "separate_experiment": {
+      "seed": 20261103,
+      "held_out_countries": [
+        "Australia",
+        "Brazil",
+        "Peru",
+        "South Africa",
+        "Switzerland"
+      ],
+      "disjoint_from_original": true,
+      "n_eval": 800,
+      "n_clusters": 5
+    },
+    "withdrawn_reasoning": {
+      "previous_claim": "rho(mean reliance S, mean reliance L)=0.94 means occlusion-on-S nearly determines the oracle, so there is no headroom",
+      "defect": "that correlation is between two isolate-level sensitivity summaries; it does not measure whether a score predicts explanation error. The pilot's own AURCs contradicted the inference: occlusion-on-S was NOT better than random at 2 of 3 thresholds.",
+      "contradiction_evidence": {
+        "0.7": {
+          "rho_S_L": 0.940555260584715,
+          "occlusion_on_S_aurc": -0.1304902706191806,
+          "random_aurc": -0.15838112405432891,
+          "beat_random": false
+        },
+        "0.8": {
+          "rho_S_L": 0.9409485742384242,
+          "occlusion_on_S_aurc": -0.15789744460938307,
+          "random_aurc": -0.1454319769322538,
+          "beat_random": true
+        },
+        "0.9": {
+          "rho_S_L": 0.942074342502608,
+          "occlusion_on_S_aurc": -0.16288824213513223,
+          "random_aurc": -0.1944538604779213,
+          "beat_random": false
+        }
+      },
+      "second_defect": "score direction was never checked; occlusion-on-S had rho +0.707 with error and was scored as if higher meant more reliable",
+      "third_defect": "intracluster correlation was assumed to be 1.0 rather than estimated",
+      "status": "WITHDRAWN as unsupported"
+    },
+    "not_evaluable_implemented": {
+      "rule": "reliance must exceed 2x the measured instability SD",
+      "instability_sd_median": 0.0029275993568548602,
+      "reliance_distribution": {
+        "median": 0.0009746154149373372,
+        "mean": 0.0016271902521710017,
+        "p75": 0.0017675465593735376,
+        "p90": 0.0027235339706142745,
+        "p99": 0.020739558239777942,
+        "max": 0.16882871588071185
+      },
+      "tau_over_noise": {
+        "0.7": 0.08519000626615233,
+        "0.8": 0.16008317526187243,
+        "0.9": 0.5718190998493814
+      },
+      "fraction_above_noise": {
+        "1x_dropout_sd": 0.08920833333333333,
+        "2x_dropout_sd": 0.0275,
+        "1x_seed_difference": 0.5151041666666667
+      },
+      "consequence": "every threshold used by the original pilot sat below the noise floor; with the rule enforced, fewer than 50 isolates retained ten evaluable positions at any threshold and the audit returned 'too few evaluable isolates'",
+      "implication": "the original oracle was thresholding noise, which explains the sign instability and the apparent tracking of label prevalence"
+    },
+    "identifiability": {
+      "test": "two CNNs trained on identical data with different seeds, compared on the same isolates and label positions",
+      "auroc_seed_a": 0.9947826086956522,
+      "auroc_seed_b": 0.9950646298472385,
+      "seed_to_seed": {
+        "spearman_position_level": 0.0006002589883247652,
+        "pearson_position_level": 0.4022556301922283,
+        "median_abs_difference": 0.0009229815332219005,
+        "median_reliance": 0.0009746154149373372,
+        "difference_exceeds_signal": false
+      },
+      "label_reproducibility": {
+        "0.7": {
+          "tau_seed_a": 0.0015631231168905893,
+          "tau_seed_b": 0.001031706730524699,
+          "label_agreement": 0.5544166666666667,
+          "jaccard_of_positive_labels": 0.14659644082674966,
+          "positive_rate_a": 0.29870833333333335,
+          "positive_rate_b": 0.2999583333333333
+        },
+        "0.8": {
+          "tau_seed_a": 0.0020081661641597748,
+          "tau_seed_b": 0.0015115541561196248,
+          "label_agreement": 0.6941458333333334,
+          "jaccard_of_positive_labels": 0.13068450971103743,
+          "positive_rate_a": 0.199375,
+          "positive_rate_b": 0.1984375
+        },
+        "0.9": {
+          "tau_seed_a": 0.0027235339706142745,
+          "tau_seed_b": 0.003395944833755493,
+          "label_agreement": 0.8585833333333334,
+          "jaccard_of_positive_labels": 0.1705767350928641,
+          "positive_rate_a": 0.09975,
+          "positive_rate_b": 0.09983333333333333
+        }
+      },
+      "random_expected_jaccard": {
+        "0.7": 0.176,
+        "0.8": 0.111,
+        "0.9": 0.053
+      },
+      "verdict": "NOT IDENTIFIABLE at position level: rank correlation between equally good models is +0.0006 and positive-label Jaccard is 0.13-0.17, at or below chance at the loosest threshold",
+      "interpretation": "'which positions the model relies on' is a property of the particular trained instance, not of the model class, for this near-saturated single-locus task"
+    },
+    "cluster_dependence": {
+      "previous": "ICC assumed to be 1.0, giving effective n = 3 from 464 rows",
+      "correction": "ICC must be estimated; the estimator recovers 0.896 for clustered and 0.000 for unclustered synthetic data",
+      "status": "could not be applied to the audit's error values because no threshold yielded enough evaluable isolates",
+      "honest_statement": "the faithfulness effective n is between 5 (clusters) and 800 (rows) and was not determined"
+    },
+    "explanation_diversity": {
+      "previous": "a single attribution method (input x gradient)",
+      "audit_added": [
+        "saliency",
+        "random attribution",
+        "shuffled input x gradient"
+      ],
+      "status": "spread could not be measured; remains an open design requirement"
+    },
+    "decisions": {
+      "benchmark_as_constructed": "NO-GO - the oracle is not reproducible",
+      "previous_nogo_reasoning": "WITHDRAWN - the statistic did not support it",
+      "novel_algorithm_on_this_task": "NO-GO - target unidentifiable at position level",
+      "ensemble_defined_above_noise_oracle": "EXPLORATORY - untested, needs a fresh frozen protocol",
+      "robustness_and_evaluation_methodology": "GO - untouched"
+    },
+    "what_would_establish_headroom": [
+      "a task that is not saturated (AUROC 0.995 makes reliance arbitrary) - NOT available here",
+      "reliance above the noise floor - only ~2.75% of positions qualify",
+      "reliance defined over a seed ensemble rather than one instance - achievable, ~10 seeds",
+      "sparse spatially separated dependence across multiple loci - NOT available here",
+      "more independent clusters than 11 development countries - NOT available",
+      "multiple explanation methods spanning real quality differences - buildable"
+    ]
   }
 }

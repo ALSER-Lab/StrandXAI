@@ -1,0 +1,47 @@
+{
+  "protocol": "fresh exploratory audit; original pre-registered pilot preserved",
+  "seed": 20261103,
+  "held_out_countries": [
+    "Australia",
+    "Brazil",
+    "Peru",
+    "South Africa",
+    "Switzerland"
+  ],
+  "n_eval": 800,
+  "n_clusters": 5,
+  "audit_auroc": 0.9811940551684543,
+  "noise_sd_median": 0.0029692525418308765,
+  "by_tau": {
+    "0.7": {
+      "tau": 0.0002494022075552491,
+      "positions_total": 128000,
+      "positions_evaluable": 4731,
+      "positions_not_evaluable": 123269,
+      "fraction_not_evaluable": 0.9630390625,
+      "explanations": {},
+      "isolates_evaluable": 0,
+      "note": "too few evaluable isolates"
+    },
+    "0.8": {
+      "tau": 0.0004686594009399416,
+      "positions_total": 128000,
+      "positions_evaluable": 4731,
+      "positions_not_evaluable": 123269,
+      "fraction_not_evaluable": 0.9630390625,
+      "explanations": {},
+      "isolates_evaluable": 0,
+      "note": "too few evaluable isolates"
+    },
+    "0.9": {
+      "tau": 0.001674057228956374,
+      "positions_total": 128000,
+      "positions_evaluable": 4731,
+      "positions_not_evaluable": 123269,
+      "fraction_not_evaluable": 0.9630390625,
+      "explanations": {},
+      "isolates_evaluable": 0,
+      "note": "too few evaluable isolates"
+    }
+  }
+}

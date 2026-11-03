@@ -1,0 +1,60 @@
+{
+  "held_out_countries": [
+    "Australia",
+    "Brazil",
+    "Peru",
+    "South Africa",
+    "Switzerland"
+  ],
+  "n_isolates": 300,
+  "n_label_positions": 160,
+  "auroc_seed_a": 0.9947826086956522,
+  "auroc_seed_b": 0.9950646298472385,
+  "reliance_distribution": {
+    "median": 0.0009746154149373372,
+    "mean": 0.0016271902521710017,
+    "p75": 0.0017675465593735376,
+    "p90": 0.0027235339706142745,
+    "p99": 0.020739558239777942,
+    "max": 0.16882871588071185
+  },
+  "dropout_instability_sd_median": 0.0029275993568548602,
+  "seed_to_seed": {
+    "spearman_position_level": 0.0006002589883247652,
+    "pearson_position_level": 0.4022556301922283,
+    "median_abs_difference": 0.0009229815332219005,
+    "median_reliance": 0.0009746154149373372,
+    "difference_exceeds_signal": false
+  },
+  "fraction_above_noise": {
+    "1x_dropout_sd": 0.08920833333333333,
+    "2x_dropout_sd": 0.0275,
+    "1x_seed_difference": 0.5151041666666667
+  },
+  "label_reproducibility": {
+    "0.7": {
+      "tau_seed_a": 0.0015631231168905893,
+      "tau_seed_b": 0.001031706730524699,
+      "label_agreement": 0.5544166666666667,
+      "jaccard_of_positive_labels": 0.14659644082674966,
+      "positive_rate_a": 0.29870833333333335,
+      "positive_rate_b": 0.2999583333333333
+    },
+    "0.8": {
+      "tau_seed_a": 0.0020081661641597748,
+      "tau_seed_b": 0.0015115541561196248,
+      "label_agreement": 0.6941458333333334,
+      "jaccard_of_positive_labels": 0.13068450971103743,
+      "positive_rate_a": 0.199375,
+      "positive_rate_b": 0.1984375
+    },
+    "0.9": {
+      "tau_seed_a": 0.0027235339706142745,
+      "tau_seed_b": 0.003395944833755493,
+      "label_agreement": 0.8585833333333334,
+      "jaccard_of_positive_labels": 0.1705767350928641,
+      "positive_rate_a": 0.09975,
+      "positive_rate_b": 0.09983333333333333
+    }
+  }
+}

@@ -866,3 +866,65 @@ project's data. The reverse-complement result is untouched and remains the
 contribution: forward AUROC 0.9845 against reverse 0.4834, restored to 0.9853
 by augmentation.
 
+## Step 10D independent audit (Complete) — the previous NO-GO reasoning is withdrawn
+
+Independent audit of the headroom pilot in `3929136`, plus one fresh
+exploratory experiment on disjoint held-out development countries. StrandGuard
+is not implemented; the sealed Step 10B test partition was not read.
+→ [report](../reports/step_10d_independent_audit.md)
+
+**The previous NO-GO rested on the wrong statistic, and the pilot's own
+numbers contradicted it.** The decisive quantity was reported as
+rho(mean reliance on S, mean reliance on L) = 0.94, from which I concluded
+that occlusion-on-S nearly determines the oracle. That correlation is between
+two isolate-level *sensitivity summaries*; it does not measure whether a score
+predicts explanation error. The pilot had already measured the latter:
+**occlusion-on-S failed to beat a random ranking at two of three thresholds.**
+Two further defects compounded it - score *direction* was never checked
+(occlusion-on-S had rho +0.707 with error and was scored as if higher meant
+more reliable), and intracluster correlation was *assumed* to be 1.0 rather
+than estimated. **The reasoning is withdrawn as unsupported.**
+
+**Implementing the position-level NOT-EVALUABLE rule stopped the benchmark
+dead, and that is the real finding.** Per-position reliance has median
+|dp| = 0.000975 against a measured instability SD of 0.002928. Every threshold
+the original pilot used sat **below the noise floor** - 0.08x, 0.16x and 0.56x
+the SD - and only **2.75%** of positions exceed 2x SD. With the rule enforced,
+no threshold retained enough evaluable isolates. **The original oracle was
+thresholding noise**, which explains the sign instability across tau and the
+apparent tracking of label prevalence.
+
+**The decisive result: the oracle is not reproducible across equally good
+models.** Two CNNs trained on identical data with different seeds reach AUROC
+0.9948 and 0.9951. Their per-position reliance has **Spearman +0.0006** -
+zero. The median absolute disagreement (0.000923) equals the median signal
+(0.000975). Positive-label Jaccard is 0.147 / 0.131 / 0.171 at the three
+thresholds, against chance expectations of 0.176 / 0.111 / 0.053 - **at or
+below chance at the loosest threshold**. The Pearson value of 0.40 comes
+entirely from a heavy tail where a few genuinely large-reliance positions do
+agree.
+
+> "Which positions does this model rely on" is **not a stable property of the
+> model** for this task. It is a property of the particular trained instance.
+
+**Decisions.** The benchmark as constructed is **NO-GO** because the oracle is
+not reproducible - not, as previously claimed, because a free baseline solves
+it. A novel explanation-reliability algorithm on *this task* is **NO-GO**: the
+target is unidentifiable at position level. An **ensemble-defined oracle
+restricted to above-noise positions** is **EXPLORATORY** and untested; it is
+the one route this project's data could support. The robustness and
+evaluation-methodology contribution is **GO** and untouched.
+
+**What would establish headroom:** a task that is not saturated (AUROC 0.995
+makes reliance arbitrary), reliance above the noise floor, reliance defined
+over a seed ensemble rather than one instance, sparse spatially separated
+dependence across multiple loci, more than 11 independent clusters, and
+multiple explanation methods spanning real quality differences. Only the
+ensemble definition is achievable with this project's data.
+
+**Protocol hygiene.** The original pre-registered pilot (held-out Spain,
+Sweden, United Kingdom) is preserved unchanged. The audit is a separate
+exploratory experiment with a new seed and disjoint held-out countries
+(Australia, Brazil, Peru, South Africa, Switzerland). Any redesigned benchmark
+needs a new frozen protocol and fresh evaluation data.
+
