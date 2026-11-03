@@ -1,0 +1,45 @@
+{
+  "coordinate_chain": {
+    "genome_to_uniprot_offset": 6,
+    "uniprot_extra_n_terminal_residues": "MLEGCI",
+    "remainder_identical": true,
+    "verified_sentinels": {
+      "435": "D",
+      "445": "H",
+      "450": "S"
+    },
+    "rrdr_genome_codons": [
+      426,
+      452
+    ],
+    "rrdr_uniprot_codons": [
+      432,
+      458
+    ],
+    "rrdr_ecoli_codons": [
+      507,
+      533
+    ],
+    "canonical_check": "E. coli 507-533 is the textbook RRDR definition; the chain reproduces it",
+    "worked_examples": {
+      "genome_435": "E. coli 516 (D516)",
+      "genome_445": "E. coli 526 (H526)",
+      "genome_450": "E. coli 531 (S531)"
+    }
+  },
+  "step10b_feature_space": {
+    "rpoB_snv_features": 807,
+    "rpoB_indel_features": 29,
+    "distinct_rpoB_codons_with_a_feature": 537,
+    "rpoB_codons_total": 1172,
+    "features_inside_rrdr": 93,
+    "fraction_inside_rrdr": 0.11524163568773234,
+    "rrdr_codons_covered": 26,
+    "rrdr_codons_total": 27
+  },
+  "homology": {
+    "aligned_columns": 1078,
+    "identity": 0.568,
+    "note": "E. coli and Mtb rpoB are 56.8% identical over 1078 aligned columns; mapping is reliable in the conserved RRDR and degrades elsewhere"
+  }
+}

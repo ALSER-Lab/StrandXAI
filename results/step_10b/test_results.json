@@ -1204,7 +1204,7 @@
         "sensitivity": 0.0,
         "specificity": 1.0,
         "balanced_accuracy": 0.5,
-        "ppv": NaN,
+        "ppv": null,
         "npv": 0.6059881746131589,
         "accuracy": 0.6059881746131589,
         "calibration": {
@@ -1823,12 +1823,22 @@
     "cnn:seed20260901": {
       "representation": "sequence (reverse complement is a real transformation)",
       "agreement": 0.38092841866901495,
-      "mean_abs_prob_difference": 0.6246422338495462
+      "mean_abs_prob_difference": 0.6246422338495462,
+      "forward_positive_rate_derived": 0.38092841866901495,
+      "agreement_equals_forward_positive_rate": true,
+      "naive_chance_baseline_is_inappropriate": "0.5 is only the chance level when both orientations have balanced marginals. Here the observed agreement equals the forward positive rate, the signature of a reverse-orientation prediction that has collapsed to one class, so Cohen's kappa is ~0 and the raw agreement carries no information beyond the marginals.",
+      "auroc_reverse": null,
+      "auroc_reverse_note": "not measured on the sealed test partition: that would require a second test evaluation, which the frozen protocol forbids. Measured on development in results/step_10b/rc_marginal_audit.json, where reverse-orientation AUROC falls from 0.9845 to 0.4834 for unaugmented models."
     },
     "cnn_rc:seed20260901": {
       "representation": "sequence (reverse complement is a real transformation)",
       "agreement": 0.9759718203547616,
-      "mean_abs_prob_difference": 0.034260569109091324
+      "mean_abs_prob_difference": 0.034260569109091324,
+      "forward_positive_rate_derived": 0.37639954711284435,
+      "agreement_equals_forward_positive_rate": false,
+      "naive_chance_baseline_is_inappropriate": "0.5 is only the chance level when both orientations have balanced marginals. Here the observed agreement equals the forward positive rate, the signature of a reverse-orientation prediction that has collapsed to one class, so Cohen's kappa is ~0 and the raw agreement carries no information beyond the marginals.",
+      "auroc_reverse": null,
+      "auroc_reverse_note": "not measured on the sealed test partition: that would require a second test evaluation, which the frozen protocol forbids. Measured on development in results/step_10b/rc_marginal_audit.json, where reverse-orientation AUROC falls from 0.9845 to 0.4834 for unaugmented models."
     }
   },
   "sensitivity_580_scenario": {

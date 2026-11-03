@@ -1,0 +1,127 @@
+{
+  "step": "10C",
+  "date": "2026-11-03",
+  "purpose": "find explanation-evaluation ground truth that is not circular with CRyPTIC phenotypes or WHO grades",
+  "verdicts": {
+    "rpob_dms": "CONDITIONAL GO",
+    "mycobacterial_functional_assays": "NO-GO",
+    "reg_seq": "GO (faithfulness evaluation only)",
+    "step_10d": "CONDITIONAL GO"
+  },
+  "datasets": {
+    "rpob_dms": {
+      "citation": "Choudhury et al., Nature Communications 2023, s41467-023-41882-7",
+      "ena_study": "PRJEB59215",
+      "verified": true,
+      "organism": "Escherichia coli str. K-12 substr. MG1655",
+      "dryad": [
+        "10.5061/dryad.n8pk0p30n",
+        "10.5061/dryad.zw3r228c4"
+      ],
+      "license": "CC0-1.0",
+      "total_size_gb": 52.3,
+      "measured_variants": 6000,
+      "deposited_conditions": [
+        "Glucose",
+        "Galactose",
+        "Glycerol",
+        "Butanol",
+        "keio_deltolC",
+        "relA_spoT",
+        "CBR703"
+      ],
+      "rifampicin_condition_confirmed_in_deposit": false,
+      "rifampicin_in_methods": true,
+      "independent_of_cryptic": true,
+      "independent_of_who": true,
+      "overlap_with_our_features": {
+        "mechanism": "homology mapping via UniProt",
+        "rrdr_features": 93,
+        "rrdr_codons_covered": 26,
+        "rrdr_codons_total": 27,
+        "protein_identity_to_mtb": 0.568
+      },
+      "rc_invariance_biologically_valid": true,
+      "rc_invariance_note": "the underlying genomic locus is double-stranded; the DMS labels are protein-level and do not themselves test RC",
+      "suits": "biological-function evaluation",
+      "limitations": [
+        "fitness is not MIC and not resistance",
+        "rifampicin condition not confirmed in the deposited files",
+        "E. coli not M. tuberculosis (56.8% identity)",
+        "protein-level labels vs nucleotide-level features (many-to-one)",
+        "genetic-background epistasis is a documented effect",
+        "52 GB download"
+      ],
+      "blocking_condition": "confirm a per-variant rifampicin selection score in Combined_with_cluster.csv"
+    },
+    "mycobacterial_functional_assays": {
+      "verified": true,
+      "retrievable_per_variant_dataset": false,
+      "who_v2_rpob_entries": 1599,
+      "who_v2_entries_with_empty_comment": 1502,
+      "who_v2_entries_from_literature": 91,
+      "who_v2_expert_rules": 5,
+      "card_rpob_snps": 179,
+      "card_pmid_rows_for_model": 0,
+      "conclusion": "no retrievable per-variant independent functional dataset; evidence exists only as scattered paper supplementary tables with no accession, format or licence",
+      "independent_of_who": false,
+      "note": "the same literature underlies the WHO catalogue, so curation from it is not independent"
+    },
+    "reg_seq": {
+      "citation": "Ireland et al., eLife 2020; follow-up Roschinger et al. 2026",
+      "github": "RPGroup-PBoC/RegSeq",
+      "verified": true,
+      "files_in_repo": 2688,
+      "energy_matrices": 1279,
+      "information_footprints": 1255,
+      "sra": [
+        "PRJNA599253",
+        "PRJNA603368"
+      ],
+      "caltechdata": [
+        "10.22002/d1.1336",
+        "10.22002/D1.1331"
+      ],
+      "organism": "Escherichia coli",
+      "promoters": 100,
+      "independent_of_cryptic": true,
+      "independent_of_who": true,
+      "overlap_with_our_features": 0,
+      "rc_invariance_biologically_valid": false,
+      "rc_invariance_note": "transcription is directional; the reverse complement of a promoter is a different regulatory object. Testing RC invariance here would manufacture a false negative and must not be done.",
+      "suits": "model-faithfulness evaluation with per-base experimentally measured labels",
+      "limitations": [
+        "E. coli not TB",
+        "plasmid reporter context not native chromosome",
+        "~100 promoters",
+        "footprints are inferred summaries of measured data",
+        "importance is condition-specific"
+      ]
+    }
+  },
+  "step_10d_proposal": {
+    "primary_substrate": "Reg-Seq information footprints",
+    "secondary_substrate": "rpoB DMS positional effects (conditional)",
+    "error_label_definition": "disagreement between the attribution profile and the measured information footprint, over bases resolvable above measurement noise",
+    "not_evaluable_rule": "bases whose footprint is not resolvable above noise carry their own denominator",
+    "baselines": [
+      "prediction confidence",
+      "RC disagreement (TB only; not applicable on Reg-Seq)",
+      "single-operator occlusion faithfulness",
+      "operator variance",
+      "random flagging at matched coverage",
+      "uncalibrated weighted sum",
+      "tuned ensemble/confidence baseline"
+    ],
+    "primary_evaluation": "risk-coverage curve and AURC, plus risk at 50% and 80% coverage",
+    "statistics": "paired comparison with a cluster bootstrap over promoters (Reg-Seq) or countries (TB)",
+    "conditions": [
+      "confirm the rifampicin condition in the rpoB DMS deposit",
+      "never test RC invariance on Reg-Seq",
+      "keep NOT-EVALUABLE denominators explicit",
+      "report TB explanation numbers as agreement, never correctness",
+      "pre-register the coverage grid and primary comparison",
+      "do not reuse the Step 10B sealed test partition"
+    ]
+  }
+}

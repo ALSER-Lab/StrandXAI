@@ -4,6 +4,23 @@
 **Scope:** prediction only. **StrandGuard is not implemented and Step 11 is not started.**
 **Test discipline:** the sealed country-held-out test partition was scored **exactly once**, after the protocol was frozen from development data alone.
 
+> ## ⚠ Correction notice (2026-11-03)
+>
+> A claim audit of this report ([`step_10b_claim_audit.md`](step_10b_claim_audit.md))
+> **withdrew the "below chance" framing of reverse-complement agreement**. Agreement
+> was compared against a universal 0.5 baseline, which is only valid when both
+> orientations have balanced marginals. Cohen's kappa is **exactly 0.000** in every
+> seed: the observed agreement equals the marginal expectation, so the statistic
+> carried no information beyond the degenerate reverse-orientation marginal.
+>
+> **The underlying finding survives and is sharper.** Measured as
+> **reverse-orientation AUROC** — threshold- and marginal-free — the unaugmented CNN
+> falls from **0.9845 forward to 0.4834 reverse** (chance), while the RC-augmented
+> CNN holds **0.9853**. Sections 3.4, 4 and 5 below should be read with the audit's
+> §1–§2 in hand: the phenomenon is real, the agreement number was the wrong way to
+> report it.
+
+
 ---
 
 ## 1. Cohort
@@ -205,9 +222,9 @@ Both prespecified scenarios leave the conclusions unchanged (logistic regression
 
 ---
 
-## 5. Why unaugmented RC agreement falls *below* chance
+## 5. Why unaugmented RC agreement falls below 0.5 *(superseded framing — see the claim audit)*
 
-Agreement of 0.3809 on test and 0.4574 in development is below the 0.5 that random disagreement would give. That needed explaining rather than reporting, so a diagnostic was run **on development data only** (3,000 held-out development isolates; the test partition was not read a second time):
+Agreement of 0.3809 on test and 0.4574 in development is below 0.5. **The 0.5 baseline is invalid here** (claim audit §1): with a degenerate reverse marginal the correct chance level is the marginal expectation, and Cohen's kappa is exactly 0.000. The mechanism described below is correct and is what matters; the comparison to 0.5 is not. That needed explaining rather than reporting, so a diagnostic was run **on development data only** (3,000 held-out development isolates; the test partition was not read a second time):
 
 | | Forward AUROC | Forward positive rate | **RC positive rate** | Mean P(forward) | **Mean P(RC)** | Agreement |
 |---|---|---|---|---|---|---|
@@ -225,7 +242,7 @@ This is a sharper statement than "strand-inconsistent". A reverse-complemented r
 ## 6. Scientific findings
 
 **F1 — The strand-equivariance failure replicates on a real clinical task.**
-A CNN trained on authentic rpoB sequences from clinical isolates, predicting real rifampicin phenotypes, agrees with itself on a sequence and its reverse complement **far below chance** while classifying at AUROC 0.97. This is the project's central result, previously demonstrated only on synthetic benchmarks (Steps 2–6) and on real read backgrounds carrying synthetic labels (Step 7). It now holds with real genomes and real clinical labels. RC augmentation fixes it at no measurable cost to discrimination.
+*(Restated after the claim audit.)* A CNN that ranks clinical isolates at **AUROC 0.9845 in the forward orientation ranks them at 0.4834 — chance — on the reverse complement of the same DNA**. Reverse-orientation AUROC is threshold- and marginal-free, so it needs no chance baseline; the earlier agreement-vs-0.5 framing is withdrawn. This is the project's central result, previously demonstrated only on synthetic benchmarks (Steps 2–6) and on real read backgrounds carrying synthetic labels (Step 7). It now holds with real genomes and real clinical labels. RC augmentation fixes it at no measurable cost to discrimination.
 
 **F2 — Discrimination metrics hide the failure completely.**
 Unaugmented and augmented CNNs differ by 0.0006 AUROC on test. On RC agreement they differ by more than 0.59. Any evaluation reporting AUROC alone would conclude that augmentation is unnecessary. This is a concrete, real-data instance of the Step 3–8 theme that different evaluation axes disagree.

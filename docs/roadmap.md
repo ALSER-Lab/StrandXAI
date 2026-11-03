@@ -583,3 +583,88 @@ eight times worse (0.0333 -> 0.2573). Lineage 1 is consistently weakest
 (AUROC 0.9101 vs 0.9783 for lineage 4). Both prespecified sensitivity
 scenarios changed test AUROC by <0.002.
 
+## Step 10B claim audit (Complete)
+
+Review found the headline reverse-complement statistic was compared against an
+invalid baseline. No model was retrained, the frozen protocol was unchanged,
+and the sealed test partition was not read again.
+→ [report](../reports/step_10b_claim_audit.md)
+
+**Withdrawn: the 0.5 "chance agreement" baseline.** Agreement between two
+binary predictors has chance level `p_f*p_r + (1-p_f)(1-p_r)`, not 0.5.
+**Cohen's kappa is exactly 0.000 in every seed** — the observed agreement
+equals the marginal expectation, so the "below chance" number carried no
+information beyond a degenerate reverse-orientation marginal. The same holds
+on test: the published sensitivity, specificity and prevalence imply a forward
+positive rate of 0.3809, and the published agreement is 0.3809.
+
+**Retained and strengthened: the phenomenon itself.** Measured as
+**reverse-orientation AUROC** — threshold-free and marginal-free, so no chance
+baseline is needed — the unaugmented CNN falls from **0.9845 forward to 0.4834
+reverse** (3 seeds: 0.6489 / 0.3568 / 0.4446) while the RC-augmented CNN holds
+**0.9853** at identical forward performance (0.9844). The failure is not
+mis-thresholding: the *ranking* is destroyed.
+
+Agreement and kappa are **not reportable** headline statistics here at all:
+one RC-augmented seed produced an all-positive marginal in both orientations,
+giving a degenerate agreement of 1.0000 and undefined kappa despite AUROC
+0.9843.
+
+**Other fixes.** Non-standard `NaN` in `test_results.json` repaired in place
+(`metrics.json_safe`, `allow_nan=False` on every write). Species sensitivity
+supplied from saved out-of-fold development predictions: non-*M. tuberculosis*
+is 1.32% of development and 0.38% of test, and excluding it moves AUROC by
+**<=0.001 for every model** — the shortcut is not operating. Prediction
+robustness and explanation faithfulness are separated explicitly; Step 10B
+licenses no claim about attributions.
+
+## Step 10C — Independent experimental ground-truth feasibility (Complete)
+
+Searching for explanation-evaluation ground truth that is **not** circular with
+CRyPTIC phenotypes or WHO grades. Feasibility only; Step 10D is not
+implemented and Step 11 is not started.
+→ [report](../reports/step_10c_independent_ground_truth.md)
+
+| Family | Verdict |
+|---|---|
+| rpoB deep mutational scan (Choudhury 2023) | **CONDITIONAL GO** |
+| Mycobacterial functional assays | **NO-GO** |
+| Reg-Seq (Ireland 2020) | **GO — faithfulness only** |
+| Step 10D benchmark | **CONDITIONAL GO** |
+
+**rpoB DMS.** ENA `PRJEB59215`, Dryad `10.5061/dryad.n8pk0p30n` + `zw3r228c4`,
+**CC0-1.0**, 52 GB, ~6,000 rpoB variants in *E. coli* K-12. Fully independent
+of CRyPTIC and WHO. Overlap established by a verified coordinate chain: UniProt
+`P9WGY9` carries six extra N-terminal residues (`MLEGCI`) so genome codon c =
+UniProt c+6, and alignment to *E. coli* `P0A8V2` (56.8% identity) maps
+RRDR 426-452 to **E. coli 507-533**, independently reproducing the textbook
+definition. 93 of our 807 rpoB features (11.5%) and 26 of 27 RRDR codons fall
+in that window. **Blocking condition:** the deposited per-condition files are
+carbon sources and CBR703, with no rifampicin file; a rifampicin selection
+score is described in the methods but must be confirmed inside the 3.7 GB
+combined table. Fitness is also not MIC and not resistance.
+
+**Mycobacterial functional assays: NO-GO.** 1,502 of 1,599 WHO v2 rpoB entries
+have an empty comment, 91 say only "Mutation from literature", and CARD's rpoB
+model has 0 PMID rows. No retrievable per-variant functional dataset exists;
+what does exist is scattered paper tables drawing on the same literature the
+catalogue does, so it would not be independent either.
+
+**Reg-Seq: GO, for faithfulness only.** `RPGroup-PBoC/RegSeq` verified, 2,688
+files, **1,279 energy matrices and 1,255 information footprints** — per-base,
+experimentally measured regulatory importance, exactly the label shape the
+project lacked. Zero overlap with rpoB, so it cannot validate the TB model;
+it validates the *method*.
+
+**A distinction Step 10D must not blur.** RC invariance is biologically
+**valid** for the TB rpoB locus (double-stranded DNA, reads from both strands)
+and **invalid** for Reg-Seq promoters (transcription is directional; the
+reverse complement is a different regulatory object). Testing RC invariance on
+Reg-Seq would manufacture a false negative.
+
+**Step 10D proposal.** Error labels defined from measured information
+footprints without reference to any model; bases below measurement noise are
+NOT EVALUABLE with their own denominator; seven baselines including random
+flagging at matched coverage; primary evaluation is the **risk-coverage curve
+and AURC** with a cluster bootstrap, pre-registered.
+

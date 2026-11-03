@@ -33,7 +33,7 @@ def _log(msg: str) -> None:
 
 def _write(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=2, default=float) + "\n")
+    path.write_text(json.dumps(M.json_safe(obj), indent=2, allow_nan=False) + "\n")
     _log(f"wrote {path}")
 
 
@@ -163,7 +163,8 @@ def cmd_cv(args) -> int:
     def checkpoint():
         """Persist after each model so a later crash cannot lose finished work."""
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "cv_folds.json").write_text(json.dumps(results, indent=2, default=float))
+        (out_dir / "cv_folds.json").write_text(
+            json.dumps(M.json_safe(results), indent=2, allow_nan=False))
         np.savez(D.step10b_dir() / "oof_predictions.npz", **oof)
 
     # family 1 — transparent rules (no training, so fold-invariant by design)

@@ -7,7 +7,32 @@ threshold-dependent companions, because prevalence differs between partitions
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
+
+
+def json_safe(obj):
+    """Recursively replace NaN/Inf with None so output is valid JSON.
+
+    ``json.dumps`` emits bare ``NaN``/``Infinity`` by default, which Python
+    will read back but which RFC 8259 forbids: JavaScript ``JSON.parse``,
+    ``jq`` and most strict parsers reject the file. Metrics are legitimately
+    undefined sometimes (PPV with no predicted positives), so the value is
+    kept as an explicit null rather than silently coerced to a number.
+    """
+    if isinstance(obj, dict):
+        return {k: json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [json_safe(v) for v in obj]
+    if isinstance(obj, (float, np.floating)):
+        f = float(obj)
+        return None if (math.isnan(f) or math.isinf(f)) else f
+    if isinstance(obj, (np.integer,)):
+        return int(obj)
+    if isinstance(obj, (np.bool_,)):
+        return bool(obj)
+    return obj
 
 
 def auroc(y: np.ndarray, p: np.ndarray) -> float:
@@ -120,3 +145,58 @@ def bootstrap_difference(y: np.ndarray, pa: np.ndarray, pb: np.ndarray,
         "n_boot": len(d),
         "excludes_zero": bool(np.percentile(d, 2.5) > 0 or np.percentile(d, 97.5) < 0),
     }
+
+
+# --- orientation agreement, marginal-aware -------------------------------
+
+def orientation_agreement(p_forward: np.ndarray, p_reverse: np.ndarray,
+                          y: np.ndarray | None = None, threshold: float = 0.5) -> dict:
+    """Agreement between two orientations, compared against the RIGHT baseline.
+
+    A universal 0.5 "chance agreement" is wrong whenever the two orientations
+    have different marginal positive rates. The chance level under independent
+    predictions with the observed marginals is
+
+        p_f * p_r + (1 - p_f) * (1 - p_r)
+
+    and Cohen's kappa normalises the observed agreement against exactly that.
+    Reporting raw agreement against 0.5 can make a *degenerate* predictor look
+    "worse than chance" when it is simply skewed: a model that answers
+    positive for every reverse-complemented input has expected agreement equal
+    to the forward positive rate, not 0.5.
+
+    ``auroc_reverse`` is the statistic that separates the two failure modes.
+    If the reverse-orientation ranking still discriminates, the collapse is a
+    threshold/calibration effect; if it is at 0.5, the discriminative signal
+    itself is gone.
+    """
+    fwd = (np.asarray(p_forward) >= threshold).astype(int)
+    rev = (np.asarray(p_reverse) >= threshold).astype(int)
+    n = len(fwd)
+    p_f, p_r = float(fwd.mean()), float(rev.mean())
+    observed = float((fwd == rev).mean())
+    expected = p_f * p_r + (1 - p_f) * (1 - p_r)
+    kappa = (observed - expected) / (1 - expected) if expected < 1 else float("nan")
+    out = {
+        "n": int(n),
+        "threshold": float(threshold),
+        "forward_positive_rate": p_f,
+        "reverse_positive_rate": p_r,
+        "observed_agreement": observed,
+        "expected_agreement_under_marginals": float(expected),
+        "cohens_kappa": float(kappa),
+        "naive_chance_baseline": 0.5,
+        "agreement_minus_naive": observed - 0.5,
+        "agreement_minus_marginal_expectation": observed - float(expected),
+        "mean_prob_forward": float(np.mean(p_forward)),
+        "mean_prob_reverse": float(np.mean(p_reverse)),
+        "mean_abs_prob_difference": float(np.mean(np.abs(np.asarray(p_forward)
+                                                        - np.asarray(p_reverse)))),
+        "reverse_prediction_collapsed": bool(min(p_r, 1 - p_r) < 0.01),
+    }
+    if y is not None:
+        y = np.asarray(y).astype(int)
+        out["auroc_forward"] = auroc(y, p_forward)
+        out["auroc_reverse"] = auroc(y, p_reverse)
+        out["auroc_lost_under_reverse"] = out["auroc_forward"] - out["auroc_reverse"]
+    return out

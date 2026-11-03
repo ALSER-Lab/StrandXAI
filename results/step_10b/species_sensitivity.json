@@ -1,0 +1,425 @@
+{
+  "composition": {
+    "development": {
+      "M. tuberculosis": 19454,
+      "M. orgyis": 37,
+      "M. bovis": 107,
+      "M. africanum": 33,
+      "M. bovis subsp. BCG": 73,
+      "M. caprae": 5,
+      "M. microti": 3,
+      "M. canettii": 2
+    },
+    "test": {
+      "M. tuberculosis": 7919,
+      "M. orgyis": 6,
+      "M. africanum": 11,
+      "M. bovis subsp. BCG": 7,
+      "M. caprae": 1,
+      "M. bovis": 5
+    }
+  },
+  "by_model": {
+    "cnn:seed20260901": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.6804814765702938,
+        "auprc": 0.5273550930821591,
+        "balanced_accuracy": 0.6820518474089401
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.6794894162312249,
+        "auprc": 0.5299325260586454,
+        "balanced_accuracy": 0.6807766367486088
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": -0.0009920603390688454
+    },
+    "cnn:seed20260902": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.8314913723851566,
+        "auprc": 0.7719095036949638,
+        "balanced_accuracy": 0.7761737210453361
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.832695896024946,
+        "auprc": 0.7742465369875562,
+        "balanced_accuracy": 0.7761382517777933
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": 0.001204523639789401
+    },
+    "cnn:seed20260903": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.7981092062841045,
+        "auprc": 0.47111501727701577,
+        "balanced_accuracy": 0.6555182376671082
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.7966797880155188,
+        "auprc": 0.4738092706743145,
+        "balanced_accuracy": 0.6544179098353611
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": -0.0014294182685857804
+    },
+    "cnn_rc:seed20260901": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9822992427805112,
+        "auprc": 0.968932421730948,
+        "balanced_accuracy": 0.9489622860185509
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9823471557539052,
+        "auprc": 0.9692793332848942,
+        "balanced_accuracy": 0.9497944132613354
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": 4.7912973394015346e-05
+    },
+    "cnn_rc:seed20260902": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9497945374629112,
+        "auprc": 0.9307209856437939,
+        "balanced_accuracy": 0.8697381006346911
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9496788422776372,
+        "auprc": 0.9310978718901819,
+        "balanced_accuracy": 0.8688806833381362
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": -0.00011569518527398959
+    },
+    "cnn_rc:seed20260903": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.8206124519510236,
+        "auprc": 0.7243694264225767,
+        "balanced_accuracy": 0.6834118409535836
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.8221536948367519,
+        "auprc": 0.728312977056867,
+        "balanced_accuracy": 0.6855689474755768
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": 0.0015412428857283222
+    },
+    "gbm:rpoB+control:seed20260901": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9800532952385064,
+        "auprc": 0.969085658503364,
+        "balanced_accuracy": 0.9598528733789011
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9800576392524962,
+        "auprc": 0.9693541454586125,
+        "balanced_accuracy": 0.9599305809516054
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": 4.3440139898542895e-06
+    },
+    "gbm:rpoB+control:seed20260902": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9830096724985878,
+        "auprc": 0.9720959217091949,
+        "balanced_accuracy": 0.9608192238050524
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.983043992162042,
+        "auprc": 0.9723720522321354,
+        "balanced_accuracy": 0.9608918395809547
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": 3.4319663454129845e-05
+    },
+    "gbm:rpoB+control:seed20260903": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9819372982379858,
+        "auprc": 0.9700631251287317,
+        "balanced_accuracy": 0.9606789123135412
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9819513668659777,
+        "auprc": 0.9703219669158152,
+        "balanced_accuracy": 0.9607846737597073
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": 1.406862799191444e-05
+    },
+    "gbm:rpoB+genome:seed20260901": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.979377718535148,
+        "auprc": 0.9603807238105602,
+        "balanced_accuracy": 0.9562991379323638
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9793341799505219,
+        "auprc": 0.9606232613463578,
+        "balanced_accuracy": 0.9563898866309856
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": -4.353858462613491e-05
+    },
+    "gbm:rpoB+genome:seed20260902": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9776547910720774,
+        "auprc": 0.9616246964213566,
+        "balanced_accuracy": 0.9558958965827213
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9775835495731572,
+        "auprc": 0.9618526435087643,
+        "balanced_accuracy": 0.955958199058572
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": -7.124149892023812e-05
+    },
+    "gbm:rpoB+genome:seed20260903": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9767419633123997,
+        "auprc": 0.9603633770953207,
+        "balanced_accuracy": 0.9557943891850164
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.976659760686696,
+        "auprc": 0.9606072746367699,
+        "balanced_accuracy": 0.9558742390791377
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": -8.220262570368675e-05
+    },
+    "gbm:rpoB:seed20260901": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9798003940542876,
+        "auprc": 0.9687497143684797,
+        "balanced_accuracy": 0.9599522092892374
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9798999769957774,
+        "auprc": 0.9690490316349484,
+        "balanced_accuracy": 0.960026847555189
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": 9.958294148970648e-05
+    },
+    "gbm:rpoB:seed20260902": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9827874869389532,
+        "auprc": 0.9721150770886278,
+        "balanced_accuracy": 0.9606146542760826
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9829069435007729,
+        "auprc": 0.9724260892513973,
+        "balanced_accuracy": 0.9606884071561239
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": 0.00011945656181966413
+    },
+    "gbm:rpoB:seed20260903": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9824052537659245,
+        "auprc": 0.9715722816462291,
+        "balanced_accuracy": 0.9613062794275085
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9825043532391801,
+        "auprc": 0.9718852576499347,
+        "balanced_accuracy": 0.9614105114202265
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": 9.909947325559276e-05
+    },
+    "logreg:rpoB+control:seed20260901": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.983606092705293,
+        "auprc": 0.9645622364168666,
+        "balanced_accuracy": 0.9675650456834686
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9835682216204108,
+        "auprc": 0.9647741357975609,
+        "balanced_accuracy": 0.9675760646581654
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": -3.7871084882179495e-05
+    },
+    "logreg:rpoB+genome:seed20260901": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9646483141291616,
+        "auprc": 0.9037884937980172,
+        "balanced_accuracy": 0.9418079289869664
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9645277138564301,
+        "auprc": 0.9049650981531155,
+        "balanced_accuracy": 0.9418395881554189
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": -0.00012060027273153029
+    },
+    "logreg:rpoB:seed20260901": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9831522197226561,
+        "auprc": 0.9642483562646348,
+        "balanced_accuracy": 0.9675650456834686
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9831768775185458,
+        "auprc": 0.9645010612255523,
+        "balanced_accuracy": 0.9675760646581654
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": 2.4657795889670986e-05
+    },
+    "rule_rrdr": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9537101981784176,
+        "auprc": 0.9420446665589076,
+        "balanced_accuracy": 0.9537101981784176
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9536677726525052,
+        "auprc": 0.9423596761614246,
+        "balanced_accuracy": 0.9536677726525052
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": -4.24255259123818e-05
+    },
+    "rule_who_catalogue": {
+      "all": {
+        "n": 19714,
+        "auroc": 0.9575796344808551,
+        "auprc": 0.944071935688011,
+        "balanced_accuracy": 0.9575796344808551
+      },
+      "m_tuberculosis_only": {
+        "n": 19454,
+        "auroc": 0.9575299644368674,
+        "auprc": 0.9443657110887546,
+        "balanced_accuracy": 0.9575299644368673
+      },
+      "non_m_tuberculosis": {
+        "n": 260,
+        "n_resistant": 3,
+        "prevalence": 0.011538461538461539
+      },
+      "delta_auroc_excluding_non_mtb": -4.967004398770403e-05
+    }
+  },
+  "note": "computed from saved out-of-fold DEVELOPMENT predictions; no model was retrained and the sealed test partition was not read again"
+}
