@@ -1,0 +1,467 @@
+{
+  "step": "10A",
+  "phase": "A (data preparation and leakage validation)",
+  "source": {
+    "dataset": "CRyPTIC Consortium Dataset",
+    "version": "v3.4.1",
+    "release_date": "2026-09-12",
+    "doi": "10.5281/zenodo.22128395",
+    "license": "CC-BY-4.0",
+    "reference": "NC_000962.3",
+    "phenotype_definitions": "Release 3 (TMAS plate reading); Release 1 labels are NOT reused"
+  },
+  "file_manifest_sha256": [
+    {
+      "name": "DST_MEASUREMENTS.parquet",
+      "size_bytes": 2723899,
+      "sha256": "a3159a5e4ce0f4d51d61a31be2b5b45fce1e1f5185e8988cb36a4d57826910b2"
+    },
+    {
+      "name": "EFFECTS.parquet",
+      "size_bytes": 5871434,
+      "sha256": "23fd3f06fa2b6783bc76c720c8897493fb3901294d54c3c950178d7b8d0d266c"
+    },
+    {
+      "name": "GENOMES.parquet",
+      "size_bytes": 2604147,
+      "sha256": "04ef90eacc6ee1fe2aa0013f98d67f2291cfc832e828d91a794ec94c6f7bb3e2"
+    },
+    {
+      "name": "NC_000962.3.fasta",
+      "size_bytes": 4474618,
+      "sha256": "a7ac0ccec9a03ceaca06f6b2ee06126f02e991e703800134f20811418c765809"
+    },
+    {
+      "name": "SITES.csv.gz",
+      "size_bytes": 1325,
+      "sha256": "55ca943fd4bd7add39edc26168bec64ab75486a28010e40aab643f412a7d9e94"
+    },
+    {
+      "name": "VARIANTS.parquet",
+      "size_bytes": 1290915338,
+      "sha256": "387b348d82af7b025cb77bf01347ce9aa81af3705c1350f4f7620c21ea03da55"
+    }
+  ],
+  "selection_rules": {
+    "drug": "RIF",
+    "phenotype": "R or S",
+    "quality": "HIGH or MEDIUM",
+    "repeat_measurements": "all usable measurements for an isolate must agree",
+    "genome_required": true,
+    "site_label": "genuine CRyPTIC site only; pooled 'ENA' and site.00 'Not CRyPTIC' excluded",
+    "deduplication": "one isolate per (site, subject), lowest iso number",
+    "site_size_floor": 250,
+    "phenotype_used_in_selection": false
+  },
+  "filter_audit": {
+    "rif_dst_rows": 70175,
+    "rif_phenotype_counts": {
+      "S": 45849,
+      "R": 21951,
+      "U": 2023,
+      "I": 29,
+      "None": 323
+    },
+    "rif_quality_counts": {
+      "MEDIUM": 50779,
+      "HIGH": 17844,
+      "LOW": 1552
+    },
+    "isolates_with_any_rif_dst": 60235,
+    "isolates_with_usable_measurement": 58866,
+    "dropped_discordant_repeat_measurements": 430,
+    "dropped_no_genome_record": 10355,
+    "dropped_unparsable_uniqueid": 0,
+    "dropped_non_site_label": {
+      "ENA": 16696,
+      "00": 1569
+    },
+    "dropped_subject_duplicate": 593,
+    "dropped_site_below_size_floor": 399
+  },
+  "cohort": {
+    "n": 28824,
+    "n_resistant": 9145,
+    "n_susceptible": 19679,
+    "prevalence": 0.3173,
+    "n_sites": 16,
+    "n_countries": 15,
+    "n_subjects": 28824
+  },
+  "expected_from_step_09a": {
+    "n": 28824,
+    "n_sites": 16,
+    "n_countries": 15
+  },
+  "by_site": {
+    "02": {
+      "n": 1065,
+      "R": 265,
+      "prevalence": 0.2488
+    },
+    "03": {
+      "n": 3712,
+      "R": 2239,
+      "prevalence": 0.6032
+    },
+    "04": {
+      "n": 3326,
+      "R": 1643,
+      "prevalence": 0.494
+    },
+    "05": {
+      "n": 3555,
+      "R": 1556,
+      "prevalence": 0.4377
+    },
+    "06": {
+      "n": 1895,
+      "R": 1025,
+      "prevalence": 0.5409
+    },
+    "07": {
+      "n": 6637,
+      "R": 183,
+      "prevalence": 0.0276
+    },
+    "08": {
+      "n": 1765,
+      "R": 223,
+      "prevalence": 0.1263
+    },
+    "10": {
+      "n": 2815,
+      "R": 994,
+      "prevalence": 0.3531
+    },
+    "11": {
+      "n": 443,
+      "R": 419,
+      "prevalence": 0.9458
+    },
+    "14": {
+      "n": 316,
+      "R": 80,
+      "prevalence": 0.2532
+    },
+    "19": {
+      "n": 592,
+      "R": 30,
+      "prevalence": 0.0507
+    },
+    "20": {
+      "n": 360,
+      "R": 40,
+      "prevalence": 0.1111
+    },
+    "24": {
+      "n": 1020,
+      "R": 44,
+      "prevalence": 0.0431
+    },
+    "26": {
+      "n": 644,
+      "R": 15,
+      "prevalence": 0.0233
+    },
+    "27": {
+      "n": 282,
+      "R": 12,
+      "prevalence": 0.0426
+    },
+    "28": {
+      "n": 397,
+      "R": 377,
+      "prevalence": 0.9496
+    }
+  },
+  "by_country": {
+    "Australia": {
+      "n": 282,
+      "R": 12,
+      "prevalence": 0.0426,
+      "sites": [
+        "27"
+      ]
+    },
+    "Brazil": {
+      "n": 316,
+      "R": 80,
+      "prevalence": 0.2532,
+      "sites": [
+        "14"
+      ]
+    },
+    "Canada": {
+      "n": 1020,
+      "R": 44,
+      "prevalence": 0.0431,
+      "sites": [
+        "24"
+      ]
+    },
+    "China": {
+      "n": 1065,
+      "R": 265,
+      "prevalence": 0.2488,
+      "sites": [
+        "02"
+      ]
+    },
+    "Germany": {
+      "n": 3712,
+      "R": 2239,
+      "prevalence": 0.6032,
+      "sites": [
+        "03"
+      ]
+    },
+    "India": {
+      "n": 3326,
+      "R": 1643,
+      "prevalence": 0.494,
+      "sites": [
+        "04"
+      ]
+    },
+    "Italy": {
+      "n": 1895,
+      "R": 1025,
+      "prevalence": 0.5409,
+      "sites": [
+        "06"
+      ]
+    },
+    "Peru": {
+      "n": 3555,
+      "R": 1556,
+      "prevalence": 0.4377,
+      "sites": [
+        "05"
+      ]
+    },
+    "South Africa": {
+      "n": 3175,
+      "R": 1034,
+      "prevalence": 0.3257,
+      "sites": [
+        "10",
+        "20"
+      ]
+    },
+    "Spain": {
+      "n": 644,
+      "R": 15,
+      "prevalence": 0.0233,
+      "sites": [
+        "26"
+      ]
+    },
+    "Sweden": {
+      "n": 443,
+      "R": 419,
+      "prevalence": 0.9458,
+      "sites": [
+        "11"
+      ]
+    },
+    "Switzerland": {
+      "n": 397,
+      "R": 377,
+      "prevalence": 0.9496,
+      "sites": [
+        "28"
+      ]
+    },
+    "United Kingdom": {
+      "n": 6637,
+      "R": 183,
+      "prevalence": 0.0276,
+      "sites": [
+        "07"
+      ]
+    },
+    "United States": {
+      "n": 592,
+      "R": 30,
+      "prevalence": 0.0507,
+      "sites": [
+        "19"
+      ]
+    },
+    "Vietnam": {
+      "n": 1765,
+      "R": 223,
+      "prevalence": 0.1263,
+      "sites": [
+        "08"
+      ]
+    }
+  },
+  "by_lineage": {
+    "clade_animal_A2": {
+      "n": 3,
+      "R": 0,
+      "prevalence": 0.0
+    },
+    "clade_animal_A3": {
+      "n": 43,
+      "R": 0,
+      "prevalence": 0.0
+    },
+    "lineage1": {
+      "n": 2328,
+      "R": 248,
+      "prevalence": 0.1065
+    },
+    "lineage2": {
+      "n": 8096,
+      "R": 4227,
+      "prevalence": 0.5221
+    },
+    "lineage3": {
+      "n": 3968,
+      "R": 697,
+      "prevalence": 0.1757
+    },
+    "lineage4": {
+      "n": 13751,
+      "R": 3839,
+      "prevalence": 0.2792
+    },
+    "lineage5": {
+      "n": 48,
+      "R": 12,
+      "prevalence": 0.25
+    },
+    "lineage6": {
+      "n": 43,
+      "R": 2,
+      "prevalence": 0.0465
+    },
+    "lineage7": {
+      "n": 2,
+      "R": 0,
+      "prevalence": 0.0
+    },
+    "lineageBovis": {
+      "n": 115,
+      "R": 1,
+      "prevalence": 0.0087
+    },
+    "lineageBovis.BCG": {
+      "n": 80,
+      "R": 1,
+      "prevalence": 0.0125
+    },
+    "lineageCaprae": {
+      "n": 6,
+      "R": 0,
+      "prevalence": 0.0
+    },
+    "mixed": {
+      "n": 341,
+      "R": 118,
+      "prevalence": 0.346
+    }
+  },
+  "partition": {
+    "seed": 20260901,
+    "rule": "country groups shuffled with fixed seed, taken until test >= 25% of isolates; resistance prevalence never consulted",
+    "test_countries": [
+      "China",
+      "India",
+      "Italy",
+      "Vietnam"
+    ],
+    "development_countries": [
+      "Australia",
+      "Brazil",
+      "Canada",
+      "Germany",
+      "Peru",
+      "South Africa",
+      "Spain",
+      "Sweden",
+      "Switzerland",
+      "United Kingdom",
+      "United States"
+    ],
+    "by_partition": {
+      "development": {
+        "n": 20773,
+        "R": 5989,
+        "prevalence": 0.2883,
+        "lineage_fraction": {
+          "lineage4": 0.559,
+          "lineage2": 0.2292,
+          "lineage3": 0.1159,
+          "lineage1": 0.0704,
+          "mixed": 0.0105,
+          "lineageBovis": 0.0053
+        }
+      },
+      "test": {
+        "n": 8051,
+        "R": 3156,
+        "prevalence": 0.392,
+        "lineage_fraction": {
+          "lineage2": 0.4142,
+          "lineage4": 0.2656,
+          "lineage3": 0.1938,
+          "lineage1": 0.1074,
+          "mixed": 0.0152,
+          "lineage6": 0.0014
+        }
+      }
+    }
+  },
+  "country_groups": {
+    "Australia": [
+      "27"
+    ],
+    "Brazil": [
+      "14"
+    ],
+    "Canada": [
+      "24"
+    ],
+    "China": [
+      "02"
+    ],
+    "Germany": [
+      "03"
+    ],
+    "India": [
+      "04"
+    ],
+    "Italy": [
+      "06"
+    ],
+    "Peru": [
+      "05"
+    ],
+    "South Africa": [
+      "10",
+      "20"
+    ],
+    "Spain": [
+      "26"
+    ],
+    "Sweden": [
+      "11"
+    ],
+    "Switzerland": [
+      "28"
+    ],
+    "United Kingdom": [
+      "07"
+    ],
+    "United States": [
+      "19"
+    ],
+    "Vietnam": [
+      "08"
+    ]
+  }
+}

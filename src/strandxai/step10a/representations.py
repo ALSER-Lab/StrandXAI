@@ -48,6 +48,21 @@ STATE_ALTERNATE = 1
 STATE_MISSING = 2
 
 
+def indel_span(variant: str) -> int:
+    """Reference bases affected by an indel record, from its VARIANT string.
+
+    ``pos_del_acgt`` removes len(acgt) reference bases; ``pos_del_<n>`` removes
+    n; an insertion or a minor indel occupies the single anchor position.
+    """
+    s = str(variant)
+    if "_del_" in s:
+        tail = s.split("_del_", 1)[1]
+        if tail.isdigit():
+            return max(1, int(tail))
+        return max(1, len(tail))
+    return 1
+
+
 def reverse_complement(seq: str) -> str:
     return seq.translate(COMPLEMENT)[::-1]
 
@@ -108,6 +123,19 @@ def reconstruct_region(
             bases[pos - lo] = "N"
             if report:
                 report.masked_minor += 1
+    # An indel cannot be applied in a coordinate-anchored sequence without
+    # shifting every downstream position, so the affected span is masked and
+    # the indel is carried as an explicit variant feature instead. rpoB indels
+    # are real and some fall inside the RRDR, so they must not be dropped.
+    for pos, variant in calls.indels.items():
+        if lo <= pos <= hi:
+            span = indel_span(variant)
+            for q in range(pos, min(pos + span, hi + 1)):
+                bases[q - lo] = "N"
+                if report:
+                    report.masked_indel_span += 1
+            if report:
+                report.indels_in_region += 1
     if report:
         report.isolates += 1
     return "".join(bases)
@@ -136,7 +164,7 @@ def validate_reconstruction(reference: str, region: Region, seq: str) -> dict:
 # --- variant feature space ---------------------------------------------
 
 def region_feature_space(calls: dict[str, IsolateCalls], region: Region) -> list[tuple[int, int]]:
-    """All (position, alt) variants observed inside a region, sorted."""
+    """All (position, alt) SNV features observed inside a region, sorted."""
     seen: set[tuple[int, int]] = set()
     lo, hi = region.start, region.end
     for rec in calls.values():
@@ -146,15 +174,45 @@ def region_feature_space(calls: dict[str, IsolateCalls], region: Region) -> list
     return sorted(seen)
 
 
-def genome_wide_feature_space(
-    calls: dict[str, IsolateCalls], *, min_freq: float = GENOME_WIDE_MIN_FREQ
-) -> list[tuple[int, int]]:
-    """Genome-wide variants above a frequency floor. Phenotype is not used."""
-    counts: collections.Counter = collections.Counter()
+def region_indel_features(calls: dict[str, IsolateCalls], region: Region) -> list[tuple[int, str]]:
+    """Indel features observed inside a region: (position, variant string).
+
+    Carried explicitly because the coordinate-anchored sequence masks indels,
+    so without these features the information would be lost entirely.
+    """
+    seen: set[tuple[int, str]] = set()
+    lo, hi = region.start, region.end
     for rec in calls.values():
-        counts.update(rec.snps.items())
-    floor = max(1, int(min_freq * len(calls)))
-    return sorted(v for v, n in counts.items() if n >= floor)
+        for pos, variant in rec.indels.items():
+            if lo <= pos <= hi:
+                seen.add((pos, str(variant)))
+    return sorted(seen)
+
+
+def genome_wide_feature_space(
+    calls: dict[str, IsolateCalls], *, min_freq: float = GENOME_WIDE_MIN_FREQ,
+    fit_on: set[str] | None = None,
+) -> list[tuple[int, int]]:
+    """Genome-wide variants above a frequency floor. Phenotype is not used.
+
+    ``fit_on`` restricts the frequency estimate to a set of isolate ids and is
+    **required for any predictive use**. A frequency threshold computed across
+    the whole cohort reads the test partition's genomes to decide which
+    features exist, which is feature leakage even though no label is touched:
+    the feature space would then depend on data the model is not allowed to
+    see. In Phase B this must be fitted on the training split *within each
+    fold*, and frozen before calibration and testing.
+
+    Called without ``fit_on`` it describes the cohort, which is a legitimate
+    descriptive use and the only way it is used in Phase A.
+    """
+    counts: collections.Counter = collections.Counter()
+    keys = calls if fit_on is None else (fit_on & set(calls))
+    for uid in keys:
+        counts.update(calls[uid].snps.items())
+    n = len(keys)
+    floor = max(1, int(min_freq * n))
+    return sorted(v for v, c in counts.items() if c >= floor)
 
 
 def encode_variants(

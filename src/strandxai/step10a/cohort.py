@@ -37,6 +37,13 @@ NON_SITE_LABELS = ("ENA", "00")
 UNIQUEID_RE = re.compile(r"^site\.(\w+)\.subj\.(.+)\.lab\.(.+)\.iso\.(\d+)$")
 
 
+#: genome-level callability floors, from the release's own quality metrics.
+#: These are independent of any pair's variant content, unlike a count of
+#: shared variant positions.
+MIN_TB_COVERAGE = 95.0   # percent of the reference covered
+MIN_TB_DEPTH = 15.0      # mean depth over the reference
+
+
 @dataclass(frozen=True)
 class Isolate:
     uniqueid: str
@@ -48,6 +55,16 @@ class Isolate:
     lineage: str
     sublineage: str
     country: str
+    tb_coverage: float | None = None
+    tb_depth: float | None = None
+
+    @property
+    def passes_callability(self) -> bool:
+        """Genome-level quality, judged per isolate and not per pair."""
+        if self.tb_coverage is None or self.tb_depth is None:
+            return False
+        return (self.tb_coverage >= MIN_TB_COVERAGE
+                and self.tb_depth >= MIN_TB_DEPTH)
 
     @property
     def resistant(self) -> bool:
@@ -106,6 +123,8 @@ def build_cohort() -> tuple[list[Isolate], PhenotypeAudit]:
     genomes = pq.read_table(r3_file("GENOMES.parquet")).to_pydict()
     lineage = dict(zip(genomes["UNIQUEID"], genomes["LINEAGE"]))
     sublineage = dict(zip(genomes["UNIQUEID"], genomes["SUBLINEAGE"]))
+    coverage = dict(zip(genomes["UNIQUEID"], genomes["TB_COVERAGE"]))
+    depth = dict(zip(genomes["UNIQUEID"], genomes["TB_DEPTH"]))
     have_genome = set(genomes["UNIQUEID"])
 
     dst = pq.read_table(r3_file("DST_MEASUREMENTS.parquet")).to_pydict()
@@ -157,6 +176,8 @@ def build_cohort() -> tuple[list[Isolate], PhenotypeAudit]:
                 lineage=lineage.get(uid) or "Unknown",
                 sublineage=sublineage.get(uid) or "Unknown",
                 country=sites.get(site, {}).get("COUNTRY", "Unknown"),
+                tb_coverage=coverage.get(uid),
+                tb_depth=depth.get(uid),
             )
         )
     audit.dropped_non_site_label = {str(k): v for k, v in non_site.items()}

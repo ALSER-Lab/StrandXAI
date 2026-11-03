@@ -165,15 +165,21 @@ def cmd_clonality(args) -> int:
     calls, audit = cl.load_calls(wanted, progress=progress)
     _log(f"call audit: {audit.as_dict()}")
 
-    missing = sorted(wanted - set(calls))
-    for uid in missing:            # isolate identical to reference everywhere
-        calls[uid] = cl.IsolateCalls()
+    # Isolates with no rows in VARIANTS are NOT reference-identical. Their
+    # genome quality is excellent (coverage >=97.6%, median depth 77.8x) and
+    # they span lineages 1-4, yet a lineage-2 genome cannot differ from the
+    # lineage-4 H37Rv reference by zero SNPs. Most of them still carry rows in
+    # EFFECTS, so their variant data is missing from VARIANTS, not absent
+    # because they match the reference. They are excluded from the relatedness
+    # search rather than treated as a clique of identical genomes.
+    no_variant_data = sorted(wanted - set(calls))
+    _log(f"{len(no_variant_data)} isolates have NO rows in VARIANTS; excluded from "
+         f"the relatedness search (missing data, not reference-identical)")
     sizes = sorted(len(c.snps) for c in calls.values())
     nulls = sorted(len(c.null_positions) for c in calls.values())
     minors = sorted(len(c.minor_positions) for c in calls.values())
 
     uids = sorted(calls)
-    index = {u: i for i, u in enumerate(uids)}
     packed = ex.prepare(calls, uids)
     _log("packed; starting EXACT all-pairs search (no blocking assumption)")
 
@@ -287,9 +293,20 @@ def cmd_clonality(args) -> int:
         "thresholds": list(cl.SNP_THRESHOLDS),
         "primary_threshold": cl.PRIMARY_THRESHOLD,
         "call_audit": audit.as_dict(),
+        "indels": {
+            "isolates_with_at_least_one_indel": sum(1 for c in calls.values() if c.indels),
+            "total_indel_records_retained": sum(len(c.indels) for c in calls.values()),
+            "indels_inside_rpoB": sum(
+                1 for c in calls.values() for p in c.indels
+                if rg.RPOB.start <= p <= rg.RPOB.end),
+            "isolates_with_an_rpoB_indel": sum(
+                1 for c in calls.values()
+                if any(rg.RPOB.start <= p <= rg.RPOB.end for p in c.indels)),
+        },
         "isolates": {
-            "n": len(calls),
-            "with_no_variant_rows": len(missing),
+            "n_in_cohort": len(wanted),
+            "n_searched": len(calls),
+            "excluded_no_variant_rows": len(no_variant_data),
             "snps_per_isolate_median": sizes[len(sizes) // 2],
             "snps_per_isolate_p05": sizes[len(sizes) // 20],
             "snps_per_isolate_p95": sizes[int(len(sizes) * 0.95)],
@@ -305,15 +322,23 @@ def cmd_clonality(args) -> int:
             "pairs_examined": stats["pairs_examined"],
             "discarded_by_provable_early_exit": stats["early_exit"],
             "pairs_fully_evaluated": stats["pairs_fully_evaluated"],
-            "early_exit_bound": "d(a,b) >= |A xor B| - |skip_a| - |skip_b|; it can only "
-                                "understate the distance, so no close pair is discarded",
+            "early_exit_bound": ex.EARLY_EXIT_BOUND_DESCRIPTION,
             "runtime_minutes": round(elapsed / 60, 1),
         },
         "rejected_blocking_approach": blocking_note,
+        "isolates_excluded_no_variant_data": {
+            "count": len(no_variant_data),
+            "reason": "no rows in VARIANTS.parquet; genome quality is high and lineage "
+                      "assignments are incompatible with being reference-identical, so "
+                      "this is missing variant data rather than an identical genome",
+            "examples": no_variant_data[:10],
+        },
         "comparison_validity": {
-            "note": "a distance is only meaningful over positions callable in both "
-                    "isolates; this records how many differing-or-variant positions "
-                    "were actually evaluable for each reported pair",
+            "note": "variant_positions_compared counts only the union of OBSERVED "
+                    "variant positions that were evaluable. It is NOT a measure of "
+                    "genomic information: two genuinely identical isolates have a tiny "
+                    "union and would score low. Validity is judged instead by "
+                    "genome-level callability (TB_COVERAGE, TB_DEPTH) per isolate.",
             "comparable_positions_median":
                 comparable_sorted[len(comparable_sorted) // 2] if comparable_sorted else None,
             "comparable_positions_p05":
@@ -330,11 +355,14 @@ def cmd_clonality(args) -> int:
         work.mkdir(parents=True, exist_ok=True)
         p = work / "clonal_pairs.tsv"
         with p.open("w") as fh:
-            fh.write("uniqueid_a\tuniqueid_b\tsnp_distance\tcomparable_positions\t"
-                     "country_a\tcountry_b\tpartition_a\tpartition_b\n")
+            fh.write("uniqueid_a\tuniqueid_b\tsnp_distance\tvariant_positions_compared\t"
+                     "country_a\tcountry_b\tpartition_a\tpartition_b\t"
+                     "callable_a\tcallable_b\n")
             for (a, b, d), comp in sorted(zip(pairs, comparable), key=lambda x: x[0][2]):
                 fh.write(f"{a}\t{b}\t{d}\t{comp}\t{meta[a].country}\t{meta[b].country}\t"
-                         f"{assign[a]}\t{assign[b]}\n")
+                         f"{assign[a]}\t{assign[b]}\t"
+                         f"{int(meta[a].passes_callability)}\t"
+                         f"{int(meta[b].passes_callability)}\n")
         _log(f"wrote {p}")
     return 0
 
@@ -389,6 +417,8 @@ def cmd_finalize(args) -> int:
 
     existing = json.loads((Path(args.out_dir) / "clonality_audit.json").read_text())
     existing["raw_by_threshold_unfiltered"] = existing.pop("by_threshold")
+    # a description written by an earlier run must not outlive the fix
+    existing["search"]["early_exit_bound"] = ex.EARLY_EXIT_BOUND_DESCRIPTION
     existing["validity_filter"] = validity
     existing["isolates_with_insufficient_callable_data"] = {
         "count": len(low_ids),
@@ -459,7 +489,14 @@ def cmd_representations(args) -> int:
     rpob_feats = rp.region_feature_space(calls, rg.RPOB)
     ctrl_feats = rp.region_feature_space(calls, rg.CONTROL_PRIMARY)
     ctrl2_feats = rp.region_feature_space(calls, rg.CONTROL_SECONDARY)
-    gw_feats = rp.genome_wide_feature_space(calls)
+    rpob_indels = rp.region_indel_features(calls, rg.RPOB)
+    # Frequency-based feature selection must never be fitted across the whole
+    # cohort for predictive use: that lets the test partition's genomes decide
+    # which features exist. Both are reported so the gap is visible.
+    assign_all = assign_partition(cohort)
+    dev_ids = {u for u, part in assign_all.items() if part == "development"}
+    gw_feats = rp.genome_wide_feature_space(calls, fit_on=dev_ids)
+    gw_feats_cohort = rp.genome_wide_feature_space(calls)
 
     out = {
         "step": "10A", "task": "3 (input representations)",
@@ -482,11 +519,21 @@ def cmd_representations(args) -> int:
             "missing_is_explicit": True,
             "genome_wide_min_freq": rp.GENOME_WIDE_MIN_FREQ,
             "feature_counts": {
-                "rpoB": len(rpob_feats),
+                "rpoB_snv": len(rpob_feats),
+                "rpoB_indel": len(rpob_indels),
                 rg.CONTROL_PRIMARY.name: len(ctrl_feats),
                 rg.CONTROL_SECONDARY.name: len(ctrl2_feats),
-                "genome_wide_baseline": len(gw_feats),
+                "genome_wide_baseline_fitted_on_development": len(gw_feats),
+                "genome_wide_baseline_fitted_on_whole_cohort_LEAKY": len(gw_feats_cohort),
             },
+            "feature_selection_rule": (
+                "frequency thresholds are fitted on the DEVELOPMENT partition only. "
+                "Fitting across the whole cohort lets the sequestered test genomes "
+                "decide which features exist, which is feature leakage even though no "
+                "label is read. Phase B must refit per fold on that fold's training "
+                "split and freeze the feature set before calibration and testing."
+            ),
+            "rpoB_indel_features_sample": [list(x) for x in rpob_indels[:10]],
             "missingness_rpoB": rp.missingness_profile(calls, rpob_feats),
             "missingness_control": rp.missingness_profile(calls, ctrl_feats),
         },

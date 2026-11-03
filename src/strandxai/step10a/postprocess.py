@@ -26,7 +26,11 @@ import collections
 import csv
 from dataclasses import dataclass
 
-#: a pair must have at least this many mutually callable positions to count
+#: Retained only for backward comparison with the superseded Step 10A run.
+#: A count of shared *variant* positions is not a measure of genomic
+#: information -- two genuinely identical isolates have a tiny union and would
+#: score low -- so it must not be used as a validity criterion. Validity is
+#: now judged by genome-level callability (see `Pair.callable_both`).
 MIN_COMPARABLE_POSITIONS = 100
 
 
@@ -35,36 +39,66 @@ class Pair:
     a: str
     b: str
     distance: int
-    comparable: int
+    comparable: int          # union of observed variant positions; descriptive only
     partition_a: str
     partition_b: str
+    callable_a: bool = True
+    callable_b: bool = True
+
+    @property
+    def callable_both(self) -> bool:
+        """Genome-level validity: both isolates meet the coverage/depth floors."""
+        return self.callable_a and self.callable_b
 
 
 def load_pairs(path) -> list[Pair]:
     out = []
     with open(path) as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
+            comp = r.get("variant_positions_compared", r.get("comparable_positions", "0"))
             out.append(Pair(r["uniqueid_a"], r["uniqueid_b"], int(r["snp_distance"]),
-                            int(r["comparable_positions"]), r["partition_a"],
-                            r["partition_b"]))
+                            int(comp), r["partition_a"], r["partition_b"],
+                            r.get("callable_a", "1") == "1",
+                            r.get("callable_b", "1") == "1"))
     return out
 
 
+def valid(p: Pair) -> bool:
+    """A pair counts as evidence only if both genomes are callable."""
+    return p.callable_both
+
+
 def validity_report(pairs: list[Pair], floor: int = MIN_COMPARABLE_POSITIONS) -> dict:
-    low = [p for p in pairs if p.comparable < floor]
+    """Pair validity, judged by genome-level callability.
+
+    The superseded run used a floor on shared *variant* positions. That is not
+    a measure of genomic information -- two genuinely identical isolates have a
+    tiny union -- so it is reported here only as a descriptive comparison
+    against the earlier run, never as the criterion.
+    """
+    invalid = [p for p in pairs if not valid(p)]
     involved: collections.Counter = collections.Counter()
-    for p in low:
-        involved[p.a] += 1
-        involved[p.b] += 1
+    for p in invalid:
+        if not p.callable_a:
+            involved[p.a] += 1
+        if not p.callable_b:
+            involved[p.b] += 1
+    low = [p for p in pairs if p.comparable < floor]
     return {
-        "floor_comparable_positions": floor,
+        "criterion": "both genomes meet TB_COVERAGE and TB_DEPTH floors "
+                     "(genome-level callability, independent of the pair)",
         "pairs_total": len(pairs),
-        "pairs_with_zero_comparable_positions": sum(1 for p in pairs if p.comparable == 0),
-        "pairs_below_floor": len(low),
-        "pairs_retained": len(pairs) - len(low),
-        "isolates_involved_in_below_floor_pairs": len(involved),
-        "interpretation": "below-floor pairs cannot distinguish an identical genome from "
-                          "absent data and are excluded; counting them would invent leakage",
+        "pairs_valid": len(pairs) - len(invalid),
+        "pairs_rejected_low_callability": len(invalid),
+        "isolates_causing_rejection": len(involved),
+        "superseded_criterion_for_comparison_only": {
+            "rule": f"union of shared variant positions >= {floor}",
+            "pairs_below_that_floor": len(low),
+            "pairs_with_zero_variant_overlap": sum(1 for p in pairs if p.comparable == 0),
+            "why_it_was_wrong": "a count of shared variant positions is not a measure of "
+                                "genomic information; identical isolates have a tiny union "
+                                "and would be scored uninformative",
+        },
     }
 
 
@@ -84,7 +118,7 @@ def clusters(pairs: list[Pair], threshold: int, *, floor: int = MIN_COMPARABLE_P
         if rx != ry:
             parent[ry] = rx
 
-    used = [p for p in pairs if p.comparable >= floor and p.distance <= threshold]
+    used = [p for p in pairs if valid(p) and p.distance <= threshold]
     for p in used:
         union(p.a, p.b)
     members: dict[str, list[str]] = collections.defaultdict(list)
@@ -198,7 +232,7 @@ def pairwise_correction(pairs: list[Pair], meta: dict, assign: dict, threshold: 
     cross = 0
     test_involved = set()
     for p in pairs:
-        if p.comparable < floor or p.distance > threshold:
+        if not valid(p) or p.distance > threshold:
             continue
         if p.partition_a == p.partition_b:
             continue

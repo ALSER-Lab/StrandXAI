@@ -315,18 +315,16 @@ def test_clonality_audit_records_its_assumptions():
     assert s["early_exit_bound"].startswith("d(a,b) >=")
     # the refuted sublineage-blocking approach stays on the record
     assert d["rejected_blocking_approach"]["fraction_of_cohort"] > 0.2
+    # recomputed without the degenerate 235-isolate clique that inflated the
+    # superseded figure of 0.372; blocking is still unsafe, at 0.13
     assert d["rejected_blocking_approach"][
-        "fraction_of_close_pairs_blocking_would_have_missed"] > 0.3
+        "fraction_of_close_pairs_blocking_would_have_missed"] > 0.1
 
 
 @pytest.mark.skipif(not (RESULTS / "clonality_audit.json").exists(),
                     reason="clonality audit not present")
 def test_validity_floor_is_applied_and_leakage_correction_preserves_test():
     d = json.loads((RESULTS / "clonality_audit.json").read_text())
-    v = d["validity_filter"]
-    # "identical genome" and "no data" must not be conflated
-    assert v["pairs_with_zero_comparable_positions"] > 0
-    assert v["pairs_retained"] == v["pairs_total"] - v["pairs_below_floor"]
     c = d["leakage_correction_recommended"]["12"]
     assert c["phenotype_consulted"] is False
     assert c["test_partition_unchanged"] is True
@@ -353,9 +351,12 @@ def test_pairwise_correction_drops_only_development_side():
     assign = {"d1": "development", "d2": "development",
               "t1": "test", "t2": "test"}
     pairs = [
-        pp.Pair("d1", "t1", 3, 500, "development", "test"),   # cross, valid
-        pp.Pair("d2", "t2", 3, 5, "development", "test"),     # cross, BELOW floor
-        pp.Pair("d1", "d2", 2, 500, "development", "development"),  # within dev
+        # cross-partition, both genomes callable -> d1 must be dropped
+        pp.Pair("d1", "t1", 3, 500, "development", "test", True, True),
+        # cross-partition, but t2's genome fails callability -> no evidence
+        pp.Pair("d2", "t2", 3, 500, "development", "test", True, False),
+        # within development -> never a leakage pair
+        pp.Pair("d1", "d2", 2, 500, "development", "development", True, True),
     ]
     out = pp.pairwise_correction(pairs, meta, assign, threshold=12)
     assert out["isolates_dropped"] == 1          # only d1
@@ -364,13 +365,17 @@ def test_pairwise_correction_drops_only_development_side():
     assert out["phenotype_consulted"] is False
 
 
-def test_validity_floor_excludes_zero_overlap_pairs():
+def test_validity_report_still_describes_variant_overlap():
+    """Kept as a descriptive statistic only; it is no longer a validity rule."""
     from strandxai.step10a import postprocess as pp
     pairs = [pp.Pair("a", "b", 0, 0, "development", "test"),
              pp.Pair("c", "d", 0, 500, "development", "test")]
     rep = pp.validity_report(pairs)
-    assert rep["pairs_with_zero_comparable_positions"] == 1
-    assert rep["pairs_retained"] == 1
+    sup = rep["superseded_criterion_for_comparison_only"]
+    assert sup["pairs_with_zero_variant_overlap"] == 1
+    assert "not a measure of genomic information" in sup["why_it_was_wrong"]
+    # validity itself is now genome-level, so both pairs are valid
+    assert rep["pairs_valid"] == 2
 
 
 def test_exact_search_matches_brute_force_including_masking():

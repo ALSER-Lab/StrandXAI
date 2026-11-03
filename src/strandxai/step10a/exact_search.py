@@ -33,6 +33,20 @@ from dataclasses import dataclass
 from .clonality import IsolateCalls
 
 
+#: Single source of truth for how the early exit is described in outputs, so a
+#: stale description cannot outlive a corrected implementation.
+EARLY_EXIT_BOUND_DESCRIPTION = (
+    "d(a,b) >= |pos(A) xor pos(B)| - |skip_a| - |skip_b|, defined over POSITIONS. "
+    "Every position in the symmetric difference carries a variant in exactly one "
+    "isolate, so the isolates differ there; masking removes at most "
+    "|skip_a|+|skip_b|; multi-allelic shared positions only add further differences. "
+    "The superseded run used the symmetric difference of (position, allele) CODES, "
+    "which is invalid: a multi-allelic position contributes two code entries but one "
+    "difference, so the expression could exceed the true distance and discard a "
+    "genuinely close pair."
+)
+
+
 def pack(pos: int, alt: int) -> int:
     """(position << 2) | alt_code, so a position's identity survives packing."""
     return (pos << 2) | alt
@@ -40,8 +54,13 @@ def pack(pos: int, alt: int) -> int:
 
 @dataclass
 class Packed:
-    """Per-isolate sets, built once and reused across every pair."""
+    """Per-isolate sets, built once and reused across every pair.
+
+    ``positions`` is carried alongside ``codes`` because the pruning bound is
+    defined on positions, not on (position, allele) codes -- see :func:`search`.
+    """
     codes: frozenset
+    positions: frozenset
     skip: frozenset
     n_skip: int
 
@@ -52,8 +71,30 @@ def prepare(calls: dict[str, IsolateCalls], uids: list[str]) -> list[Packed]:
         rec = calls[uid]
         skip = frozenset(rec.null_positions | rec.minor_positions)
         out.append(Packed(frozenset(pack(p, a) for p, a in rec.snps.items()),
-                          skip, len(skip)))
+                          frozenset(rec.snps), skip, len(skip)))
     return out
+
+
+def lower_bound(a: Packed, b: Packed) -> int:
+    """A provably valid lower bound on the SNP distance.
+
+        d(a,b) >= |pos(A) xor pos(B)| - |skip_a| - |skip_b|
+
+    *Proof.* Every position in ``pos(A) xor pos(B)`` carries a variant in
+    exactly one isolate and the reference allele in the other, so the two
+    isolates differ there by construction. Masking can remove at most
+    ``|skip_a| + |skip_b|`` of those positions from the comparison. Positions
+    present in both isolates with *different* alternate alleles only ever add
+    further differences, so they cannot invalidate the inequality.
+
+    The earlier form of this bound used the symmetric difference of the
+    (position, allele) codes rather than of the positions. That version is
+    **not** valid: a multi-allelic position contributes two code entries but
+    only one difference, so the expression could exceed the true distance and
+    prune a genuinely close pair. It did: a constructed pair at true distance
+    20 with one multi-allelic position scored 21 and was discarded.
+    """
+    return len(a.positions ^ b.positions) - a.n_skip - b.n_skip
 
 
 def _distance_from_sym(sym, a_skip: frozenset, b_skip: frozenset) -> int:
@@ -83,15 +124,11 @@ def search(calls_or_packed, uids: list[str], *, threshold: int,
 
     The dense matrix is never built: 415,397,076 pairs are streamed and only
     close ones are kept, so the memory objection to all-pairs does not apply.
-    What makes it affordable is an early exit that is a provable bound:
-
-        d(a,b) >= |A xor B| - |skip_a| - |skip_b|
-
-    Masking can only remove differences, and a multi-allelic position can only
-    merge two symmetric-difference entries into one, so the right-hand side
-    can never exceed the true distance. A pair failing it cannot be within the
-    threshold, so nothing close is ever discarded -- unlike the sublineage
-    blocking this replaces, which demonstrably did discard close pairs.
+    What makes it affordable is the early exit in :func:`lower_bound`, which
+    is a proved inequality over *positions*. A pair failing it cannot be
+    within the threshold, so nothing close is discarded -- unlike both the
+    sublineage blocking this replaces and the earlier code-based form of this
+    bound, each of which demonstrably did discard close pairs.
     """
     packed = (calls_or_packed if isinstance(calls_or_packed, list)
               else prepare(calls_or_packed, uids))
@@ -103,16 +140,17 @@ def search(calls_or_packed, uids: list[str], *, threshold: int,
         if i >= n - 1:
             continue
         ai = packed[i]
-        ac, askip, an = ai.codes, ai.skip, ai.n_skip
+        ac, apos, askip, an = ai.codes, ai.positions, ai.skip, ai.n_skip
         budget = threshold + an
         for j in range(i + 1, n):
             bj = packed[j]
             examined += 1
-            sym = ac ^ bj.codes
-            if len(sym) - bj.n_skip > budget:
+            # bound on POSITIONS, not codes: a multi-allelic position must not
+            # be allowed to inflate the estimate above the true distance
+            if len(apos ^ bj.positions) - bj.n_skip > budget:
                 early += 1
                 continue
-            d = _distance_from_sym(sym, askip, bj.skip)
+            d = _distance_from_sym(ac ^ bj.codes, askip, bj.skip)
             if d <= threshold:
                 hits.append((i, j, d))
         if progress is not None:

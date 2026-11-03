@@ -93,12 +93,23 @@ class CallAudit:
 
 @dataclass
 class IsolateCalls:
-    """Per-isolate genotype summary over the callable core genome."""
+    """Per-isolate genotype summary over the callable core genome.
+
+    ``indels`` keeps the actual indel records (position -> variant string)
+    rather than only a count: an earlier version retained ``n_indel`` alone,
+    which made it impossible to check whether any indel falls inside rpoB and
+    left the claim that indels are "carried as separate variant features"
+    unsupported by the data structure.
+    """
 
     snps: dict[int, int] = field(default_factory=dict)   # position -> alt code
     null_positions: set[int] = field(default_factory=set)
     minor_positions: set[int] = field(default_factory=set)
-    n_indel: int = 0
+    indels: dict[int, str] = field(default_factory=dict)  # position -> VARIANT
+
+    @property
+    def n_indel(self) -> int:
+        return len(self.indels)
 
 
 def _is_repeat(gene) -> bool:
@@ -158,7 +169,8 @@ def load_calls(
                 continue
             if d["INDEL_LENGTH"][i] != 0:
                 audit.rows_indel += 1
-                rec.n_indel += 1
+                if pos is not None:
+                    rec.indels[int(pos)] = str(d["VARIANT"][i])
                 continue
             m = CLEAN_SNP_RE.match(str(d["VARIANT"][i]))
             if m is None:

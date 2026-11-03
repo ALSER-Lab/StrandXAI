@@ -479,3 +479,56 @@ non-*M. tuberculosis* isolates (incl. 80 BCG vaccine strains, near-
 deterministically susceptible); never use WHO grades or `EFFECTS` predictions
 as training labels; claim agreement, not explanation correctness.
 
+## Step 10A Corrective Audit (Complete)
+
+Review of commit `2514d7d` found four implementation defects. All four were
+real, and two had produced **incorrect published numbers**. No model trained.
+**Decision: CONDITIONAL GO for Phase B — verdict unchanged, conditions
+strengthened.** → [report](../reports/step_10a_corrective_audit.md)
+
+The superseded outputs are preserved in `results/step_10a_superseded/`.
+
+1. **The pruning bound was unsafe.** The search used
+   `d >= |A xor B| - |skip_a| - |skip_b|` over (position, allele) codes, with
+   the justification that multi-allelic positions make it conservative. That
+   reasoning was backwards: such a position contributes two code entries but
+   one difference, so the expression can *exceed* the true distance. A
+   constructed pair at true distance 20 with one multi-allelic position scored
+   21 and **was discarded**. Fixed by defining the bound over positions, with
+   a proof; 4,000 adversarial pairs in a collision-dense space show no
+   violations.
+2. **"Comparable positions" was not a measure of genomic information.** The
+   100-position floor counted only shared *variant* positions, so two
+   genuinely identical genomes would be scored uninformative. Replaced by
+   genome-level callability (`TB_COVERAGE >= 95%`, `TB_DEPTH >= 15x`), which
+   536 isolates fail.
+3. **The 235 isolates with no `VARIANTS` rows are missing data, not
+   reference-identical.** Coverage >=97.6% and median depth 77.8x; they span
+   lineages 1-3, which cannot be zero SNPs from a lineage-4 reference; and 120
+   carry `EFFECTS` rows regardless. Excluded from the search.
+4. **Indels were discarded.** rpoB indels exist — 103 in the filtered cohort,
+   278 raw records across 75 distinct variants — and five of the eight
+   commonest sit inside the RRDR. The reported `indels_inside_rpoB = 0` is
+   **withdrawn**, and the claim that indels were "carried as features" was
+   false when written; both are now correct.
+5. **Feature-frequency selection leaked.** The 1% threshold was fitted across
+   the whole cohort, letting test genomes choose the feature vocabulary. Now
+   partition-aware, with per-fold refitting as a binding Phase B rule.
+
+**Recomputed (job `494853`, 11h09m, 408,651,166 pairs):** 104,331 raw pairs
+(down from 149,451, almost all of the drop being the spurious distance-0
+clique the 235 isolates used to form), **99,555 valid pairs**, and leakage
+slightly *larger* than reported — **483 test isolates with a development clone
+at <=12 SNPs, not 474**, and **926 development removals, not 912**. The
+unsafe bound could only ever discard close pairs, so the superseded run
+**under-reported** leakage. After correction: 27,898 isolates, development
+19,847 (prev 0.2753), **test 8,051 unchanged**, and **zero residual valid
+cross-partition pairs at <=12 SNPs**. 580 such pairs survive only because a
+genome fails callability and are flagged as a sensitivity analysis.
+
+One superseded headline was itself inflated: sublineage blocking would have
+missed **13.0%** of close pairs, not the reported 37.2% — the original figure
+was distorted by the same degenerate clique. The conclusion is unchanged.
+
+**No scientific conclusion is reversed.**
+

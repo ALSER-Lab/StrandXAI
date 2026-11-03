@@ -65,11 +65,56 @@
     "missing_is_explicit": true,
     "genome_wide_min_freq": 0.01,
     "feature_counts": {
-      "rpoB": 808,
+      "rpoB_snv": 808,
+      "rpoB_indel": 29,
       "dnaE1": 523,
       "narG": 674,
-      "genome_wide_baseline": 6727
+      "genome_wide_baseline_fitted_on_development": 6750,
+      "genome_wide_baseline_fitted_on_whole_cohort_LEAKY": 6727
     },
+    "feature_selection_rule": "frequency thresholds are fitted on the DEVELOPMENT partition only. Fitting across the whole cohort lets the sequestered test genomes decide which features exist, which is feature leakage even though no label is read. Phase B must refit per fold on that fold's training split and freeze the feature set before calibration and testing.",
+    "rpoB_indel_features_sample": [
+      [
+        759837,
+        "759837_ins_ctagtc"
+      ],
+      [
+        760090,
+        "760090_ins_gtcgat"
+      ],
+      [
+        761083,
+        "761083_del_gcacca"
+      ],
+      [
+        761085,
+        "761085_del_accagccagctg"
+      ],
+      [
+        761095,
+        "761095_del_tgagccaattca"
+      ],
+      [
+        761097,
+        "761097_ins_gcc"
+      ],
+      [
+        761098,
+        "761098_ins_cca"
+      ],
+      [
+        761099,
+        "761099_del_ccaatt"
+      ],
+      [
+        761099,
+        "761099_del_ccaattcatgga"
+      ],
+      [
+        761100,
+        "761100_del_caa"
+      ]
+    ],
     "missingness_rpoB": {
       "n_features": 808,
       "n_isolates": 28824,
@@ -96,11 +141,11 @@
       "substitutions_applied": 34185,
       "positions_masked_uncallable": 4722,
       "positions_masked_heteroresistant": 1055,
-      "positions_masked_indel_span": 0,
-      "indel_calls_inside_region": 0
+      "positions_masked_indel_span": 279,
+      "indel_calls_inside_region": 103
     },
     "n_bases_per_isolate_median": 0,
-    "n_bases_per_isolate_p95": 0,
+    "n_bases_per_isolate_p95": 1,
     "per_isolate_checks_sample": [
       {
         "uniqueid": "site.02.subj.0001.lab.2014222001.iso.1",
