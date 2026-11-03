@@ -170,3 +170,113 @@ def test_feature_overlap_concentrates_in_the_rrdr():
     assert d["rrdr_codons_covered"] == 26 and d["rrdr_codons_total"] == 27
     assert 0 < d["fraction_inside_rrdr"] < 0.5
     assert d["features_inside_rrdr"] < d["rpoB_snv_features"]
+
+
+# --- Step 10C follow-up: what the data actually contains ------------------
+
+FOLLOWUP = R10C / "pilot_feasibility.json"
+requires_followup = pytest.mark.skipif(not FOLLOWUP.exists(),
+                                       reason="Step 10C follow-up not run")
+
+
+@requires_followup
+def test_rpob_dms_has_no_rifampicin_measurement():
+    """The reason the rifampicin ground-truth axis is withdrawn."""
+    d = _strict(FOLLOWUP)["rpob_dms"]
+    assert d["source_data_retrieved"] is True
+    assert d["mentions_rifampicin"] is False
+    assert not any("ifampicin" in q for q in d["measured_quantities"])
+    # coverage was never the problem
+    assert d["rrdr_positions_covered"] == d["rrdr_positions_total"] == 27
+
+
+@requires_followup
+def test_growth_fitness_is_never_labelled_resistance():
+    d = _strict(FOLLOWUP)
+    assert d["verdicts"]["rpob_dms_rifampicin"] == "NO-GO"
+    assert "must not be read as resistance" in d["rpob_dms"]["conclusion"]
+    assert "phenotype" in d["evaluation_targets"]["A_biological_relevance"]["must_state"]
+
+
+@requires_followup
+def test_zhao_2024_is_recorded_as_existing_but_unobtainable():
+    d = _strict(FOLLOWUP)["zhao_2024"]
+    assert d["organism"].startswith("Mycobacterium")
+    assert d["europepmc_open_access"] is False
+    assert d["has_supplementary_indexed"] is False
+    assert d["accession_found"] is False
+    # the Unpaywall discrepancy must stay on the record
+    assert d["unpaywall_said_hybrid_oa"] is True
+    assert "paywall" in d["unpaywall_correction"]
+
+
+@requires_followup
+def test_footprint_threshold_label_is_withdrawn():
+    d = _strict(FOLLOWUP)
+    assert d["verdicts"]["reg_seq_footprint_threshold"] == "WITHDRAWN"
+    rs = d["reg_seq"]
+    assert rs["footprint_threshold_viable"] is False
+    n = rs["footprint_noise_analysis"]
+    # mutual information cannot be negative, so negatives measure noise
+    assert n["fraction_negative"] > 0.3
+    assert n["median_evaluable_positions_per_profile_at_2x_noise"] <= 5
+
+
+@requires_followup
+def test_binding_window_label_is_viable_and_quantified():
+    d = _strict(FOLLOWUP)
+    assert d["verdicts"]["reg_seq_binding_windows"] == "GO"
+    p = d["pilot_feasibility"]
+    assert p["evaluable_samples"] == 662
+    assert p["positive_positions"] > 20000
+    assert 0.1 < p["positive_rate"] < 0.5          # a sane class balance
+    # the random baseline must equal the positive rate, not 0.5
+    assert abs(p["random_baseline_precision"] - p["positive_rate"]) < 1e-9
+
+
+@requires_followup
+def test_reg_seq_bulk_artifacts_are_inferred_not_measured():
+    rs = _strict(FOLLOWUP)["reg_seq"]
+    assert rs["bulk_artifacts_are_inferred"] is True
+    assert rs["raw_measurements_in_repo"] is False
+    assert rs["worked_examples_with_raw_data"] == 1
+    assert "PRJNA599253" in rs["raw_measurement_location"]
+
+
+@requires_followup
+def test_two_targets_are_defined_separately():
+    t = _strict(FOLLOWUP)["evaluation_targets"]
+    assert set(t) == {"A_biological_relevance", "B_model_faithfulness"}
+    assert "measurable effects" in t["A_biological_relevance"]["question"]
+    assert "actually relies on" in t["B_model_faithfulness"]["question"]
+    # the circularity that the splits exist to prevent
+    assert "occlusion" in t["B_model_faithfulness"]["circularity_risk"]
+
+
+@requires_followup
+def test_strandguard_cannot_define_its_own_labels():
+    s = _strict(FOLLOWUP)["separation_requirements"]
+    assert set(s) == {"mutation_level", "promoter_level", "feature_definition_ban"}
+    assert "disjoint" in s["mutation_level"]
+    assert "no promoter in two splits" in s["promoter_level"]
+    ban = s["feature_definition_ban"]
+    assert "no reliability feature computed from the label set" in ban
+    assert "enforced by test" in ban
+
+
+@requires_followup
+def test_step_10d_conditions_carry_the_withdrawals():
+    c = " ".join(_strict(FOLLOWUP)["step_10d_conditions"])
+    assert "do not threshold information footprints" in c
+    assert "never compute or report RC-based reliability on Reg-Seq" in c
+    assert "never average them" in c
+    assert "do not reuse the Step 10B sealed test partition" in c
+
+
+@pytest.mark.skipif(not (R10C / "feasibility.json").exists(), reason="10C not run")
+def test_earlier_verdicts_are_marked_superseded_not_deleted():
+    d = _strict(R10C / "feasibility.json")
+    assert "superseded_by" in d
+    assert "verdict_changes" in d
+    # the original verdicts stay on the record
+    assert d["verdicts"]["rpob_dms"].startswith("CONDITIONAL")

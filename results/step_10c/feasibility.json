@@ -123,5 +123,11 @@
       "pre-register the coverage grid and primary comparison",
       "do not reuse the Step 10B sealed test partition"
     ]
+  },
+  "superseded_by": "results/step_10c/pilot_feasibility.json (Step 10C follow-up, 2026-11-03)",
+  "verdict_changes": {
+    "rpob_dms": "CONDITIONAL GO -> NO-GO for rifampicin (no rifampicin measurement in released data)",
+    "mycobacterial_functional_assays": "NO-GO (reason sharpened: Zhao 2024 exists but is not deposited)",
+    "reg_seq": "GO retained, but the error label changes from thresholded footprints to binding windows"
   }
 }
