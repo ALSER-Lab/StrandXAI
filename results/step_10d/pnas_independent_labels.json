@@ -9,7 +9,7 @@
     "open_access": true,
     "supplementary_retrieved": true,
     "datasets": {
-      "S1": "per-mutation records, 1392 rows",
+      "S1": "per-mutation records, 1393 rows",
       "S2": "124 references",
       "S3": "1439 genome screen rows"
     },
@@ -98,5 +98,29 @@
     "only 145 of 759 lab-generated rows carry an E. coli coordinate, limiting cross-species mapping",
     "the RRDR offset of 81 is verified only inside 507-533; the alignment has gaps elsewhere"
   ],
-  "verdict": "GO - small but genuinely independent, resistance-specific, experimentally-derived labels"
+  "verdict": "GO - small but genuinely independent, resistance-specific, experimentally-derived labels",
+  "row_count_resolution": {
+    "wc_l": 1393,
+    "csv_records_including_header": 1394,
+    "data_rows": 1393,
+    "cause": "the file has no trailing newline, so wc -l counts 1393 line terminators for 1394 records; subtracting a header from wc -l gave the wrong 1392",
+    "check": "Lab-generated 759 + Isolate 634 = 1393 exactly"
+  },
+  "independence": {
+    "from_cryptic": {
+      "verdict": "INDEPENDENT",
+      "basis": "the four primary M. tuberculosis studies are dated 1998-2001 and are site-directed or allelic-exchange experiments; CRyPTIC sequencing began in 2017. They cannot contain CRyPTIC isolates and predate the cohort entirely."
+    },
+    "from_who_catalogue": {
+      "verdict": "NOT ESTABLISHED",
+      "searched": [
+        "tbdb WHO v2 export (author names and DOIs)",
+        "WHO 2nd-edition narrative text"
+      ],
+      "direct_citations_found": 0,
+      "why_this_is_weak": "absence of a citation is not independence. The WHO grades are statistical associations computed from pooled clinical genotype-phenotype data, so these lab studies are almost certainly not inputs to the grading algorithm; but the expert review, the 'Mutation from literature' comments and the choice of which mutations to grade all draw on the same body of literature. The evidence base itself is in Web Annex A, which is unavailable.",
+      "practical_consequence": "these labels are independent of the TRAINING DATA and may be used to evaluate a CRyPTIC-trained model. They are NOT a clean external check on agreement with WHO grades, because the subject matter overlaps even if the evidence does not."
+    },
+    "shared_subject_matter": "S450L, H445Y and D435V are the most-studied rifampicin mutations in any source; overlap in which positions are examined is expected and is not itself evidence of circularity"
+  }
 }

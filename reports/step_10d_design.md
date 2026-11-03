@@ -1,7 +1,20 @@
 # Step 10D — benchmark design and feasibility assessment
 
 **Date:** 2026-11-03 · **Builds on:** `6a9a3b3`
-**Scope:** design and assessment only. **Step 10D is not implemented, Step 11 is not started, and StrandGuard is not trained.**
+**Scope:** design and assessment only.
+> ## ⚠ Design audit (2026-11-03)
+>
+> A critical audit of this design ([`step_10d_audit.md`](step_10d_audit.md)) made three
+> corrections. **(i)** The S1 row count is **1,393**, not 1,392 — the file has no trailing
+> newline, so subtracting a header from `wc -l` was wrong; 759 + 634 = 1,393 exactly.
+> **(ii)** The intervention-family type ban in §3.2 is **withdrawn as incoherent**: `F_var`
+> contained zero-masking (which *is* occlusion) and random substitution (which *is*
+> substitution), so it forbade nothing. It is replaced by **position disjointness** as the
+> primary guarantee. **(iii)** Independence is split: these labels are independent of
+> **CRyPTIC** (by date and method) but independence from the **WHO catalogue is not
+> established** — no citation was found, but absence of a citation is not independence.
+
+ **Step 10D is not implemented, Step 11 is not started, and StrandGuard is not trained.**
 
 ---
 
@@ -13,7 +26,7 @@
 
 | Dataset | Rows | Content |
 |---|---|---|
-| **S1** | 1,392 | per-mutation records: species, strain, nucleotide and amino-acid positions **in native *and* E. coli numbering**, substitution, **`Origin`**, `Ref_code` |
+| **S1** | 1,393 | per-mutation records: species, strain, nucleotide and amino-acid positions **in native *and* E. coli numbering**, substitution, **`Origin`**, `Ref_code` |
 | **S2** | 124 | reference table: `Ref_code` → year, species, full citation, DOI |
 | **S3** | 1,439 | genome-screen results: species → accession → mutations present |
 

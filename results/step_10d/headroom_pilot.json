@@ -1,0 +1,271 @@
+{
+  "held_out_countries": [
+    "Spain",
+    "Sweden",
+    "United Kingdom"
+  ],
+  "n_eval": 500,
+  "pilot_auroc": 0.9980604708007864,
+  "taus": {
+    "0.7": 0.001447056420147419,
+    "0.8": 0.0023599425330758095,
+    "0.9": 0.004309899359941483
+  },
+  "by_tau": {
+    "0.7": {
+      "evaluable_isolates": 464,
+      "not_evaluable": 36,
+      "mean_error": -0.15704994550744844,
+      "sd_error": 0.045415466426589196,
+      "label_positive_rate": 0.40619612068965516,
+      "effective_sample_size": {
+        "n_rows": 464,
+        "n_clusters": 3,
+        "mean_cluster_size": 154.66666666666666,
+        "assumed_intracluster_correlation": 1.0,
+        "design_effect": 154.66666666666666,
+        "effective_n": 3.0
+      },
+      "features": {
+        "confidence": {
+          "spearman_with_error": 0.6990524628997422,
+          "aurc": -0.13062319375661235,
+          "risk_at_50": -0.13038029834764472,
+          "risk_at_80": -0.1404812062733768
+        },
+        "rc_disagreement": {
+          "spearman_with_error": -0.7096292496822724,
+          "aurc": -0.18492997569776806,
+          "risk_at_50": -0.1829369092906892,
+          "risk_at_80": -0.16792977043752313
+        },
+        "occlusion_on_S": {
+          "spearman_with_error": 0.7066613491832778,
+          "aurc": -0.1304902706191806,
+          "risk_at_50": -0.13063996296548763,
+          "risk_at_80": -0.14045092404333623
+        },
+        "attribution_entropy": {
+          "spearman_with_error": -0.388422821613648,
+          "aurc": -0.17890450961029936,
+          "risk_at_50": -0.17663485978689938,
+          "risk_at_80": -0.16221246830806332
+        },
+        "random": {
+          "spearman_with_error": -0.06908323863568111,
+          "aurc": -0.15838112405432891,
+          "risk_at_50": -0.15883029904665572,
+          "risk_at_80": -0.1569759593245055
+        }
+      },
+      "paired_vs_random": {
+        "confidence": {
+          "observed_aurc_difference": 0.02775793029771656,
+          "ci_lower": 0.0020115637741584536,
+          "ci_upper": 0.03311485705735587,
+          "n_boot": 400,
+          "excludes_zero": true,
+          "n_clusters": 3
+        },
+        "rc_disagreement": {
+          "observed_aurc_difference": -0.026548851643439147,
+          "ci_lower": -0.027950656092600196,
+          "ci_upper": -0.0010077715576731205,
+          "n_boot": 400,
+          "excludes_zero": true,
+          "n_clusters": 3
+        },
+        "occlusion_on_S": {
+          "observed_aurc_difference": 0.027890853435148327,
+          "ci_lower": 0.002109627378337142,
+          "ci_upper": 0.03405886793378987,
+          "n_boot": 400,
+          "excludes_zero": true,
+          "n_clusters": 3
+        },
+        "attribution_entropy": {
+          "observed_aurc_difference": -0.02052338555597044,
+          "ci_lower": -0.021943423895960407,
+          "ci_upper": 0.0037869059661629068,
+          "n_boot": 400,
+          "excludes_zero": false,
+          "n_clusters": 3
+        }
+      },
+      "headroom_test": {
+        "spearman_reliance_S_vs_L": 0.940555260584715,
+        "interpretation": "high correlation means occlusion on S nearly solves the task by construction, leaving little room for a new algorithm"
+      }
+    },
+    "0.8": {
+      "evaluable_isolates": 465,
+      "not_evaluable": 35,
+      "mean_error": -0.1475394903185878,
+      "sd_error": 0.043844090601553025,
+      "label_positive_rate": 0.21190860215053764,
+      "effective_sample_size": {
+        "n_rows": 465,
+        "n_clusters": 3,
+        "mean_cluster_size": 155.0,
+        "assumed_intracluster_correlation": 1.0,
+        "design_effect": 155.0,
+        "effective_n": 3.0
+      },
+      "features": {
+        "confidence": {
+          "spearman_with_error": -0.43894993006058236,
+          "aurc": -0.15857463044367778,
+          "risk_at_50": -0.16815087024238434,
+          "risk_at_80": -0.14600234817706834
+        },
+        "rc_disagreement": {
+          "spearman_with_error": 0.311626294356629,
+          "aurc": -0.14544312608571638,
+          "risk_at_50": -0.13227947311741015,
+          "risk_at_80": -0.14589078152414847
+        },
+        "occlusion_on_S": {
+          "spearman_with_error": -0.4274799849140915,
+          "aurc": -0.15789744460938307,
+          "risk_at_50": -0.16746804951503846,
+          "risk_at_80": -0.14599931205614597
+        },
+        "attribution_entropy": {
+          "spearman_with_error": -0.4364168341552607,
+          "aurc": -0.15988717810444275,
+          "risk_at_50": -0.16706895022344556,
+          "risk_at_80": -0.1548305251921113
+        },
+        "random": {
+          "spearman_with_error": 0.06422312345142672,
+          "aurc": -0.1454319769322538,
+          "risk_at_50": -0.14584433866040697,
+          "risk_at_80": -0.14603014855540258
+        }
+      },
+      "paired_vs_random": {
+        "confidence": {
+          "observed_aurc_difference": -0.01314265351142399,
+          "ci_lower": -0.04857626269088503,
+          "ci_upper": 0.000388224201360976,
+          "n_boot": 400,
+          "excludes_zero": false,
+          "n_clusters": 3
+        },
+        "rc_disagreement": {
+          "observed_aurc_difference": -1.1149153462591821e-05,
+          "ci_lower": -0.029307450140556884,
+          "ci_upper": 0.012940121672497168,
+          "n_boot": 400,
+          "excludes_zero": false,
+          "n_clusters": 3
+        },
+        "occlusion_on_S": {
+          "observed_aurc_difference": -0.012465467677129277,
+          "ci_lower": -0.042146274943379386,
+          "ci_upper": 0.006902123403339094,
+          "n_boot": 400,
+          "excludes_zero": false,
+          "n_clusters": 3
+        },
+        "attribution_entropy": {
+          "observed_aurc_difference": -0.014455201172188958,
+          "ci_lower": -0.038994052082657965,
+          "ci_upper": -0.012155553589239892,
+          "n_boot": 400,
+          "excludes_zero": true,
+          "n_clusters": 3
+        }
+      },
+      "headroom_test": {
+        "spearman_reliance_S_vs_L": 0.9409485742384242,
+        "interpretation": "high correlation means occlusion on S nearly solves the task by construction, leaving little room for a new algorithm"
+      }
+    },
+    "0.9": {
+      "evaluable_isolates": 468,
+      "not_evaluable": 32,
+      "mean_error": -0.19003753372413273,
+      "sd_error": 0.057692308846488786,
+      "label_positive_rate": 0.09937232905982905,
+      "effective_sample_size": {
+        "n_rows": 468,
+        "n_clusters": 3,
+        "mean_cluster_size": 156.0,
+        "assumed_intracluster_correlation": 1.0,
+        "design_effect": 156.0,
+        "effective_n": 3.0
+      },
+      "features": {
+        "confidence": {
+          "spearman_with_error": 0.6527724462142309,
+          "aurc": -0.1636336446545555,
+          "risk_at_50": -0.156967296082315,
+          "risk_at_80": -0.17123955034035654
+        },
+        "rc_disagreement": {
+          "spearman_with_error": -0.6847478961640489,
+          "aurc": -0.2238360735704024,
+          "risk_at_50": -0.22301129107871864,
+          "risk_at_80": -0.20013493867168883
+        },
+        "occlusion_on_S": {
+          "spearman_with_error": 0.6572219262302039,
+          "aurc": -0.16288824213513223,
+          "risk_at_50": -0.15640360847052934,
+          "risk_at_80": -0.17124298758517223
+        },
+        "attribution_entropy": {
+          "spearman_with_error": -0.34597701189794255,
+          "aurc": -0.2124891505652615,
+          "risk_at_50": -0.2087321689597233,
+          "risk_at_80": -0.1923613410793325
+        },
+        "random": {
+          "spearman_with_error": -0.0682975924434584,
+          "aurc": -0.1944538604779213,
+          "risk_at_50": -0.19329836593892363,
+          "risk_at_80": -0.19089284744017826
+        }
+      },
+      "paired_vs_random": {
+        "confidence": {
+          "observed_aurc_difference": 0.030820215823365804,
+          "ci_lower": -0.037820038572819376,
+          "ci_upper": 0.03641639054112844,
+          "n_boot": 400,
+          "excludes_zero": false,
+          "n_clusters": 3
+        },
+        "rc_disagreement": {
+          "observed_aurc_difference": -0.029382213092481096,
+          "ci_lower": -0.03194971669774238,
+          "ci_upper": 0.012723284458303064,
+          "n_boot": 400,
+          "excludes_zero": false,
+          "n_clusters": 3
+        },
+        "occlusion_on_S": {
+          "observed_aurc_difference": 0.031565618342789065,
+          "ci_lower": -0.025742428810252765,
+          "ci_upper": 0.03640278319860868,
+          "n_boot": 400,
+          "excludes_zero": false,
+          "n_clusters": 3
+        },
+        "attribution_entropy": {
+          "observed_aurc_difference": -0.0180352900873402,
+          "ci_lower": -0.01809874694238303,
+          "ci_upper": 0.01432831079149538,
+          "n_boot": 400,
+          "excludes_zero": false,
+          "n_clusters": 3
+        }
+      },
+      "headroom_test": {
+        "spearman_reliance_S_vs_L": 0.942074342502608,
+        "interpretation": "high correlation means occlusion on S nearly solves the task by construction, leaving little room for a new algorithm"
+      }
+    }
+  }
+}

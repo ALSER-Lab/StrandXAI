@@ -10,7 +10,8 @@
     "model_internal_faithfulness_oracle": "GO",
     "rpob_dms_rifampicin": "NO-GO",
     "zhao2024": "NO-GO",
-    "new_explanation_reliability_algorithm": "CONDITIONAL on the headroom test"
+    "new_explanation_reliability_algorithm": "CONDITIONAL on the headroom test",
+    "intervention_family_type_ban": "WITHDRAWN (incoherent); replaced by position disjointness"
   },
   "reg_seq_reclassification": {
     "previous": "independent experimental ground truth",
@@ -142,5 +143,111 @@
     "never compute RC-based reliability on Reg-Seq",
     "do not reuse the Step 10B sealed test partition",
     "carry the NOT-EVALUABLE denominator through"
-  ]
+  ],
+  "intervention_family_ban_WITHDRAWN": {
+    "previous_design": "scoring may use only F_rc and F_var; the oracle only F_occ and F_sub",
+    "defect": "the families are not conceptually disjoint. F_var contained zero-masking, which IS occlusion (F_occ), and random substitution, which IS substitution (F_sub). The ban therefore forbade nothing and gave false assurance.",
+    "status": "WITHDRAWN"
+  },
+  "separation_redesign": {
+    "primary_guarantee": "POSITION disjointness, not intervention type",
+    "rule": "no scoring computation may evaluate the model on an input that differs from the original input ONLY at label positions",
+    "why_type_overlap_is_now_harmless": "a mask applied at a scoring position cannot reveal the model's response at a label position, so the two roles may share intervention machinery as long as the position sets are disjoint",
+    "global_transforms": {
+      "permitted": true,
+      "examples": [
+        "reverse complement",
+        "whole-sequence operator variation"
+      ],
+      "condition": "a global transform changes every position, so it does not differ from the input ONLY at label positions and is therefore not label leakage; it must be declared",
+      "note": "reverse complement remains biologically invalid on Reg-Seq promoters and is TB-only"
+    },
+    "leakage_vs_trivial_predictability": {
+      "leakage": "the score reads the label. Prevented structurally and checkable by assertion.",
+      "trivial_predictability": "the score correlates with the label because reliance is spatially smooth. This is NOT leakage - it is a legitimately strong baseline - and it is exactly what the headroom test measures.",
+      "why_the_distinction_matters": "conflating them would either rule out a fair baseline as cheating or excuse a genuinely circular design"
+    },
+    "enforced_by": "assertion that scoring and label index sets are disjoint, plus a test that the scoring feature functions are never passed label indices"
+  },
+  "headroom_test_result": {
+    "run": true,
+    "date": "2026-11-03",
+    "data": "development only; sealed test never read",
+    "held_out_countries": [
+      "Spain",
+      "Sweden",
+      "United Kingdom"
+    ],
+    "n_eval": 500,
+    "pilot_auroc": 0.9980604708007864,
+    "spearman_reliance_S_vs_L": {
+      "0.7": 0.940555260584715,
+      "0.8": 0.9409485742384242,
+      "0.9": 0.942074342502608
+    },
+    "verdict": "HIGH - approximately 0.94 at every threshold",
+    "consequence": "occlusion on the scoring positions nearly determines the oracle, so the benchmark cannot demonstrate a method contribution; this is trivial predictability, not leakage"
+  },
+  "pilot_findings": {
+    "feature_error_sign_instability": {
+      "description": "the Spearman correlation between every feature and explanation error changes sign between tau quantiles",
+      "example_confidence": {
+        "0.7": 0.6990524628997422,
+        "0.8": -0.43894993006058236,
+        "0.9": 0.6527724462142309
+      },
+      "label_positive_rate": {
+        "0.7": 0.40619612068965516,
+        "0.8": 0.21190860215053764,
+        "0.9": 0.09937232905982905
+      },
+      "interpretation": "the features track label prevalence, not explanation quality"
+    },
+    "occlusion_adds_nothing_over_confidence": {
+      "tau_0.7": {
+        "confidence_rho": 0.6990524628997422,
+        "occlusion_on_S_rho": 0.7066613491832778,
+        "confidence_aurc": -0.13062319375661235,
+        "occlusion_on_S_aurc": -0.1304902706191806
+      }
+    },
+    "pilot_underpowered": {
+      "clusters": 3,
+      "rows": 464,
+      "design_effect": 155.0,
+      "statement": "every confidence interval in the feature comparison is uninterpretable; the conclusion there is 'not demonstrated', not 'demonstrated absent'. The headroom finding is unaffected because rho=0.94 is an isolate-level correlation over 464 isolates."
+    }
+  },
+  "effective_sample_size_separated": {
+    "biological_validation": {
+      "unit": "codon",
+      "labels_shared_across_isolates": true,
+      "raw": "44 lab substitutions over 15 codons",
+      "effective_n": 15,
+      "binding_constraint": "how many codons have independent experimental evidence"
+    },
+    "model_faithfulness": {
+      "unit": "isolate clustered by country",
+      "labels_shared_across_isolates": false,
+      "raw": "464 evaluable isolates in this pilot",
+      "effective_n_pilot": 3,
+      "effective_n_ceiling": 11,
+      "binding_constraint": "the number of independent geographic units in development; the Step 10B test countries are spent"
+    },
+    "warning": "adding isolates raises neither number"
+  },
+  "final_decision": {
+    "novel_explanation_reliability_algorithm": "NO-GO",
+    "step_10d_as_method_benchmark": "NO-GO",
+    "step_10d_as_descriptive_instrument": "CONDITIONAL GO",
+    "robustness_and_evaluation_methodology": "GO",
+    "basis": "the pre-registered headroom test returned rho=0.94; following the pre-registration",
+    "three_independent_findings": [
+      "rho(S,L)=0.94 - the oracle is nearly determined by a free baseline",
+      "feature-error relationships flip sign across tau - the signal tracks label prevalence",
+      "occlusion_on_S is indistinguishable from prediction confidence"
+    ],
+    "not_fixable_by_a_better_score": "these are properties of the task: for a convolutional model over one short locus, reliance is spatially smooth",
+    "what_would_be_needed": "a task where reliance is not spatially smooth (multiple distant loci or genuinely sparse dependence) and more than 11 independent clusters; neither is available in this project's data"
+  }
 }

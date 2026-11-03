@@ -742,7 +742,7 @@ trained. → [report](../reports/step_10d_design.md)
 
 **Bolourchi et al., PNAS 2025 (`10.1073/pnas.2424307122`, PMC12337354, open
 access) supplies the first genuinely independent resistance labels.** Dataset
-S1 holds 1,392 per-mutation records with an explicit **`Origin`** field:
+S1 holds 1,393 per-mutation records with an explicit **`Origin`** field:
 **759 `Lab-generated`** (laboratory mutants) against **634 `Isolate`**
 (clinical association). Distinct E. coli-numbered substitutions: 59 from lab
 mutants, 77 from isolates, **26 lab-only**. **44 lab substitutions fall inside
@@ -792,4 +792,77 @@ include StrandGuard only if the headroom test passes and it beats the
 occlusion baseline by a pre-registered margin.
 
 **Step 10D: CONDITIONAL GO, scope narrowed to evaluation methodology.**
+
+## Step 10D audit and headroom pilot (Complete) — NO-GO for a novel algorithm
+
+Critical design audit plus the pre-registered headroom test. Development data
+only; the sealed Step 10B test partition was never read. StrandGuard is not
+implemented or trained. → [report](../reports/step_10d_audit.md)
+
+**Three design defects fixed.** (i) The PNAS S1 row count is **1,393**, not
+1,392: the file has no trailing newline, so subtracting a header from `wc -l`
+was wrong, and 759 + 634 = 1,393 exactly. The permissive test is now exact.
+(ii) The intervention-family type ban is **withdrawn as incoherent** - `F_var`
+contained zero-masking, which *is* occlusion, and random substitution, which
+*is* substitution, so it forbade nothing while implying a guarantee. It is
+replaced by **position disjointness**, asserted at construction. Global
+transforms such as reverse complement are permitted because they do not differ
+from the input *only* at label positions. **Leakage** (the score reads the
+label, prevented structurally) is now distinguished from **trivial
+predictability** (the score correlates with the label legitimately), which is
+what the headroom test measures. (iii) Independence is split: these labels are
+independent of **CRyPTIC** by date and method, but independence from the **WHO
+catalogue is NOT ESTABLISHED** - no citation was found in tbdb or the WHO
+narrative, and absence of a citation is not independence.
+
+**The oracle is formalised.** Zero-positive and all-positive isolates are NOT
+EVALUABLE with their own denominator. Average precision is corrected against
+an **empirical random-ranking baseline computed per isolate**, because
+subtracting the prevalence leaves a positive finite-sample bias: a random
+explanation scores -0.012 +/- 0.082 after the correction and a perfect one
+0.647. Attribution ties are broken by a seeded permutation, without which a
+constant explanation inherited the label order and scored 0.25.
+
+**The pre-registered headroom test failed.** Spearman correlation between
+reliance on the scoring positions and reliance on the label positions:
+**+0.9406, +0.9409, +0.9421** at the three thresholds. Occlusion on positions
+the oracle never uses nearly determines the oracle. This is not leakage - the
+position sets are disjoint - it is reliance being spatially smooth across one
+short locus.
+
+**Two further negatives.** Feature-error correlations **flip sign across
+thresholds** (confidence: +0.699, -0.439, +0.653 as the label positive rate
+moves 0.406 -> 0.212 -> 0.099), so the apparent signal tracks label prevalence
+rather than explanation quality. And **occlusion on scoring positions is
+indistinguishable from prediction confidence** (rho +0.707 vs +0.699; AURC
+-0.1305 vs -0.1306), so the intervention machinery adds nothing over the free
+feature.
+
+**Pilot limitation, stated.** Holding out three countries gives a cluster-level
+effective n of 3, so every confidence interval in the feature comparison is
+uninterpretable; that conclusion is "not demonstrated", not "demonstrated
+absent". The headroom finding is unaffected, being an isolate-level correlation
+over 464 isolates.
+
+**Effective sample size, separated.** Biological validation is capped at
+**~15 codons** (44 lab substitutions, labels shared across isolates).
+Faithfulness is capped at **<=11 countries** (3 in this pilot). Adding isolates
+raises neither.
+
+**Decision, following the pre-registration rather than relitigating it:**
+
+| Component | Decision |
+|---|---|
+| Novel explanation-reliability algorithm (StrandGuard) | **NO-GO** |
+| Step 10D as a method benchmark | **NO-GO** |
+| Step 10D as a descriptive instrument | **CONDITIONAL GO** |
+| Robustness and evaluation methodology | **GO** |
+
+These are properties of the task, not of the scoring function: for a
+convolutional model over one short locus, reliance is spatially smooth. A
+different task would be needed - multiple distant loci or genuinely sparse
+dependence, and more than 11 independent clusters - and neither exists in this
+project's data. The reverse-complement result is untouched and remains the
+contribution: forward AUROC 0.9845 against reverse 0.4834, restored to 0.9853
+by augmentation.
 
