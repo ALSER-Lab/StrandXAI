@@ -1,0 +1,23 @@
+{
+  "unaugmented": {
+    "auroc_forward": 0.985897637691273,
+    "forward_positive_rate": 0.24366666666666667,
+    "reverse_complement_positive_rate": 1.0,
+    "agreement": 0.24366666666666667,
+    "mean_abs_prob_difference": 0.8124276094557984,
+    "mean_prob_forward": 0.1874913594402727,
+    "mean_prob_reverse_complement": 0.9999189688960711,
+    "agreement_equals_forward_positive_rate": true
+  },
+  "rc_augmented": {
+    "auroc_forward": 0.9848808719254875,
+    "forward_positive_rate": 0.293,
+    "reverse_complement_positive_rate": 0.2843333333333333,
+    "agreement": 0.9913333333333333,
+    "mean_abs_prob_difference": 0.08080569938678915,
+    "mean_prob_forward": 0.3724639681515594,
+    "mean_prob_reverse_complement": 0.2920542465002897,
+    "agreement_equals_forward_positive_rate": false
+  },
+  "interpretation": "If the model collapses to a single class on reverse-complemented input, agreement equals the forward rate of that class rather than 0.5, which is why unaugmented agreement can fall BELOW chance."
+}

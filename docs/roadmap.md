@@ -532,3 +532,54 @@ was distorted by the same degenerate clique. The conclusion is unchanged.
 
 **No scientific conclusion is reversed.**
 
+## Step 10 Phase B — Real rifampicin resistance prediction (Complete)
+
+Three model families on the leakage-purged CRyPTIC Release 3 cohort. The
+sealed country-held-out test set was scored **once**, after the protocol was
+frozen from development data alone. **StrandGuard is not implemented and Step
+11 is not started.** → [report](../reports/step_10b_amr_prediction.md)
+
+**Cohort.** 28,824 eligible − 926 leakage-purged (<=12 SNPs) − 235 with
+missing variant data = **27,663**. Development **19,714** (prev 0.2770, 11
+countries), test **7,949** (prev 0.3940, 4 countries). The 531 low-callability
+isolates were retained and reported stratified. Feature selection was refitted
+inside every fold, and **448 training isolates were purged across folds** as
+cross-border clonal neighbours — country holdout alone was not sufficient.
+
+**The headline StrandXAI finding replicates on a real clinical task.** A CNN
+on authentic rpoB sequences predicting real rifampicin phenotypes agrees with
+itself on a sequence and its reverse complement at **0.4574 in development and
+0.3809 on test** — below chance — while classifying at **AUROC 0.97**. RC
+augmentation lifts agreement to 0.8963 / 0.9760 at no discrimination cost
+(test AUROC 0.9733 vs 0.9739).
+
+**Why below chance, not at it.** A diagnostic on development data shows the
+unaugmented model assigns probability **0.9999 to every reverse-complemented
+sequence** — RC positive rate exactly 1.0000. It does not disagree randomly;
+it collapses to one confident class, so agreement equals the forward positive
+rate (0.2437 measured against 0.2437 predicted). Augmentation removes it
+(RC positive rate 0.2843 vs forward 0.2930).
+
+**Discrimination metrics hide it.** Unaugmented and augmented CNNs differ by
+0.0006 test AUROC and by more than 0.59 in RC agreement. AUROC alone would
+have concluded augmentation is unnecessary.
+
+**The WHO catalogue adds almost nothing over a positional rule.** Catalogue
+rule 0.8768 AUROC vs catalogue-free RRDR rule 0.8746 in CV — inside a ±0.13
+fold spread — and the catalogue rule is *worse* on AUPRC. The comparison
+already favours the catalogue, whose grades derive partly from CRyPTIC.
+
+**A one-line rule is a strong baseline.** "Any SNV in rpoB codons 426-452",
+untrained, reaches test AUROC 0.9324 (sens 0.9017, spec 0.9630). The best
+learned model gains ~4 AUROC points. Genome-wide features *hurt* (AUPRC
+0.9216 -> 0.8568); the dnaE1 control region changed nothing, a clean negative
+control.
+
+**Honest negatives.** Test AUROC (0.93-0.97) exceeds CV (0.87-0.93) only
+because the test countries contain no near-degenerate fold — Sweden is 94%
+resistant and Spain 2.4%, where every model collapses. Isotonic calibration
+fitted on development **failed to transfer**, making the unaugmented CNN's ECE
+eight times worse (0.0333 -> 0.2573). Lineage 1 is consistently weakest
+(AUROC 0.9101 vs 0.9783 for lineage 4). Both prespecified sensitivity
+scenarios changed test AUROC by <0.002.
+

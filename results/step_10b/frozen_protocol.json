@@ -1,0 +1,34 @@
+{
+  "frozen_at": "2026-11-03T00:56:27",
+  "selection_metric": "mean AUPRC across leave-one-country-out folds",
+  "selection_data": "development partition only; the test partition was not read",
+  "selected_per_family": {
+    "rule": {
+      "model": "rule_rrdr",
+      "cv_auprc": 0.8454227681606966
+    },
+    "logreg": {
+      "model": "logreg:rpoB:seed20260901",
+      "cv_auprc": 0.9216382200734606
+    },
+    "gbm": {
+      "model": "gbm:rpoB+control:seed20260901",
+      "cv_auprc": 0.9133810126839794
+    },
+    "cnn": {
+      "model": "cnn:seed20260901",
+      "cv_auprc": 0.9346934384627267
+    },
+    "cnn_rc": {
+      "model": "cnn_rc:seed20260901",
+      "cv_auprc": 0.9302427365314166
+    }
+  },
+  "calibration": "isotonic regression fitted on out-of-fold development predictions",
+  "decision_threshold": 0.5,
+  "seeds": [
+    20260901,
+    20260902,
+    20260903
+  ]
+}

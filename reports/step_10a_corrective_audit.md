@@ -298,7 +298,7 @@ The defects were in the audit machinery, not in the data or the partition design
 | Regression tests | `tests/test_step10a_corrective_audit.py` |
 | Corrected search | `src/strandxai/step10a/exact_search.py` (`lower_bound`) |
 
-SLURM job `494853`, `mi2101x`, 11:08:37, 408,641,566 pairs. The job's own final pytest step failed on two assertions that encoded superseded expectations (the 37.2% figure, and a key written only by `finalize`); both were corrected afterwards and the full suite passes. GPU energy reporting shows 100% "utilisation" at 61 W and 0.02% memory — an artifact of the monitor polling an idle device; this is a CPU-only workload and no GPU computation was performed.
+SLURM job `494853`, `mi2101x`, 11:08:37, 408,651,166 pairs. The job's own final pytest step failed on two assertions that encoded superseded expectations (the 37.2% figure, and a key written only by `finalize`); both were corrected afterwards and the full suite passes. GPU energy reporting shows 100% "utilisation" at 61 W and 0.02% memory — an artifact of the monitor polling an idle device; this is a CPU-only workload and no GPU computation was performed.
 
 Rerun: `sbatch scripts/step10a_clonality.sbatch`, then
 `python -m strandxai.step10a.cli finalize --out-dir results/step_10a --work-dir "$WORK/strandxai/outputs/step_10a"`.

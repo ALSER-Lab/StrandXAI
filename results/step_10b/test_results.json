@@ -1,0 +1,1839 @@
+{
+  "frozen_protocol": {
+    "frozen_at": "2026-11-03T00:56:27",
+    "selection_metric": "mean AUPRC across leave-one-country-out folds",
+    "selection_data": "development partition only; the test partition was not read",
+    "selected_per_family": {
+      "rule": {
+        "model": "rule_rrdr",
+        "cv_auprc": 0.8454227681606966
+      },
+      "logreg": {
+        "model": "logreg:rpoB:seed20260901",
+        "cv_auprc": 0.9216382200734606
+      },
+      "gbm": {
+        "model": "gbm:rpoB+control:seed20260901",
+        "cv_auprc": 0.9133810126839794
+      },
+      "cnn": {
+        "model": "cnn:seed20260901",
+        "cv_auprc": 0.9346934384627267
+      },
+      "cnn_rc": {
+        "model": "cnn_rc:seed20260901",
+        "cv_auprc": 0.9302427365314166
+      }
+    },
+    "calibration": "isotonic regression fitted on out-of-fold development predictions",
+    "decision_threshold": 0.5,
+    "seeds": [
+      20260901,
+      20260902,
+      20260903
+    ]
+  },
+  "models": {
+    "rule_rrdr": {
+      "selected_by_cv_auprc": 0.8454227681606966,
+      "test": {
+        "n": 7949,
+        "n_resistant": 3132,
+        "prevalence": 0.3940118253868411,
+        "auroc": 0.9323539104666291,
+        "auprc": 0.9140504845679354,
+        "threshold": 0.5,
+        "tp": 2824,
+        "tn": 4639,
+        "fp": 178,
+        "fn": 308,
+        "sensitivity": 0.9016602809706258,
+        "specificity": 0.9630475399626324,
+        "balanced_accuracy": 0.9323539104666291,
+        "ppv": 0.9407061958694204,
+        "npv": 0.9377400444713968,
+        "accuracy": 0.938860233991697,
+        "calibration": {
+          "expected_calibration_error": 0.06113976600830293,
+          "brier_score": 0.06113976600830293,
+          "reliability": [
+            {
+              "bin": 0,
+              "lo": 0.0,
+              "hi": 0.1,
+              "n": 4947,
+              "mean_predicted": 0.0,
+              "observed_rate": 0.062259955528603195
+            },
+            {
+              "bin": 9,
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 3002,
+              "mean_predicted": 1.0,
+              "observed_rate": 0.9407061958694204
+            }
+          ]
+        }
+      },
+      "test_calibrated": {
+        "n": 7949,
+        "n_resistant": 3132,
+        "prevalence": 0.3940118253868411,
+        "auroc": 0.9323539104666291,
+        "auprc": 0.9140504845679354,
+        "threshold": 0.5,
+        "tp": 2824,
+        "tn": 4639,
+        "fp": 178,
+        "fn": 308,
+        "sensitivity": 0.9016602809706258,
+        "specificity": 0.9630475399626324,
+        "balanced_accuracy": 0.9323539104666291,
+        "ppv": 0.9407061958694204,
+        "npv": 0.9377400444713968,
+        "accuracy": 0.938860233991697,
+        "calibration": {
+          "expected_calibration_error": 0.06113976600830293,
+          "brier_score": 0.06113976600830293,
+          "reliability": [
+            {
+              "bin": 0,
+              "lo": 0.0,
+              "hi": 0.1,
+              "n": 4947,
+              "mean_predicted": 0.0,
+              "observed_rate": 0.062259955528603195
+            },
+            {
+              "bin": 9,
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 3002,
+              "mean_predicted": 1.0,
+              "observed_rate": 0.9407061958694204
+            }
+          ]
+        }
+      },
+      "by_country": {
+        "China": {
+          "n": 1026,
+          "n_resistant": 255,
+          "prevalence": 0.24853801169590642,
+          "auroc": 0.945159075303273,
+          "auprc": 0.9204547768970337,
+          "threshold": 0.5,
+          "tp": 231,
+          "tn": 759,
+          "fp": 12,
+          "fn": 24,
+          "sensitivity": 0.9058823529411765,
+          "specificity": 0.9844357976653697,
+          "balanced_accuracy": 0.945159075303273,
+          "ppv": 0.9506172839506173,
+          "npv": 0.9693486590038314,
+          "accuracy": 0.9649122807017544
+        },
+        "India": {
+          "n": 3325,
+          "n_resistant": 1643,
+          "prevalence": 0.49413533834586465,
+          "auroc": 0.9325235224854045,
+          "auprc": 0.9359081202243136,
+          "threshold": 0.5,
+          "tp": 1517,
+          "tn": 1584,
+          "fp": 98,
+          "fn": 126,
+          "sensitivity": 0.9233110164333537,
+          "specificity": 0.9417360285374554,
+          "balanced_accuracy": 0.9325235224854045,
+          "ppv": 0.9393188854489164,
+          "npv": 0.9263157894736842,
+          "accuracy": 0.9326315789473684
+        },
+        "Italy": {
+          "n": 1834,
+          "n_resistant": 1011,
+          "prevalence": 0.5512540894220284,
+          "auroc": 0.9145991901958168,
+          "auprc": 0.9218311258084441,
+          "threshold": 0.5,
+          "tp": 885,
+          "tn": 785,
+          "fp": 38,
+          "fn": 126,
+          "sensitivity": 0.8753709198813057,
+          "specificity": 0.9538274605103281,
+          "balanced_accuracy": 0.9145991901958168,
+          "ppv": 0.9588299024918743,
+          "npv": 0.8616904500548848,
+          "accuracy": 0.910577971646674
+        },
+        "Vietnam": {
+          "n": 1764,
+          "n_resistant": 223,
+          "prevalence": 0.1264172335600907,
+          "auroc": 0.9185171820755843,
+          "auprc": 0.8163707396046818,
+          "threshold": 0.5,
+          "tp": 191,
+          "tn": 1511,
+          "fp": 30,
+          "fn": 32,
+          "sensitivity": 0.8565022421524664,
+          "specificity": 0.9805321219987021,
+          "balanced_accuracy": 0.9185171820755842,
+          "ppv": 0.8642533936651584,
+          "npv": 0.9792611795204148,
+          "accuracy": 0.9648526077097506
+        }
+      },
+      "by_lineage": {
+        "lineage1": {
+          "n": 861,
+          "n_resistant": 125,
+          "prevalence": 0.14518002322880372,
+          "auroc": 0.8264130434782608,
+          "auprc": 0.6535680272098684,
+          "threshold": 0.5,
+          "tp": 85,
+          "tn": 716,
+          "fp": 20,
+          "fn": 40,
+          "sensitivity": 0.68,
+          "specificity": 0.9728260869565217,
+          "balanced_accuracy": 0.8264130434782608,
+          "ppv": 0.8095238095238095,
+          "npv": 0.9470899470899471,
+          "accuracy": 0.9303135888501742
+        },
+        "lineage2": {
+          "n": 3305,
+          "n_resistant": 1717,
+          "prevalence": 0.5195158850226929,
+          "auroc": 0.9515382917014475,
+          "auprc": 0.958919337777772,
+          "threshold": 0.5,
+          "tp": 1636,
+          "tn": 1509,
+          "fp": 79,
+          "fn": 81,
+          "sensitivity": 0.9528246942341293,
+          "specificity": 0.9502518891687658,
+          "balanced_accuracy": 0.9515382917014475,
+          "ppv": 0.953935860058309,
+          "npv": 0.9490566037735849,
+          "accuracy": 0.9515885022692889
+        },
+        "lineage3": {
+          "n": 1543,
+          "n_resistant": 553,
+          "prevalence": 0.35839274141283217,
+          "auroc": 0.9045408880851918,
+          "auprc": 0.8374557236149037,
+          "threshold": 0.5,
+          "tp": 472,
+          "tn": 946,
+          "fp": 44,
+          "fn": 81,
+          "sensitivity": 0.8535262206148282,
+          "specificity": 0.9555555555555556,
+          "balanced_accuracy": 0.904540888085192,
+          "ppv": 0.9147286821705426,
+          "npv": 0.9211295034079844,
+          "accuracy": 0.9189889825016202
+        },
+        "lineage4": {
+          "n": 2089,
+          "n_resistant": 692,
+          "prevalence": 0.331258975586405,
+          "auroc": 0.9314726850683339,
+          "auprc": 0.884820751001714,
+          "threshold": 0.5,
+          "tp": 614,
+          "tn": 1363,
+          "fp": 34,
+          "fn": 78,
+          "sensitivity": 0.8872832369942196,
+          "specificity": 0.9756621331424481,
+          "balanced_accuracy": 0.9314726850683339,
+          "ppv": 0.9475308641975309,
+          "npv": 0.9458709229701596,
+          "accuracy": 0.9463858305409286
+        },
+        "mixed": {
+          "n": 120,
+          "n_resistant": 43,
+          "prevalence": 0.35833333333333334,
+          "auroc": 0.6679250981576563,
+          "auprc": 0.6567038664761167,
+          "threshold": 0.5,
+          "tp": 15,
+          "tn": 76,
+          "fp": 1,
+          "fn": 28,
+          "sensitivity": 0.3488372093023256,
+          "specificity": 0.987012987012987,
+          "balanced_accuracy": 0.6679250981576563,
+          "ppv": 0.9375,
+          "npv": 0.7307692307692307,
+          "accuracy": 0.7583333333333333
+        }
+      },
+      "quality_stratified": {
+        "callable": {
+          "n": 7932,
+          "n_resistant": 3127,
+          "prevalence": 0.39422592032274334,
+          "auroc": 0.9330286348266766,
+          "auprc": 0.9145255368138016,
+          "threshold": 0.5,
+          "tp": 2824,
+          "tn": 4627,
+          "fp": 178,
+          "fn": 303,
+          "sensitivity": 0.9031020147105853,
+          "specificity": 0.9629552549427679,
+          "balanced_accuracy": 0.9330286348266765,
+          "ppv": 0.9407061958694204,
+          "npv": 0.9385395537525355,
+          "accuracy": 0.9393595562279374
+        },
+        "low_callability_n": 17
+      }
+    },
+    "logreg:rpoB:seed20260901": {
+      "selected_by_cv_auprc": 0.9216382200734606,
+      "test": {
+        "n": 7949,
+        "n_resistant": 3132,
+        "prevalence": 0.3940118253868411,
+        "auroc": 0.9689223272938993,
+        "auprc": 0.9461531758984301,
+        "threshold": 0.5,
+        "tp": 2945,
+        "tn": 4661,
+        "fp": 156,
+        "fn": 187,
+        "sensitivity": 0.94029374201788,
+        "specificity": 0.967614697944779,
+        "balanced_accuracy": 0.9539542199813295,
+        "ppv": 0.9496936472105773,
+        "npv": 0.9614273927392739,
+        "accuracy": 0.956849918228708,
+        "calibration": {
+          "expected_calibration_error": 0.02523866361175556,
+          "brier_score": 0.03818426483696108,
+          "reliability": [
+            {
+              "bin": 0,
+              "lo": 0.0,
+              "hi": 0.1,
+              "n": 4703,
+              "mean_predicted": 0.03720021461081412,
+              "observed_rate": 0.022751435254093132
+            },
+            {
+              "bin": 1,
+              "lo": 0.1,
+              "hi": 0.2,
+              "n": 31,
+              "mean_predicted": 0.1488778212541445,
+              "observed_rate": 0.5806451612903226
+            },
+            {
+              "bin": 2,
+              "lo": 0.2,
+              "hi": 0.30000000000000004,
+              "n": 34,
+              "mean_predicted": 0.25351898201914513,
+              "observed_rate": 0.5
+            },
+            {
+              "bin": 3,
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 19,
+              "mean_predicted": 0.3541096311080018,
+              "observed_rate": 0.7368421052631579
+            },
+            {
+              "bin": 4,
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 61,
+              "mean_predicted": 0.4565478734193464,
+              "observed_rate": 0.5081967213114754
+            },
+            {
+              "bin": 5,
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 32,
+              "mean_predicted": 0.5657284880553808,
+              "observed_rate": 0.8125
+            },
+            {
+              "bin": 6,
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 53,
+              "mean_predicted": 0.6568471551730021,
+              "observed_rate": 0.8301886792452831
+            },
+            {
+              "bin": 7,
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 49,
+              "mean_predicted": 0.7456167596438369,
+              "observed_rate": 0.7346938775510204
+            },
+            {
+              "bin": 8,
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 110,
+              "mean_predicted": 0.8417189984922689,
+              "observed_rate": 0.8727272727272727
+            },
+            {
+              "bin": 9,
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 2857,
+              "mean_predicted": 0.987907584286276,
+              "observed_rate": 0.960098004900245
+            }
+          ]
+        }
+      },
+      "test_calibrated": {
+        "n": 7949,
+        "n_resistant": 3132,
+        "prevalence": 0.3940118253868411,
+        "auroc": 0.9691426517036963,
+        "auprc": 0.95405716773575,
+        "threshold": 0.5,
+        "tp": 2918,
+        "tn": 4667,
+        "fp": 150,
+        "fn": 214,
+        "sensitivity": 0.9316730523627076,
+        "specificity": 0.9688602864853644,
+        "balanced_accuracy": 0.950266669424036,
+        "ppv": 0.9511082138200783,
+        "npv": 0.9561565253021922,
+        "accuracy": 0.9542080764876085,
+        "calibration": {
+          "expected_calibration_error": 0.026075614215400573,
+          "brier_score": 0.03876364526906312,
+          "reliability": [
+            {
+              "bin": 0,
+              "lo": 0.0,
+              "hi": 0.1,
+              "n": 4708,
+              "mean_predicted": 0.008913777884419731,
+              "observed_rate": 0.023152081563296515
+            },
+            {
+              "bin": 1,
+              "lo": 0.1,
+              "hi": 0.2,
+              "n": 27,
+              "mean_predicted": 0.143978438907301,
+              "observed_rate": 0.5925925925925926
+            },
+            {
+              "bin": 2,
+              "lo": 0.2,
+              "hi": 0.30000000000000004,
+              "n": 42,
+              "mean_predicted": 0.25616197183098594,
+              "observed_rate": 0.5714285714285714
+            },
+            {
+              "bin": 3,
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 1,
+              "mean_predicted": 0.3221971374794944,
+              "observed_rate": 1.0
+            },
+            {
+              "bin": 4,
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 103,
+              "mean_predicted": 0.4082342099059133,
+              "observed_rate": 0.6213592233009708
+            },
+            {
+              "bin": 5,
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 99,
+              "mean_predicted": 0.5868071411313313,
+              "observed_rate": 0.7777777777777778
+            },
+            {
+              "bin": 6,
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 1,
+              "mean_predicted": 0.6666666666666666,
+              "observed_rate": 1.0
+            },
+            {
+              "bin": 7,
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 99,
+              "mean_predicted": 0.7590610062024665,
+              "observed_rate": 0.8686868686868687
+            },
+            {
+              "bin": 8,
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 91,
+              "mean_predicted": 0.8841418120929109,
+              "observed_rate": 0.9120879120879121
+            },
+            {
+              "bin": 9,
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 2778,
+              "mean_predicted": 0.9829453503442843,
+              "observed_rate": 0.9614830813534917
+            }
+          ]
+        }
+      },
+      "by_country": {
+        "China": {
+          "n": 1026,
+          "n_resistant": 255,
+          "prevalence": 0.24853801169590642,
+          "auroc": 0.9629510948348211,
+          "auprc": 0.9381691948344218,
+          "threshold": 0.5,
+          "tp": 230,
+          "tn": 763,
+          "fp": 8,
+          "fn": 25,
+          "sensitivity": 0.9019607843137255,
+          "specificity": 0.9896238651102465,
+          "balanced_accuracy": 0.9457923247119859,
+          "ppv": 0.9663865546218487,
+          "npv": 0.9682741116751269,
+          "accuracy": 0.9678362573099415
+        },
+        "India": {
+          "n": 3325,
+          "n_resistant": 1643,
+          "prevalence": 0.49413533834586465,
+          "auroc": 0.9660131657889233,
+          "auprc": 0.9438069591254125,
+          "threshold": 0.5,
+          "tp": 1574,
+          "tn": 1586,
+          "fp": 96,
+          "fn": 69,
+          "sensitivity": 0.9580036518563603,
+          "specificity": 0.9429250891795482,
+          "balanced_accuracy": 0.9504643705179543,
+          "ppv": 0.9425149700598803,
+          "npv": 0.9583081570996979,
+          "accuracy": 0.9503759398496241
+        },
+        "Italy": {
+          "n": 1834,
+          "n_resistant": 1011,
+          "prevalence": 0.5512540894220284,
+          "auroc": 0.9723497181068994,
+          "auprc": 0.9761456357065829,
+          "threshold": 0.5,
+          "tp": 931,
+          "tn": 799,
+          "fp": 24,
+          "fn": 80,
+          "sensitivity": 0.9208704253214639,
+          "specificity": 0.9708383961117861,
+          "balanced_accuracy": 0.945854410716625,
+          "ppv": 0.974869109947644,
+          "npv": 0.9089874857792947,
+          "accuracy": 0.9432933478735005
+        },
+        "Vietnam": {
+          "n": 1764,
+          "n_resistant": 223,
+          "prevalence": 0.1264172335600907,
+          "auroc": 0.9619721629714558,
+          "auprc": 0.8947671617101518,
+          "threshold": 0.5,
+          "tp": 210,
+          "tn": 1513,
+          "fp": 28,
+          "fn": 13,
+          "sensitivity": 0.9417040358744395,
+          "specificity": 0.981829980532122,
+          "balanced_accuracy": 0.9617670082032808,
+          "ppv": 0.8823529411764706,
+          "npv": 0.991480996068152,
+          "accuracy": 0.9767573696145124
+        }
+      },
+      "by_lineage": {
+        "lineage1": {
+          "n": 861,
+          "n_resistant": 125,
+          "prevalence": 0.14518002322880372,
+          "auroc": 0.9083804347826087,
+          "auprc": 0.7564455569107094,
+          "threshold": 0.5,
+          "tp": 93,
+          "tn": 720,
+          "fp": 16,
+          "fn": 32,
+          "sensitivity": 0.744,
+          "specificity": 0.9782608695652174,
+          "balanced_accuracy": 0.8611304347826088,
+          "ppv": 0.8532110091743119,
+          "npv": 0.9574468085106383,
+          "accuracy": 0.9442508710801394
+        },
+        "lineage2": {
+          "n": 3305,
+          "n_resistant": 1717,
+          "prevalence": 0.5195158850226929,
+          "auroc": 0.9746979383817771,
+          "auprc": 0.9695621592974402,
+          "threshold": 0.5,
+          "tp": 1690,
+          "tn": 1515,
+          "fp": 73,
+          "fn": 27,
+          "sensitivity": 0.9842748980780431,
+          "specificity": 0.9540302267002518,
+          "balanced_accuracy": 0.9691525623891475,
+          "ppv": 0.9585933068633012,
+          "npv": 0.9824902723735408,
+          "accuracy": 0.9697428139183056
+        },
+        "lineage3": {
+          "n": 1543,
+          "n_resistant": 553,
+          "prevalence": 0.35839274141283217,
+          "auroc": 0.9624189453303378,
+          "auprc": 0.9304568345347589,
+          "threshold": 0.5,
+          "tp": 477,
+          "tn": 959,
+          "fp": 31,
+          "fn": 76,
+          "sensitivity": 0.8625678119349005,
+          "specificity": 0.9686868686868687,
+          "balanced_accuracy": 0.9156273403108846,
+          "ppv": 0.9389763779527559,
+          "npv": 0.9265700483091788,
+          "accuracy": 0.9306545690213869
+        },
+        "lineage4": {
+          "n": 2089,
+          "n_resistant": 692,
+          "prevalence": 0.331258975586405,
+          "auroc": 0.9734598499675192,
+          "auprc": 0.9398042432213561,
+          "threshold": 0.5,
+          "tp": 646,
+          "tn": 1369,
+          "fp": 28,
+          "fn": 46,
+          "sensitivity": 0.9335260115606936,
+          "specificity": 0.9799570508231925,
+          "balanced_accuracy": 0.956741531191943,
+          "ppv": 0.9584569732937686,
+          "npv": 0.9674911660777386,
+          "accuracy": 0.964576352321685
+        },
+        "mixed": {
+          "n": 120,
+          "n_resistant": 43,
+          "prevalence": 0.35833333333333334,
+          "auroc": 0.9081848384173966,
+          "auprc": 0.8560058130105169,
+          "threshold": 0.5,
+          "tp": 37,
+          "tn": 69,
+          "fp": 8,
+          "fn": 6,
+          "sensitivity": 0.8604651162790697,
+          "specificity": 0.8961038961038961,
+          "balanced_accuracy": 0.8782845061914829,
+          "ppv": 0.8222222222222222,
+          "npv": 0.92,
+          "accuracy": 0.8833333333333333
+        }
+      },
+      "quality_stratified": {
+        "callable": {
+          "n": 7932,
+          "n_resistant": 3127,
+          "prevalence": 0.39422592032274334,
+          "auroc": 0.9689752938972336,
+          "auprc": 0.9462216125310716,
+          "threshold": 0.5,
+          "tp": 2942,
+          "tn": 4651,
+          "fp": 154,
+          "fn": 185,
+          "sensitivity": 0.940837863767189,
+          "specificity": 0.9679500520291363,
+          "balanced_accuracy": 0.9543939578981626,
+          "ppv": 0.9502583979328165,
+          "npv": 0.9617452440033085,
+          "accuracy": 0.9572617246596067
+        },
+        "low_callability_n": 17
+      }
+    },
+    "gbm:rpoB+control:seed20260901": {
+      "selected_by_cv_auprc": 0.9133810126839794,
+      "test": {
+        "n": 7949,
+        "n_resistant": 3132,
+        "prevalence": 0.3940118253868411,
+        "auroc": 0.959556783380275,
+        "auprc": 0.9482690949355103,
+        "threshold": 0.5,
+        "tp": 2926,
+        "tn": 4649,
+        "fp": 168,
+        "fn": 206,
+        "sensitivity": 0.934227330779055,
+        "specificity": 0.9651235208636081,
+        "balanced_accuracy": 0.9496754258213316,
+        "ppv": 0.9457013574660633,
+        "npv": 0.9575695159629248,
+        "accuracy": 0.9529500566108945,
+        "calibration": {
+          "expected_calibration_error": 0.018934695101780263,
+          "brier_score": 0.04333052147092239,
+          "reliability": [
+            {
+              "bin": 0,
+              "lo": 0.0,
+              "hi": 0.1,
+              "n": 4717,
+              "mean_predicted": 0.0371949401959115,
+              "observed_rate": 0.03497986008055968
+            },
+            {
+              "bin": 1,
+              "lo": 0.1,
+              "hi": 0.2,
+              "n": 46,
+              "mean_predicted": 0.15682316647723948,
+              "observed_rate": 0.10869565217391304
+            },
+            {
+              "bin": 2,
+              "lo": 0.2,
+              "hi": 0.30000000000000004,
+              "n": 49,
+              "mean_predicted": 0.22406372154905085,
+              "observed_rate": 0.20408163265306123
+            },
+            {
+              "bin": 3,
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 14,
+              "mean_predicted": 0.35514560137151946,
+              "observed_rate": 0.7142857142857143
+            },
+            {
+              "bin": 4,
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 29,
+              "mean_predicted": 0.41649412113091394,
+              "observed_rate": 0.5517241379310345
+            },
+            {
+              "bin": 5,
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 41,
+              "mean_predicted": 0.5198445634238767,
+              "observed_rate": 0.7317073170731707
+            },
+            {
+              "bin": 6,
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 39,
+              "mean_predicted": 0.6293118467550166,
+              "observed_rate": 0.8717948717948718
+            },
+            {
+              "bin": 7,
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 47,
+              "mean_predicted": 0.7536192337845543,
+              "observed_rate": 0.6808510638297872
+            },
+            {
+              "bin": 8,
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 74,
+              "mean_predicted": 0.85376327310984,
+              "observed_rate": 0.7972972972972973
+            },
+            {
+              "bin": 9,
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 2893,
+              "mean_predicted": 0.9931486143463188,
+              "observed_rate": 0.9578292430003457
+            }
+          ]
+        }
+      },
+      "test_calibrated": {
+        "n": 7949,
+        "n_resistant": 3132,
+        "prevalence": 0.3940118253868411,
+        "auroc": 0.9599234604666158,
+        "auprc": 0.9492263334189307,
+        "threshold": 0.5,
+        "tp": 2829,
+        "tn": 4682,
+        "fp": 135,
+        "fn": 303,
+        "sensitivity": 0.9032567049808429,
+        "specificity": 0.9719742578368279,
+        "balanced_accuracy": 0.9376154814088353,
+        "ppv": 0.9544534412955465,
+        "npv": 0.9392176529588766,
+        "accuracy": 0.9448987293999245,
+        "calibration": {
+          "expected_calibration_error": 0.03266873226767621,
+          "brier_score": 0.046627104879942885,
+          "reliability": [
+            {
+              "bin": 0,
+              "lo": 0.0,
+              "hi": 0.1,
+              "n": 4812,
+              "mean_predicted": 0.01877922150231521,
+              "observed_rate": 0.03740648379052369
+            },
+            {
+              "bin": 2,
+              "lo": 0.2,
+              "hi": 0.30000000000000004,
+              "n": 2,
+              "mean_predicted": 0.2857142857142857,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": 3,
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 171,
+              "mean_predicted": 0.3343283582089552,
+              "observed_rate": 0.7192982456140351
+            },
+            {
+              "bin": 5,
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 71,
+              "mean_predicted": 0.5754716981132073,
+              "observed_rate": 0.8169014084507042
+            },
+            {
+              "bin": 6,
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 33,
+              "mean_predicted": 0.6840623702781237,
+              "observed_rate": 0.9090909090909091
+            },
+            {
+              "bin": 7,
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 56,
+              "mean_predicted": 0.7058823529411765,
+              "observed_rate": 0.875
+            },
+            {
+              "bin": 8,
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 2,
+              "mean_predicted": 0.8891831751664344,
+              "observed_rate": 1.0
+            },
+            {
+              "bin": 9,
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 2802,
+              "mean_predicted": 0.9847924390604769,
+              "observed_rate": 0.960028551034975
+            }
+          ]
+        }
+      },
+      "by_country": {
+        "China": {
+          "n": 1026,
+          "n_resistant": 255,
+          "prevalence": 0.24853801169590642,
+          "auroc": 0.9452964065003433,
+          "auprc": 0.9091806886288459,
+          "threshold": 0.5,
+          "tp": 225,
+          "tn": 761,
+          "fp": 10,
+          "fn": 30,
+          "sensitivity": 0.8823529411764706,
+          "specificity": 0.9870298313878081,
+          "balanced_accuracy": 0.9346913862821393,
+          "ppv": 0.9574468085106383,
+          "npv": 0.9620733249051833,
+          "accuracy": 0.9610136452241715
+        },
+        "India": {
+          "n": 3325,
+          "n_resistant": 1643,
+          "prevalence": 0.49413533834586465,
+          "auroc": 0.9629118741781333,
+          "auprc": 0.9511688800071659,
+          "threshold": 0.5,
+          "tp": 1569,
+          "tn": 1582,
+          "fp": 100,
+          "fn": 74,
+          "sensitivity": 0.9549604382227632,
+          "specificity": 0.9405469678953626,
+          "balanced_accuracy": 0.9477537030590629,
+          "ppv": 0.9400838825644098,
+          "npv": 0.9553140096618358,
+          "accuracy": 0.9476691729323308
+        },
+        "Italy": {
+          "n": 1834,
+          "n_resistant": 1011,
+          "prevalence": 0.5512540894220284,
+          "auroc": 0.9514345840950036,
+          "auprc": 0.9710060070095008,
+          "threshold": 0.5,
+          "tp": 923,
+          "tn": 795,
+          "fp": 28,
+          "fn": 88,
+          "sensitivity": 0.9129574678536103,
+          "specificity": 0.9659781287970839,
+          "balanced_accuracy": 0.9394677983253471,
+          "ppv": 0.9705573080967402,
+          "npv": 0.9003397508493771,
+          "accuracy": 0.9367502726281353
+        },
+        "Vietnam": {
+          "n": 1764,
+          "n_resistant": 223,
+          "prevalence": 0.1264172335600907,
+          "auroc": 0.9654699790189237,
+          "auprc": 0.8774701580068975,
+          "threshold": 0.5,
+          "tp": 209,
+          "tn": 1511,
+          "fp": 30,
+          "fn": 14,
+          "sensitivity": 0.9372197309417041,
+          "specificity": 0.9805321219987021,
+          "balanced_accuracy": 0.9588759264702031,
+          "ppv": 0.8744769874476988,
+          "npv": 0.9908196721311475,
+          "accuracy": 0.9750566893424036
+        }
+      },
+      "by_lineage": {
+        "lineage1": {
+          "n": 861,
+          "n_resistant": 125,
+          "prevalence": 0.14518002322880372,
+          "auroc": 0.9087010869565217,
+          "auprc": 0.7990875508168435,
+          "threshold": 0.5,
+          "tp": 93,
+          "tn": 717,
+          "fp": 19,
+          "fn": 32,
+          "sensitivity": 0.744,
+          "specificity": 0.9741847826086957,
+          "balanced_accuracy": 0.8590923913043478,
+          "ppv": 0.8303571428571429,
+          "npv": 0.9572763684913218,
+          "accuracy": 0.9407665505226481
+        },
+        "lineage2": {
+          "n": 3305,
+          "n_resistant": 1717,
+          "prevalence": 0.5195158850226929,
+          "auroc": 0.970778399146775,
+          "auprc": 0.9664726467542377,
+          "threshold": 0.5,
+          "tp": 1676,
+          "tn": 1512,
+          "fp": 76,
+          "fn": 41,
+          "sensitivity": 0.9761211415259173,
+          "specificity": 0.9521410579345088,
+          "balanced_accuracy": 0.964131099730213,
+          "ppv": 0.95662100456621,
+          "npv": 0.9735994848679974,
+          "accuracy": 0.9645990922844175
+        },
+        "lineage3": {
+          "n": 1543,
+          "n_resistant": 553,
+          "prevalence": 0.35839274141283217,
+          "auroc": 0.9405118088662392,
+          "auprc": 0.9122812541373845,
+          "threshold": 0.5,
+          "tp": 471,
+          "tn": 959,
+          "fp": 31,
+          "fn": 82,
+          "sensitivity": 0.8517179023508138,
+          "specificity": 0.9686868686868687,
+          "balanced_accuracy": 0.9102023855188413,
+          "ppv": 0.9382470119521913,
+          "npv": 0.9212295869356388,
+          "accuracy": 0.9267660401814647
+        },
+        "lineage4": {
+          "n": 2089,
+          "n_resistant": 692,
+          "prevalence": 0.331258975586405,
+          "auroc": 0.964151608939056,
+          "auprc": 0.9502490658655586,
+          "threshold": 0.5,
+          "tp": 646,
+          "tn": 1362,
+          "fp": 35,
+          "fn": 46,
+          "sensitivity": 0.9335260115606936,
+          "specificity": 0.9749463135289907,
+          "balanced_accuracy": 0.9542361625448421,
+          "ppv": 0.9486049926578561,
+          "npv": 0.9673295454545454,
+          "accuracy": 0.961225466730493
+        },
+        "mixed": {
+          "n": 120,
+          "n_resistant": 43,
+          "prevalence": 0.35833333333333334,
+          "auroc": 0.8965569314406524,
+          "auprc": 0.8642217638335545,
+          "threshold": 0.5,
+          "tp": 38,
+          "tn": 70,
+          "fp": 7,
+          "fn": 5,
+          "sensitivity": 0.8837209302325582,
+          "specificity": 0.9090909090909091,
+          "balanced_accuracy": 0.8964059196617336,
+          "ppv": 0.8444444444444444,
+          "npv": 0.9333333333333333,
+          "accuracy": 0.9
+        }
+      },
+      "quality_stratified": {
+        "callable": {
+          "n": 7932,
+          "n_resistant": 3127,
+          "prevalence": 0.39422592032274334,
+          "auroc": 0.9597265866390775,
+          "auprc": 0.9484338447371856,
+          "threshold": 0.5,
+          "tp": 2923,
+          "tn": 4638,
+          "fp": 167,
+          "fn": 204,
+          "sensitivity": 0.9347617524784139,
+          "specificity": 0.9652445369406868,
+          "balanced_accuracy": 0.9500031447095503,
+          "ppv": 0.9459546925566343,
+          "npv": 0.9578686493184635,
+          "accuracy": 0.9532274331820474
+        },
+        "low_callability_n": 17
+      }
+    },
+    "cnn:seed20260901": {
+      "selected_by_cv_auprc": 0.9346934384627267,
+      "test": {
+        "n": 7949,
+        "n_resistant": 3132,
+        "prevalence": 0.3940118253868411,
+        "auroc": 0.9739203242242048,
+        "auprc": 0.9502299805418513,
+        "threshold": 0.5,
+        "tp": 2897,
+        "tn": 4686,
+        "fp": 131,
+        "fn": 235,
+        "sensitivity": 0.9249680715197957,
+        "specificity": 0.9728046501972182,
+        "balanced_accuracy": 0.948886360858507,
+        "ppv": 0.9567371202113606,
+        "npv": 0.9522454785612681,
+        "accuracy": 0.9539564725122657,
+        "calibration": {
+          "expected_calibration_error": 0.03330693214978008,
+          "brier_score": 0.03916260894776884,
+          "reliability": [
+            {
+              "bin": 0,
+              "lo": 0.0,
+              "hi": 0.1,
+              "n": 4771,
+              "mean_predicted": 0.003490827144367254,
+              "observed_rate": 0.02682875707398868
+            },
+            {
+              "bin": 1,
+              "lo": 0.1,
+              "hi": 0.2,
+              "n": 47,
+              "mean_predicted": 0.13778409663032978,
+              "observed_rate": 0.5531914893617021
+            },
+            {
+              "bin": 2,
+              "lo": 0.2,
+              "hi": 0.30000000000000004,
+              "n": 37,
+              "mean_predicted": 0.24375206191797513,
+              "observed_rate": 0.6756756756756757
+            },
+            {
+              "bin": 3,
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 46,
+              "mean_predicted": 0.34383706813273224,
+              "observed_rate": 0.782608695652174
+            },
+            {
+              "bin": 4,
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 20,
+              "mean_predicted": 0.440611357986927,
+              "observed_rate": 1.0
+            },
+            {
+              "bin": 5,
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 13,
+              "mean_predicted": 0.5511388962085431,
+              "observed_rate": 0.8461538461538461
+            },
+            {
+              "bin": 6,
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 31,
+              "mean_predicted": 0.651783170238618,
+              "observed_rate": 0.9032258064516129
+            },
+            {
+              "bin": 7,
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 43,
+              "mean_predicted": 0.7388907643251641,
+              "observed_rate": 0.9767441860465116
+            },
+            {
+              "bin": 8,
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 105,
+              "mean_predicted": 0.8528171425773984,
+              "observed_rate": 0.9142857142857143
+            },
+            {
+              "bin": 9,
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 2836,
+              "mean_predicted": 0.9796273405696508,
+              "observed_rate": 0.9590973201692524
+            }
+          ]
+        }
+      },
+      "test_calibrated": {
+        "n": 7949,
+        "n_resistant": 3132,
+        "prevalence": 0.3940118253868411,
+        "auroc": 0.9602432423905225,
+        "auprc": 0.9409480563384841,
+        "threshold": 0.5,
+        "tp": 0,
+        "tn": 4817,
+        "fp": 0,
+        "fn": 3132,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.5,
+        "ppv": NaN,
+        "npv": 0.6059881746131589,
+        "accuracy": 0.6059881746131589,
+        "calibration": {
+          "expected_calibration_error": 0.2572815320189656,
+          "brier_score": 0.1720870533971396,
+          "reliability": [
+            {
+              "bin": 0,
+              "lo": 0.0,
+              "hi": 0.1,
+              "n": 4806,
+              "mean_predicted": 0.07556818181818183,
+              "observed_rate": 0.03079483978360383
+            },
+            {
+              "bin": 1,
+              "lo": 0.1,
+              "hi": 0.2,
+              "n": 7,
+              "mean_predicted": 0.15584415584415587,
+              "observed_rate": 0.5714285714285714
+            },
+            {
+              "bin": 2,
+              "lo": 0.2,
+              "hi": 0.30000000000000004,
+              "n": 1,
+              "mean_predicted": 0.20195331696202284,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": 3,
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 3135,
+              "mean_predicted": 0.36783439490445863,
+              "observed_rate": 0.9505582137161085
+            }
+          ]
+        }
+      },
+      "by_country": {
+        "China": {
+          "n": 1026,
+          "n_resistant": 255,
+          "prevalence": 0.24853801169590642,
+          "auroc": 0.9730245924569568,
+          "auprc": 0.9329926741566809,
+          "threshold": 0.5,
+          "tp": 219,
+          "tn": 764,
+          "fp": 7,
+          "fn": 36,
+          "sensitivity": 0.8588235294117647,
+          "specificity": 0.9909208819714657,
+          "balanced_accuracy": 0.9248722056916152,
+          "ppv": 0.9690265486725663,
+          "npv": 0.955,
+          "accuracy": 0.9580896686159844
+        },
+        "India": {
+          "n": 3325,
+          "n_resistant": 1643,
+          "prevalence": 0.49413533834586465,
+          "auroc": 0.9672907003588893,
+          "auprc": 0.946738447222963,
+          "threshold": 0.5,
+          "tp": 1559,
+          "tn": 1594,
+          "fp": 88,
+          "fn": 84,
+          "sensitivity": 0.9488740109555691,
+          "specificity": 0.9476813317479191,
+          "balanced_accuracy": 0.9482776713517441,
+          "ppv": 0.9465695203400122,
+          "npv": 0.9499404052443385,
+          "accuracy": 0.9482706766917294
+        },
+        "Italy": {
+          "n": 1834,
+          "n_resistant": 1011,
+          "prevalence": 0.5512540894220284,
+          "auroc": 0.9808077129702074,
+          "auprc": 0.9798500570156106,
+          "threshold": 0.5,
+          "tp": 909,
+          "tn": 810,
+          "fp": 13,
+          "fn": 102,
+          "sensitivity": 0.8991097922848664,
+          "specificity": 0.9842041312272175,
+          "balanced_accuracy": 0.941656961756042,
+          "ppv": 0.9859002169197397,
+          "npv": 0.8881578947368421,
+          "accuracy": 0.9372955288985824
+        },
+        "Vietnam": {
+          "n": 1764,
+          "n_resistant": 223,
+          "prevalence": 0.1264172335600907,
+          "auroc": 0.974169414188562,
+          "auprc": 0.9194738426727318,
+          "threshold": 0.5,
+          "tp": 210,
+          "tn": 1518,
+          "fp": 23,
+          "fn": 13,
+          "sensitivity": 0.9417040358744395,
+          "specificity": 0.9850746268656716,
+          "balanced_accuracy": 0.9633893313700556,
+          "ppv": 0.9012875536480687,
+          "npv": 0.991508817766166,
+          "accuracy": 0.9795918367346939
+        }
+      },
+      "by_lineage": {
+        "lineage1": {
+          "n": 861,
+          "n_resistant": 125,
+          "prevalence": 0.14518002322880372,
+          "auroc": 0.9121847826086956,
+          "auprc": 0.771727623109986,
+          "threshold": 0.5,
+          "tp": 89,
+          "tn": 722,
+          "fp": 14,
+          "fn": 36,
+          "sensitivity": 0.712,
+          "specificity": 0.9809782608695652,
+          "balanced_accuracy": 0.8464891304347826,
+          "ppv": 0.8640776699029126,
+          "npv": 0.9525065963060686,
+          "accuracy": 0.9419279907084785
+        },
+        "lineage2": {
+          "n": 3305,
+          "n_resistant": 1717,
+          "prevalence": 0.5195158850226929,
+          "auroc": 0.976790107518679,
+          "auprc": 0.9711362936355482,
+          "threshold": 0.5,
+          "tp": 1673,
+          "tn": 1524,
+          "fp": 64,
+          "fn": 44,
+          "sensitivity": 0.9743739079790332,
+          "specificity": 0.9596977329974811,
+          "balanced_accuracy": 0.9670358204882572,
+          "ppv": 0.9631548647092688,
+          "npv": 0.9719387755102041,
+          "accuracy": 0.9673222390317701
+        },
+        "lineage3": {
+          "n": 1543,
+          "n_resistant": 553,
+          "prevalence": 0.35839274141283217,
+          "auroc": 0.9660090963888432,
+          "auprc": 0.9351840096284109,
+          "threshold": 0.5,
+          "tp": 455,
+          "tn": 963,
+          "fp": 27,
+          "fn": 98,
+          "sensitivity": 0.8227848101265823,
+          "specificity": 0.9727272727272728,
+          "balanced_accuracy": 0.8977560414269276,
+          "ppv": 0.9439834024896265,
+          "npv": 0.9076343072573044,
+          "accuracy": 0.9189889825016202
+        },
+        "lineage4": {
+          "n": 2089,
+          "n_resistant": 692,
+          "prevalence": 0.331258975586405,
+          "auroc": 0.9797584419131004,
+          "auprc": 0.9411833015857458,
+          "threshold": 0.5,
+          "tp": 642,
+          "tn": 1378,
+          "fp": 19,
+          "fn": 50,
+          "sensitivity": 0.9277456647398844,
+          "specificity": 0.9863994273443092,
+          "balanced_accuracy": 0.9570725460420968,
+          "ppv": 0.9712556732223904,
+          "npv": 0.9649859943977591,
+          "accuracy": 0.9669698420296793
+        },
+        "mixed": {
+          "n": 120,
+          "n_resistant": 43,
+          "prevalence": 0.35833333333333334,
+          "auroc": 0.9337058290546663,
+          "auprc": 0.8825073414090805,
+          "threshold": 0.5,
+          "tp": 36,
+          "tn": 70,
+          "fp": 7,
+          "fn": 7,
+          "sensitivity": 0.8372093023255814,
+          "specificity": 0.9090909090909091,
+          "balanced_accuracy": 0.8731501057082452,
+          "ppv": 0.8372093023255814,
+          "npv": 0.9090909090909091,
+          "accuracy": 0.8833333333333333
+        }
+      },
+      "quality_stratified": {
+        "callable": {
+          "n": 7932,
+          "n_resistant": 3127,
+          "prevalence": 0.39422592032274334,
+          "auroc": 0.9739110569651656,
+          "auprc": 0.950244752758548,
+          "threshold": 0.5,
+          "tp": 2894,
+          "tn": 4674,
+          "fp": 131,
+          "fn": 233,
+          "sensitivity": 0.925487687879757,
+          "specificity": 0.9727367325702393,
+          "balanced_accuracy": 0.9491122102249981,
+          "ppv": 0.956694214876033,
+          "npv": 0.9525168127165274,
+          "accuracy": 0.9541099344427635
+        },
+        "low_callability_n": 17
+      }
+    },
+    "cnn_rc:seed20260901": {
+      "selected_by_cv_auprc": 0.9302427365314166,
+      "test": {
+        "n": 7949,
+        "n_resistant": 3132,
+        "prevalence": 0.3940118253868411,
+        "auroc": 0.9732824505907266,
+        "auprc": 0.9512482324489435,
+        "threshold": 0.5,
+        "tp": 2862,
+        "tn": 4687,
+        "fp": 130,
+        "fn": 270,
+        "sensitivity": 0.9137931034482759,
+        "specificity": 0.9730122482873158,
+        "balanced_accuracy": 0.9434026758677958,
+        "ppv": 0.9565508021390374,
+        "npv": 0.9455315715150292,
+        "accuracy": 0.9496792049314379,
+        "calibration": {
+          "expected_calibration_error": 0.03618280378225728,
+          "brier_score": 0.04197650591025147,
+          "reliability": [
+            {
+              "bin": 0,
+              "lo": 0.0,
+              "hi": 0.1,
+              "n": 4763,
+              "mean_predicted": 0.0034959280556222296,
+              "observed_rate": 0.027293722443837917
+            },
+            {
+              "bin": 1,
+              "lo": 0.1,
+              "hi": 0.2,
+              "n": 60,
+              "mean_predicted": 0.15180836704870065,
+              "observed_rate": 0.6166666666666667
+            },
+            {
+              "bin": 2,
+              "lo": 0.2,
+              "hi": 0.30000000000000004,
+              "n": 30,
+              "mean_predicted": 0.23054259419441223,
+              "observed_rate": 0.8
+            },
+            {
+              "bin": 3,
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 73,
+              "mean_predicted": 0.35007513794180467,
+              "observed_rate": 0.6712328767123288
+            },
+            {
+              "bin": 4,
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 31,
+              "mean_predicted": 0.46193227556443983,
+              "observed_rate": 0.967741935483871
+            },
+            {
+              "bin": 5,
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 28,
+              "mean_predicted": 0.5588333564145225,
+              "observed_rate": 0.9285714285714286
+            },
+            {
+              "bin": 6,
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 34,
+              "mean_predicted": 0.6487788452821619,
+              "observed_rate": 0.9411764705882353
+            },
+            {
+              "bin": 7,
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 44,
+              "mean_predicted": 0.756559198552912,
+              "observed_rate": 0.8181818181818182
+            },
+            {
+              "bin": 8,
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 114,
+              "mean_predicted": 0.8572345292359068,
+              "observed_rate": 0.9298245614035088
+            },
+            {
+              "bin": 9,
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 2772,
+              "mean_predicted": 0.9815611593952083,
+              "observed_rate": 0.9603174603174603
+            }
+          ]
+        }
+      },
+      "test_calibrated": {
+        "n": 7949,
+        "n_resistant": 3132,
+        "prevalence": 0.3940118253868411,
+        "auroc": 0.9712846172466554,
+        "auprc": 0.9556032440045642,
+        "threshold": 0.5,
+        "tp": 2794,
+        "tn": 4696,
+        "fp": 121,
+        "fn": 338,
+        "sensitivity": 0.8920817369093231,
+        "specificity": 0.9748806310981939,
+        "balanced_accuracy": 0.9334811840037585,
+        "ppv": 0.9584905660377359,
+        "npv": 0.9328565752880413,
+        "accuracy": 0.942256887658825,
+        "calibration": {
+          "expected_calibration_error": 0.0389444875712597,
+          "brier_score": 0.04797928490286965,
+          "reliability": [
+            {
+              "bin": 0,
+              "lo": 0.0,
+              "hi": 0.1,
+              "n": 4745,
+              "mean_predicted": 0.007421188695091821,
+              "observed_rate": 0.026343519494204427
+            },
+            {
+              "bin": 2,
+              "lo": 0.2,
+              "hi": 0.30000000000000004,
+              "n": 286,
+              "mean_predicted": 0.2100991653798596,
+              "observed_rate": 0.7342657342657343
+            },
+            {
+              "bin": 3,
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 3,
+              "mean_predicted": 0.3125,
+              "observed_rate": 1.0
+            },
+            {
+              "bin": 5,
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 5,
+              "mean_predicted": 0.5,
+              "observed_rate": 1.0
+            },
+            {
+              "bin": 6,
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 57,
+              "mean_predicted": 0.6515712459805426,
+              "observed_rate": 0.9298245614035088
+            },
+            {
+              "bin": 7,
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 39,
+              "mean_predicted": 0.7307692307692306,
+              "observed_rate": 0.8974358974358975
+            },
+            {
+              "bin": 9,
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 2814,
+              "mean_predicted": 0.9751061458357089,
+              "observed_rate": 0.9598436389481165
+            }
+          ]
+        }
+      },
+      "by_country": {
+        "China": {
+          "n": 1026,
+          "n_resistant": 255,
+          "prevalence": 0.24853801169590642,
+          "auroc": 0.9711706212965082,
+          "auprc": 0.9339743867032337,
+          "threshold": 0.5,
+          "tp": 206,
+          "tn": 764,
+          "fp": 7,
+          "fn": 49,
+          "sensitivity": 0.807843137254902,
+          "specificity": 0.9909208819714657,
+          "balanced_accuracy": 0.8993820096131838,
+          "ppv": 0.9671361502347418,
+          "npv": 0.939729397293973,
+          "accuracy": 0.9454191033138402
+        },
+        "India": {
+          "n": 3325,
+          "n_resistant": 1643,
+          "prevalence": 0.49413533834586465,
+          "auroc": 0.9663954672400404,
+          "auprc": 0.9460311484727839,
+          "threshold": 0.5,
+          "tp": 1549,
+          "tn": 1594,
+          "fp": 88,
+          "fn": 94,
+          "sensitivity": 0.9427875836883749,
+          "specificity": 0.9476813317479191,
+          "balanced_accuracy": 0.9452344577181471,
+          "ppv": 0.9462431276725718,
+          "npv": 0.9443127962085308,
+          "accuracy": 0.9452631578947368
+        },
+        "Italy": {
+          "n": 1834,
+          "n_resistant": 1011,
+          "prevalence": 0.5512540894220284,
+          "auroc": 0.9786720317095186,
+          "auprc": 0.9794598582714017,
+          "threshold": 0.5,
+          "tp": 900,
+          "tn": 811,
+          "fp": 12,
+          "fn": 111,
+          "sensitivity": 0.8902077151335311,
+          "specificity": 0.9854191980558931,
+          "balanced_accuracy": 0.937813456594712,
+          "ppv": 0.9868421052631579,
+          "npv": 0.8796095444685467,
+          "accuracy": 0.9329334787350054
+        },
+        "Vietnam": {
+          "n": 1764,
+          "n_resistant": 223,
+          "prevalence": 0.1264172335600907,
+          "auroc": 0.9762893467930381,
+          "auprc": 0.9285741823465902,
+          "threshold": 0.5,
+          "tp": 207,
+          "tn": 1518,
+          "fp": 23,
+          "fn": 16,
+          "sensitivity": 0.9282511210762332,
+          "specificity": 0.9850746268656716,
+          "balanced_accuracy": 0.9566628739709524,
+          "ppv": 0.9,
+          "npv": 0.9895697522816167,
+          "accuracy": 0.9778911564625851
+        }
+      },
+      "by_lineage": {
+        "lineage1": {
+          "n": 861,
+          "n_resistant": 125,
+          "prevalence": 0.14518002322880372,
+          "auroc": 0.910125,
+          "auprc": 0.7621868253138445,
+          "threshold": 0.5,
+          "tp": 87,
+          "tn": 722,
+          "fp": 14,
+          "fn": 38,
+          "sensitivity": 0.696,
+          "specificity": 0.9809782608695652,
+          "balanced_accuracy": 0.8384891304347826,
+          "ppv": 0.8613861386138614,
+          "npv": 0.95,
+          "accuracy": 0.9396051103368177
+        },
+        "lineage2": {
+          "n": 3305,
+          "n_resistant": 1717,
+          "prevalence": 0.5195158850226929,
+          "auroc": 0.9765491477285231,
+          "auprc": 0.9720531150671192,
+          "threshold": 0.5,
+          "tp": 1649,
+          "tn": 1524,
+          "fp": 64,
+          "fn": 68,
+          "sensitivity": 0.9603960396039604,
+          "specificity": 0.9596977329974811,
+          "balanced_accuracy": 0.9600468863007208,
+          "ppv": 0.9626386456509048,
+          "npv": 0.957286432160804,
+          "accuracy": 0.9600605143721634
+        },
+        "lineage3": {
+          "n": 1543,
+          "n_resistant": 553,
+          "prevalence": 0.35839274141283217,
+          "auroc": 0.9633897747821798,
+          "auprc": 0.9264396504150757,
+          "threshold": 0.5,
+          "tp": 456,
+          "tn": 964,
+          "fp": 26,
+          "fn": 97,
+          "sensitivity": 0.8245931283905967,
+          "specificity": 0.9737373737373738,
+          "balanced_accuracy": 0.8991652510639853,
+          "ppv": 0.946058091286307,
+          "npv": 0.9085768143261075,
+          "accuracy": 0.9202851587815943
+        },
+        "lineage4": {
+          "n": 2089,
+          "n_resistant": 692,
+          "prevalence": 0.331258975586405,
+          "auroc": 0.9782952528332802,
+          "auprc": 0.9438119207881909,
+          "threshold": 0.5,
+          "tp": 632,
+          "tn": 1378,
+          "fp": 19,
+          "fn": 60,
+          "sensitivity": 0.9132947976878613,
+          "specificity": 0.9863994273443092,
+          "balanced_accuracy": 0.9498471125160852,
+          "ppv": 0.9708141321044547,
+          "npv": 0.9582753824756607,
+          "accuracy": 0.9621828626136908
+        },
+        "mixed": {
+          "n": 120,
+          "n_resistant": 43,
+          "prevalence": 0.35833333333333334,
+          "auroc": 0.9445786771368166,
+          "auprc": 0.8857391387657149,
+          "threshold": 0.5,
+          "tp": 36,
+          "tn": 70,
+          "fp": 7,
+          "fn": 7,
+          "sensitivity": 0.8372093023255814,
+          "specificity": 0.9090909090909091,
+          "balanced_accuracy": 0.8731501057082452,
+          "ppv": 0.8372093023255814,
+          "npv": 0.9090909090909091,
+          "accuracy": 0.8833333333333333
+        }
+      },
+      "quality_stratified": {
+        "callable": {
+          "n": 7932,
+          "n_resistant": 3127,
+          "prevalence": 0.39422592032274334,
+          "auroc": 0.9733081046652515,
+          "auprc": 0.9513080249033626,
+          "threshold": 0.5,
+          "tp": 2859,
+          "tn": 4675,
+          "fp": 130,
+          "fn": 268,
+          "sensitivity": 0.9142948512951711,
+          "specificity": 0.9729448491155047,
+          "balanced_accuracy": 0.9436198502053379,
+          "ppv": 0.9565071930411508,
+          "npv": 0.9457819138175197,
+          "accuracy": 0.9498234997478567
+        },
+        "low_callability_n": 17
+      }
+    }
+  },
+  "rc_consistency": {
+    "logreg:rpoB:seed20260901": {
+      "representation": "orientation-normalised variant matrix",
+      "agreement": null,
+      "note": "not evaluated: variant features are defined on the forward reference regardless of read strand, so an RC transformation of this input is the identity. Reporting a number here would be vacuous and is not comparable to the sequence model."
+    },
+    "gbm:rpoB+control:seed20260901": {
+      "representation": "orientation-normalised variant matrix",
+      "agreement": null,
+      "note": "not evaluated: variant features are defined on the forward reference regardless of read strand, so an RC transformation of this input is the identity. Reporting a number here would be vacuous and is not comparable to the sequence model."
+    },
+    "cnn:seed20260901": {
+      "representation": "sequence (reverse complement is a real transformation)",
+      "agreement": 0.38092841866901495,
+      "mean_abs_prob_difference": 0.6246422338495462
+    },
+    "cnn_rc:seed20260901": {
+      "representation": "sequence (reverse complement is a real transformation)",
+      "agreement": 0.9759718203547616,
+      "mean_abs_prob_difference": 0.034260569109091324
+    }
+  },
+  "sensitivity_580_scenario": {
+    "description": "development isolates on the unjudgeable side of a cross-partition pair at <=12 SNPs, where one genome fails callability",
+    "development_isolates_affected": 62,
+    "note": "excluded from training in this scenario; the test partition is unchanged"
+  }
+}

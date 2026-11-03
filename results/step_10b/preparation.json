@@ -1,0 +1,152 @@
+{
+  "step": "10B",
+  "phase": "preparation",
+  "cohort_audit": {
+    "eligible_cohort": 28824,
+    "excluded_leakage_purge": 926,
+    "leakage_threshold_snps": 12,
+    "excluded_missing_variant_data": 235,
+    "excluded_missing_variant_by_partition": {
+      "development": 133,
+      "test": 102
+    },
+    "primary_cohort": 27663,
+    "low_callability_retained": 531,
+    "sensitivity_580_development_isolates": 62
+  },
+  "by_partition": {
+    "development": {
+      "n": 19714,
+      "n_resistant": 5460,
+      "prevalence": 0.2769605356599371,
+      "countries": [
+        "Australia",
+        "Brazil",
+        "Canada",
+        "Germany",
+        "Peru",
+        "South Africa",
+        "Spain",
+        "Sweden",
+        "Switzerland",
+        "United Kingdom",
+        "United States"
+      ]
+    },
+    "test": {
+      "n": 7949,
+      "n_resistant": 3132,
+      "prevalence": 0.3940118253868411,
+      "countries": [
+        "China",
+        "India",
+        "Italy",
+        "Vietnam"
+      ]
+    }
+  },
+  "folds": [
+    {
+      "country": "Australia",
+      "neighbours_purged_from_train": 0,
+      "n_train": 19675,
+      "n_val": 39,
+      "val_prevalence": 0.10256410256410256
+    },
+    {
+      "country": "Brazil",
+      "neighbours_purged_from_train": 3,
+      "n_train": 19401,
+      "n_val": 310,
+      "val_prevalence": 0.25161290322580643
+    },
+    {
+      "country": "Canada",
+      "neighbours_purged_from_train": 23,
+      "n_train": 18674,
+      "n_val": 1017,
+      "val_prevalence": 0.04228121927236971
+    },
+    {
+      "country": "Germany",
+      "neighbours_purged_from_train": 107,
+      "n_train": 16058,
+      "n_val": 3549,
+      "val_prevalence": 0.589461820231051
+    },
+    {
+      "country": "Peru",
+      "neighbours_purged_from_train": 9,
+      "n_train": 16472,
+      "n_val": 3233,
+      "val_prevalence": 0.39931951747602845
+    },
+    {
+      "country": "South Africa",
+      "neighbours_purged_from_train": 67,
+      "n_train": 16504,
+      "n_val": 3143,
+      "val_prevalence": 0.3245307031498568
+    },
+    {
+      "country": "Spain",
+      "neighbours_purged_from_train": 24,
+      "n_train": 19104,
+      "n_val": 586,
+      "val_prevalence": 0.023890784982935155
+    },
+    {
+      "country": "Sweden",
+      "neighbours_purged_from_train": 12,
+      "n_train": 19332,
+      "n_val": 370,
+      "val_prevalence": 0.9405405405405406
+    },
+    {
+      "country": "Switzerland",
+      "neighbours_purged_from_train": 67,
+      "n_train": 19255,
+      "n_val": 392,
+      "val_prevalence": 0.951530612244898
+    },
+    {
+      "country": "United Kingdom",
+      "neighbours_purged_from_train": 72,
+      "n_train": 13154,
+      "n_val": 6488,
+      "val_prevalence": 0.025739827373612825
+    },
+    {
+      "country": "United States",
+      "neighbours_purged_from_train": 64,
+      "n_train": 19063,
+      "n_val": 587,
+      "val_prevalence": 0.05110732538330494
+    }
+  ],
+  "sequence_shape": [
+    27663,
+    3519
+  ],
+  "variant_vocabulary": 830917,
+  "rpoB_indel_vocabulary": 29,
+  "reconstruction": {
+    "isolates_reconstructed": 27663,
+    "substitutions_applied": 33308,
+    "positions_masked_uncallable": 4706,
+    "positions_masked_heteroresistant": 887,
+    "positions_masked_indel_span": 279,
+    "indel_calls_inside_region": 103
+  },
+  "call_audit": {
+    "variant_rows_scanned": 42500043,
+    "rows_null_uncallable": 3132189,
+    "rows_minor_heteroresistant": 4483183,
+    "rows_indel": 3194924,
+    "rows_clean_homozygous_snp": 31689706,
+    "rows_dropped_low_coverage": 710177,
+    "rows_dropped_repeat_region": 3629603,
+    "rows_unclassified": 41,
+    "isolates_with_variant_rows": 27663
+  }
+}
