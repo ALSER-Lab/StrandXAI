@@ -1,0 +1,102 @@
+{
+  "step": "10C-pnas",
+  "date": "2026-11-03",
+  "source": {
+    "citation": "Bolourchi, Brown, Letten, Engelstadter. PNAS 2025",
+    "doi": "10.1073/pnas.2424307122",
+    "pmid": "40737327",
+    "pmcid": "PMC12337354",
+    "open_access": true,
+    "supplementary_retrieved": true,
+    "datasets": {
+      "S1": "per-mutation records, 1392 rows",
+      "S2": "124 references",
+      "S3": "1439 genome screen rows"
+    },
+    "caveat": "this is a CURATED COMPILATION with a provenance label, not a new experimental screen; Origin is Bolourchi et al.'s annotation of the primary literature"
+  },
+  "provenance_split": {
+    "s1_rows": 1393,
+    "lab_generated": 759,
+    "isolate": 634,
+    "mtb_rows": 364,
+    "mtb_lab_generated": 18,
+    "mtb_isolate": 346,
+    "lab_distinct_ecoli_positions": 27,
+    "lab_rrdr_positions": 15,
+    "lab_substitutions": 0,
+    "isolate_substitutions": 0,
+    "lab_only_substitutions": 0,
+    "non_mtb_lab_rows": 741,
+    "non_mtb_lab_species": 42
+  },
+  "independent_experimental_evidence": {
+    "lab_generated_rows": 759,
+    "isolate_rows": 634,
+    "distinct_ecoli_substitutions_lab": 59,
+    "distinct_ecoli_substitutions_isolate": 77,
+    "lab_only_substitutions": 26,
+    "shared_with_isolates": 33,
+    "lab_substitutions_inside_rrdr": 44,
+    "mapped_genome_codons": [
+      426,
+      428,
+      430,
+      431,
+      432,
+      434,
+      435,
+      436,
+      441,
+      445,
+      446,
+      448,
+      450,
+      451,
+      452
+    ],
+    "all_mapped_codons_inside_our_rrdr": true,
+    "rrdr_offset_verified": "E. coli position - 81 = our genome codon, anchored on 507/516/526/531/533"
+  },
+  "m_tuberculosis_specific": {
+    "total_rows": 364,
+    "lab_generated": 18,
+    "isolate": 346,
+    "lab_references": {
+      "Billington1999": {
+        "year": "1999",
+        "doi": "https://doi.org/10.1128/AAC.43.8.1866"
+      },
+      "Campbell2001": {
+        "year": "2001",
+        "doi": "https://doi.org/10.1016/S0092-8674(01)00286-0"
+      },
+      "Morlock2000": {
+        "year": "2000",
+        "doi": "https://doi.org/10.1128/AAC.44.12.3298-3301.2000"
+      },
+      "Ramaswamy1998": {
+        "year": "1998",
+        "doi": "https://doi.org/10.1054/tuld.1998.0002"
+      }
+    },
+    "independence_from_cryptic_and_who": "all four primary references predate CRyPTIC (2017+) and the WHO catalogue (2021+); they are site-directed / allelic-exchange studies, not clinical association",
+    "covered_genome_codons": [
+      426,
+      429,
+      432,
+      435,
+      441,
+      445,
+      450
+    ]
+  },
+  "limitations": [
+    "a curated compilation, so Origin is a literature annotation rather than a measurement we verified",
+    "binary presence of a known resistance mutation, not a quantitative MIC or effect size",
+    "741 of 759 lab-generated rows are non-Mtb species; only 18 are M. tuberculosis",
+    "only 145 of 759 lab-generated rows carry an E. coli coordinate, limiting cross-species mapping",
+    "the RRDR offset of 81 is verified only inside 507-533; the alignment has gaps elsewhere"
+  ],
+  "verdict": "GO - small but genuinely independent, resistance-specific, experimentally-derived labels"
+}

@@ -735,3 +735,61 @@ label set or any label computed from the scoring set.
 thresholding, no RC reliability on Reg-Seq, Targets A and B never averaged, and
 the Step 10B sealed test partition never reused.
 
+## Step 10D — benchmark design and feasibility assessment (Complete; not implemented)
+
+Design and assessment only. Step 11 is not started and StrandGuard is not
+trained. → [report](../reports/step_10d_design.md)
+
+**Bolourchi et al., PNAS 2025 (`10.1073/pnas.2424307122`, PMC12337354, open
+access) supplies the first genuinely independent resistance labels.** Dataset
+S1 holds 1,392 per-mutation records with an explicit **`Origin`** field:
+**759 `Lab-generated`** (laboratory mutants) against **634 `Isolate`**
+(clinical association). Distinct E. coli-numbered substitutions: 59 from lab
+mutants, 77 from isolates, **26 lab-only**. **44 lab substitutions fall inside
+the RRDR**, mapping (verified offset: E. coli position - 81) onto **15 of our
+genome codons**, all inside our RRDR window, all covered by our feature space.
+
+**The M. tuberculosis evidence is overwhelmingly circular**: 346 of 364 Mtb
+rows are `Isolate`. The 18 lab-generated Mtb rows come from four references -
+Ramaswamy1998, Billington1999, Morlock2000, Campbell2001 - **all predating
+CRyPTIC (2017+) and the WHO catalogue (2021+)**, and all site-directed or
+allelic-exchange work. Independence holds by construction of history.
+
+**Reg-Seq binding windows are reclassified.** They are the authors' own
+inferred calls, chosen during MCMC energy-matrix fitting: one inferential step
+from the measurement and two from the biology. They are a **biological-
+concordance proxy** - "agreement with a published analysis" - and may never be
+called independent experimental ground truth.
+
+**An independent faithfulness oracle via intervention families.** Interventions
+are partitioned and the partition is enforced by test: scoring may use only
+**F_rc** (reverse complement, TB only) and **F_var** (operator variation); the
+oracle may use only **F_occ** (occlusion) and **F_sub** (base substitution).
+No family appears on both sides, so StrandGuard cannot define the labels it is
+graded against. The oracle is model-internal and biology-free: it answers only
+"does this model rely on this position".
+
+**The error target** is `1 - AveragePrecision(oracle_label, |attribution|)`
+over label positions, with NOT-EVALUABLE positions (reliance within 2 SD of
+zero) carrying their own denominator, tau sensitivity at three quantiles, and
+a paired cluster bootstrap. Five leakage controls: position-level, unit-level,
+family-level, threshold-level, and the spent Step 10B test partition.
+
+**The candid assessment.** The evidence **strongly supports a robustness and
+evaluation-methodology contribution** (forward AUROC 0.9845 vs reverse 0.4834,
+restored to 0.9853 by augmentation, with a measured mechanism) and only
+**weakly supports a new explanation-reliability algorithm**. Three reasons:
+the independent label set is 15 codons / 44 substitutions; those labels are
+**shared across isolates, so the effective sample size is ~15 clustered units,
+not ~8,000**; and the hardest baseline (occlusion on scoring positions) is the
+same measurement type as the oracle, so headroom may be small by construction.
+
+**Therefore: run the headroom test first** - the correlation between reliance
+on the scoring positions and on the label positions. If it is high, the
+benchmark cannot demonstrate a method contribution and no algorithm design
+will fix that. Frame the paper as robustness and evaluation methodology;
+include StrandGuard only if the headroom test passes and it beats the
+occlusion baseline by a pre-registered margin.
+
+**Step 10D: CONDITIONAL GO, scope narrowed to evaluation methodology.**
+

@@ -1,0 +1,146 @@
+{
+  "step": "10D",
+  "date": "2026-11-03",
+  "status": "design only; not implemented",
+  "decision": "CONDITIONAL GO - scope narrowed to evaluation methodology",
+  "component_decisions": {
+    "pnas_lab_generated_labels": "GO (small; descriptive use)",
+    "reg_seq_binding_windows": "GO as a biological-concordance PROXY, not ground truth",
+    "reg_seq_footprint_threshold": "WITHDRAWN (Step 10C follow-up)",
+    "model_internal_faithfulness_oracle": "GO",
+    "rpob_dms_rifampicin": "NO-GO",
+    "zhao2024": "NO-GO",
+    "new_explanation_reliability_algorithm": "CONDITIONAL on the headroom test"
+  },
+  "reg_seq_reclassification": {
+    "previous": "independent experimental ground truth",
+    "corrected": "biological-concordance proxy",
+    "reason": "binding windows are the authors' own inferred calls, chosen during MCMC energy-matrix fitting; they are one inferential step from the measurement and two from the biology",
+    "inference_chain": [
+      "sequencing counts (measured, SRA PRJNA599253)",
+      "information footprint (inferred, bias-corrected mutual information)",
+      "energy matrix (inferred, MCMC)",
+      "binding window (inferred, chosen in fitting)"
+    ],
+    "permitted_wording": "agreement with a published analysis",
+    "forbidden_wording": "independent experimental ground truth"
+  },
+  "intervention_families": {
+    "F_rc": {
+      "definition": "reverse complement of the input",
+      "role": "scoring",
+      "restriction": "TB only; biologically invalid on Reg-Seq promoters"
+    },
+    "F_var": {
+      "definition": "evaluator-operator variation (zero-mask, composition-matched, random substitution)",
+      "role": "scoring"
+    },
+    "F_occ": {
+      "definition": "single-position occlusion / revert-to-reference",
+      "role": "label"
+    },
+    "F_sub": {
+      "definition": "substitution to each alternate base",
+      "role": "label"
+    }
+  },
+  "family_ban": "a reliability score may use only F_rc and F_var; the oracle may use only F_occ and F_sub; no family may appear on both sides",
+  "oracle": {
+    "reliance": "mean |m(x) - m(x with position p intervened)| over F_occ and F_sub",
+    "label": "1 if reliance > tau else 0",
+    "tau": "quantile of the training-unit reliance distribution, fitted before calibration or test",
+    "tau_sensitivity": [
+      0.7,
+      0.8,
+      0.9
+    ],
+    "nature": "model-internal and biology-free; answers only 'does this model rely on this position'"
+  },
+  "explanation_error_target": {
+    "definition": "error(x) = 1 - AveragePrecision(oracle_label(x,.), |attribution(x)|) over label positions",
+    "not_evaluable_rule": "positions whose reliance is within 2 SD of zero are NOT EVALUABLE and carry their own denominator",
+    "uncertainty": [
+      "oracle noise from dropout/seed resampling of each intervention",
+      "tau sensitivity at 3 quantiles",
+      "cluster bootstrap over promoters or countries, paired across methods"
+    ]
+  },
+  "leakage_controls": [
+    "position-level: label set L and scoring set S disjoint, fixed seed, before any model run",
+    "unit-level: train/calibration/test by whole promoter or whole country",
+    "family-level: the F_rc/F_var vs F_occ/F_sub ban, enforced by test",
+    "threshold-level: tau fitted on training units only",
+    "sealed data: the Step 10B test partition is spent and not reused"
+  ],
+  "baselines": [
+    {
+      "id": 1,
+      "name": "prediction confidence"
+    },
+    {
+      "id": 2,
+      "name": "attribution magnitude concentration (entropy)"
+    },
+    {
+      "id": 3,
+      "name": "occlusion on scoring positions S",
+      "note": "hardest baseline; decides the method contribution"
+    },
+    {
+      "id": 4,
+      "name": "operator variance alone (F_var)"
+    },
+    {
+      "id": 5,
+      "name": "RC disagreement alone (F_rc, TB only)"
+    },
+    {
+      "id": 6,
+      "name": "uncalibrated sum of 4 and 5"
+    },
+    {
+      "id": 7,
+      "name": "random ranking at matched coverage"
+    }
+  ],
+  "splits": {
+    "reg_seq": {
+      "unit": "promoter",
+      "train": 0.6,
+      "calibration": 0.2,
+      "test": 0.2,
+      "n_units_approx": 100
+    },
+    "tb": {
+      "unit": "country",
+      "train": 7,
+      "calibration": 2,
+      "test": 2,
+      "note": "development partition only; the Step 10B test partition is not reused"
+    },
+    "positions": "50/50 into scoring set S and label set L by fixed seed within every unit"
+  },
+  "contribution_assessment": {
+    "strongly_supported": "robustness and evaluation methodology - forward AUROC 0.9845 vs reverse 0.4834, restored to 0.9853 by augmentation; marginal-aware audit; measured mechanism (reverse positive rate 1.0000)",
+    "weakly_supported": "a new explanation-reliability algorithm",
+    "reasons": [
+      "the independent label set is 15 codons / 44 substitutions",
+      "those labels are SHARED across isolates, so the effective sample size is ~15 clustered units, not the isolate count",
+      "the remaining substrates are proxies (Reg-Seq inferred) or model-internal (the oracle)",
+      "baseline 3 is the same measurement type as the oracle and differs only in which positions, so headroom may be small by construction"
+    ],
+    "headroom_test": "correlation between reliance on S and reliance on L; if high, the benchmark cannot demonstrate a method contribution and no algorithm design will fix it",
+    "recommendation": "frame the paper as robustness and evaluation methodology; include StrandGuard only if the headroom test shows real headroom and it beats baseline 3 by a pre-registered margin"
+  },
+  "effective_sample_size_warning": "the PNAS axis must be reported with effective n ~ 15 codons, not the number of isolates; labels are shared across isolates",
+  "conditions": [
+    "run the headroom test first and report it whatever it shows",
+    "report the PNAS axis with effective sample size ~15 codons",
+    "call Reg-Seq agreement biological concordance with a published analysis, never ground truth",
+    "enforce the family ban, position split, unit split and tau rule by test",
+    "keep Target A and Target B separate and never average them",
+    "never compute RC-based reliability on Reg-Seq",
+    "do not reuse the Step 10B sealed test partition",
+    "carry the NOT-EVALUABLE denominator through"
+  ]
+}
