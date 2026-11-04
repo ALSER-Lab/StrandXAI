@@ -1,0 +1,47 @@
+{
+  "paired": {
+    "confidence_minus_random": {
+      "mean": -0.05675194658426978,
+      "ci": [
+        -0.10436255018842427,
+        -0.009141342980115298
+      ],
+      "folds_favouring": 6,
+      "n": 8,
+      "excludes_zero": true
+    },
+    "occlusion_minus_random": {
+      "mean": -0.057844051595301545,
+      "ci": [
+        -0.10450190415429873,
+        -0.011186199036304356
+      ],
+      "folds_favouring": 7,
+      "n": 8,
+      "excludes_zero": true
+    },
+    "occlusion_minus_confidence": {
+      "mean": -0.0010921050110317618,
+      "ci": [
+        -0.003941282139881092,
+        0.0017570721178175683
+      ],
+      "folds_favouring": 2,
+      "n": 8,
+      "excludes_zero": false
+    }
+  },
+  "preregistered_minimum": 0.05,
+  "folds_with_usable_aurc": 8,
+  "folds_total": 11,
+  "fragile_folds": [
+    "Australia",
+    "Sweden",
+    "United Kingdom"
+  ],
+  "operator_agreement": {
+    "min": 0.4190943516199149,
+    "max": 0.8657006697773784,
+    "mean": 0.6136322911100668
+  }
+}

@@ -538,5 +538,269 @@
       "a pre-registered minimum effect size that would count as headroom"
     ],
     "recommendation": "do not force StrandGuard and do not abandon the task; the reason for pessimism turned out to be measurement error rather than a property of the task"
+  },
+  "final_protocol": {
+    "date": "2026-11-03",
+    "status": "EXPLORATORY; no confirmatory protocol frozen; no readiness claimed",
+    "operator_uncertainty_correction": {
+      "previous": "|r_mask - r_sub|/2 used as a standard deviation in reliance +/- k*SD",
+      "defect": "that is the half-range of two values (sample SD of two values is |a-b|/sqrt(2)), and two hand-chosen operators are not a random sample, so no sampling distribution exists and the interval had no coverage interpretation",
+      "replacement": "explicit operator consensus; disagreement is NOT EVALUABLE",
+      "three_things_kept_distinct": {
+        "operator_consensus": "a robustness statement about the choice of intervention",
+        "confidence_interval": "a coverage statement about a sampling distribution - NOT AVAILABLE here",
+        "ground_truth": "what the model actually relies on - unobservable; the oracle is a definition"
+      }
+    },
+    "estimand": {
+      "formula": "reliance_F(m,x,p) = E_{x' ~ F(x,p)} |m(x) - m(x')|",
+      "operator_is_part_of_the_estimand": true,
+      "n_token_frequency": 6.0320857034463334e-05,
+      "ood_check": {
+        "mean_abs_shift_mask_N": 0.004992959059480343,
+        "mean_abs_shift_substitute": 0.0027919090230906344,
+        "ratio": 1.7883673924135084
+      },
+      "operator_rank_agreement": {
+        "min": 0.4190943516199149,
+        "max": 0.8657006697773784,
+        "mean": 0.6136322911100668
+      },
+      "conclusion": "masking with N inflates apparent reliance by 1.79x relative to substituting a real base, and N is effectively absent from training (6.03e-05), so an out-of-distribution component cannot be excluded. The two operators agree only moderately (mean rho 0.614) and are different estimands."
+    },
+    "label_denominators_by_fold": [
+      {
+        "country": "Australia",
+        "operator_rank_agreement": 0.5087444843478921,
+        "fraction_evaluable": 0.9863782051282052,
+        "n_positive": 5942,
+        "n_negative": 213,
+        "n_not_evaluable": 85,
+        "isolates_evaluable": 2
+      },
+      {
+        "country": "Brazil",
+        "operator_rank_agreement": 0.6935503222033711,
+        "fraction_evaluable": 0.730859375,
+        "n_positive": 5118,
+        "n_negative": 4237,
+        "n_not_evaluable": 3445,
+        "isolates_evaluable": 65
+      },
+      {
+        "country": "Canada",
+        "operator_rank_agreement": 0.5202205595850101,
+        "fraction_evaluable": 0.9909375,
+        "n_positive": 426,
+        "n_negative": 12258,
+        "n_not_evaluable": 116,
+        "isolates_evaluable": 79
+      },
+      {
+        "country": "Germany",
+        "operator_rank_agreement": 0.8657006697773784,
+        "fraction_evaluable": 0.879453125,
+        "n_positive": 981,
+        "n_negative": 10276,
+        "n_not_evaluable": 1543,
+        "isolates_evaluable": 33
+      },
+      {
+        "country": "Peru",
+        "operator_rank_agreement": 0.7637273883684685,
+        "fraction_evaluable": 0.83828125,
+        "n_positive": 1456,
+        "n_negative": 9274,
+        "n_not_evaluable": 2070,
+        "isolates_evaluable": 53
+      },
+      {
+        "country": "South Africa",
+        "operator_rank_agreement": 0.5964592165330305,
+        "fraction_evaluable": 0.760546875,
+        "n_positive": 2104,
+        "n_negative": 7631,
+        "n_not_evaluable": 3065,
+        "isolates_evaluable": 79
+      },
+      {
+        "country": "Spain",
+        "operator_rank_agreement": 0.4190943516199149,
+        "fraction_evaluable": 0.662734375,
+        "n_positive": 2048,
+        "n_negative": 6435,
+        "n_not_evaluable": 4317,
+        "isolates_evaluable": 79
+      },
+      {
+        "country": "Sweden",
+        "operator_rank_agreement": 0.5541313834080132,
+        "fraction_evaluable": 0.993515625,
+        "n_positive": 12616,
+        "n_negative": 101,
+        "n_not_evaluable": 83,
+        "isolates_evaluable": 1
+      },
+      {
+        "country": "Switzerland",
+        "operator_rank_agreement": 0.7406796883338451,
+        "fraction_evaluable": 0.79046875,
+        "n_positive": 1934,
+        "n_negative": 8184,
+        "n_not_evaluable": 2682,
+        "isolates_evaluable": 79
+      },
+      {
+        "country": "United Kingdom",
+        "operator_rank_agreement": 0.449067130371122,
+        "fraction_evaluable": 0.9765625,
+        "n_positive": 12186,
+        "n_negative": 314,
+        "n_not_evaluable": 300,
+        "isolates_evaluable": 0
+      },
+      {
+        "country": "United States",
+        "operator_rank_agreement": 0.6385800076626893,
+        "fraction_evaluable": 0.734140625,
+        "n_positive": 3176,
+        "n_negative": 6221,
+        "n_not_evaluable": 3403,
+        "isolates_evaluable": 75
+      }
+    ],
+    "protocol_fragility": {
+      "folds_unusable": [
+        "Australia",
+        "Sweden",
+        "United Kingdom"
+      ],
+      "n_unusable": 3,
+      "n_total": 11,
+      "cause": "tau fitted on a calibration country does not transfer; in those folds nearly every position takes the same label so no isolate has both classes"
+    },
+    "positive_control": {
+      "expected_order": [
+        "very_strong",
+        "strong",
+        "medium",
+        "weak",
+        "random",
+        "anti"
+      ],
+      "observed_errors": [
+        -0.3883769381500621,
+        -0.21834944878401896,
+        -0.11745792921997704,
+        -0.06572349261289426,
+        -0.0031204962844189037,
+        0.05121323804983344
+      ],
+      "inversions": 0,
+      "pairs": 15,
+      "concordance": 1.0,
+      "monotone": true
+    },
+    "real_methods_on_ladder": {
+      "input_x_gradient": -0.43942290405684353,
+      "saliency": -0.31080540774345283
+    },
+    "paired_statistics": {
+      "confidence_minus_random": {
+        "mean": -0.05675194658426978,
+        "ci": [
+          -0.10436255018842427,
+          -0.009141342980115298
+        ],
+        "folds_favouring": 6,
+        "n": 8,
+        "excludes_zero": true
+      },
+      "occlusion_minus_random": {
+        "mean": -0.057844051595301545,
+        "ci": [
+          -0.10450190415429873,
+          -0.011186199036304356
+        ],
+        "folds_favouring": 7,
+        "n": 8,
+        "excludes_zero": true
+      },
+      "occlusion_minus_confidence": {
+        "mean": -0.0010921050110317618,
+        "ci": [
+          -0.003941282139881092,
+          0.0017570721178175683
+        ],
+        "folds_favouring": 2,
+        "n": 8,
+        "excludes_zero": false
+      }
+    },
+    "confirmatory_data_audit": {
+      "never_used_isolates": 20418,
+      "pooled_no_country_structure": 18265,
+      "genuine_site_leftovers": 2153,
+      "only_genuinely_unused_country": {
+        "site": "35",
+        "country": "Ireland",
+        "n": 201,
+        "clusters": 1
+      },
+      "verdict": "no adequate confirmatory dataset exists within reach: one unused country gives one cluster, the pooled ENA isolates have no country structure, and no external cohort is retrievable (Steps 9A, 10C)"
+    },
+    "gates": {
+      "G1_benchmark_validity": {
+        "requirement": "positive control monotone",
+        "status": "PASS",
+        "evidence": "concordance 1.00, zero inversions in 15 pairs"
+      },
+      "G2_benchmark_stability": {
+        "requirement": ">=8 of 11 folds usable",
+        "status": "PASS (fragile)",
+        "evidence": "8 of 11"
+      },
+      "G3_signal_exists": {
+        "requirement": "some score beats random by >=0.05 AURC",
+        "status": "PASS",
+        "evidence": {
+          "mean": -0.05675194658426978,
+          "ci": [
+            -0.10436255018842427,
+            -0.009141342980115298
+          ],
+          "folds_favouring": 6,
+          "n": 8,
+          "excludes_zero": true
+        }
+      },
+      "G4_headroom_above_free_baseline": {
+        "requirement": "a method beats prediction confidence by >=0.05 AURC in >=8/11 folds",
+        "status": "FAIL",
+        "evidence": {
+          "mean": -0.0010921050110317618,
+          "ci": [
+            -0.003941282139881092,
+            0.0017570721178175683
+          ],
+          "folds_favouring": 2,
+          "n": 8,
+          "excludes_zero": false
+        },
+        "shortfall_factor": 45.8
+      },
+      "G5_confirmatory_data": {
+        "requirement": "an independent clustered dataset exists",
+        "status": "FAIL",
+        "evidence": "Ireland only, 201 isolates, one cluster"
+      }
+    },
+    "decision": {
+      "strandguard": "NO-GO",
+      "basis": "G4 fails by a factor of ~45 and G5 fails independently",
+      "character_of_this_negative": "SUBSTANTIVE, not a measurement failure. The benchmark is valid (positive control passes) and discriminating, and under it the headroom above a free scalar is approximately zero.",
+      "feasibility_is_not_novelty": "the same experiment that validates the benchmark shows the signal it measures is already captured by |p-0.5|",
+      "what_survives": "the reverse-complement collapse and the provenance audits, plus a new negative result with a working positive control: on a near-saturated single-locus genomic task, intervention-based explanation-reliability scoring does not improve on prediction confidence"
+    }
   }
 }

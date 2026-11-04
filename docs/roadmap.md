@@ -988,3 +988,71 @@ more than three evaluation clusters, fresh data, and a pre-registered minimum
 effect size. Do not force StrandGuard and do not switch biological task - the
 pessimism came from measurement error, not from rifampicin resistance.
 
+## Step 10D final protocol (Complete) — NO-GO for StrandGuard, on substantive grounds
+
+Protocol design plus one country-cross-fitted development experiment.
+StrandGuard is not implemented, the sealed Step 10B test partition was not
+read, and **no confirmatory protocol is frozen**.
+→ [report](../reports/step_10d_protocol.md)
+
+**Operator-only "uncertainty" was not an uncertainty.** `|r_mask - r_sub|/2`
+was used as a standard deviation; it is the **half-range** of two values (the
+sample SD of two values is `|a-b|/sqrt(2)`), and two hand-chosen operators are
+not a random sample, so the interval had no coverage meaning. Replaced by an
+explicit **consensus rule** - unanimous agreement across operators, otherwise
+NOT EVALUABLE - with operator consensus, confidence intervals and ground truth
+now named as three different things.
+
+**The operator defines the estimand.** `reliance_F` is a different quantity for
+each intervention family, so disagreement is not error to average away. And
+masking with N is suspect: the N token occurs at frequency **6.03e-05** in the
+sequence matrix, yet masking shifts predictions **1.79x** more than
+substituting a real base. The two operators agree only moderately across folds
+(rho **+0.419 to +0.866**, mean **+0.614**).
+
+**Labels transfer badly between countries.** Leave-one-country-out over all 11
+development countries with tau fitted on a calibration country: **3 of 11 folds
+(Australia, Sweden, United Kingdom) yield fewer than 10 evaluable isolates**,
+because tau lands almost entirely above or below the held-out country's
+reliance distribution and no isolate retains both classes.
+
+**The benchmark is valid.** The synthetic quality ladder is recovered
+**monotonically with concordance 1.00** (very_strong -0.388 through anti
++0.051), and real attributions land at the informative end (input x gradient
+**-0.4394**, saliency -0.3108). A null result under this benchmark is therefore
+interpretable rather than vacuous.
+
+**And a free baseline already takes the signal.** Paired across the 8 usable
+folds:
+
+| comparison | mean dAURC | 95% CI | folds | vs 0.05 gate |
+|---|---|---|---|---|
+| confidence - random | **-0.0568** | [-0.1044, -0.0091] | 6/8 | meets |
+| occlusion_on_S - random | -0.0578 | [-0.1045, -0.0112] | 7/8 | meets |
+| **occlusion_on_S - confidence** | **-0.0011** | [-0.0039, +0.0018] | **2/8** | **45x below** |
+
+**Gates:** G1 validity PASS, G2 stability PASS (fragile, 8/11), G3 signal
+exists PASS, **G4 headroom above a free baseline FAIL** (by a factor of 45.8),
+**G5 confirmatory data FAIL**.
+
+**Confirmatory data does not exist within reach.** Of 20,418 Release 3 isolates
+never used by Step 10B, 18,265 are pooled ENA/site.00 with no country
+structure and 1,952 are leftovers at already-used sites. **Ireland (site 35,
+201 isolates) is the only genuinely unused country - one cluster**, which
+cannot support a cluster-aware confirmatory test.
+
+**Decision: NO-GO for StrandGuard**, and this negative is **substantive rather
+than a measurement failure**. The three previous negatives were artifacts - a
+BatchNorm-contaminated noise floor, a degenerate label rule, a statistic that
+did not measure the target. This time the benchmark works, passes its own
+positive control, and shows that the signal it measures is already captured by
+`|p - 0.5|`. **Benchmark feasibility is not evidence of methodological
+novelty.**
+
+What survives is the paper: the reverse-complement collapse (forward AUROC
+0.9845, reverse 0.4834, restored to 0.9853 by augmentation), the marginal-aware
+analysis, the provenance audits, and now a clean negative result with a working
+positive control - on a near-saturated single-locus genomic task,
+intervention-based explanation-reliability scoring does not improve on
+prediction confidence.
+

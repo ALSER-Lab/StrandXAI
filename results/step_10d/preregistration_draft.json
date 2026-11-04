@@ -1,0 +1,98 @@
+{
+  "document": "Step 10D pre-registration (DRAFT - not yet frozen)",
+  "status": "DRAFT. Nothing here is frozen until the gates in section 'activation' are met.",
+  "date": "2026-11-03",
+  "estimand": {
+    "definition": "reliance_F(m,x,p) = E_{x' ~ F(x,p)} |m(x) - m(x')|",
+    "critical_note": "the intervention family F is PART OF THE ESTIMAND, not noise around a single quantity. Masking with N and substituting a real base answer different questions, so operator disagreement is not measurement error.",
+    "what_it_is": "a property of one trained model: does this model's output change when this position is intervened on",
+    "what_it_is_not": [
+      "biological causality",
+      "evidence that a position is a resistance determinant",
+      "a property of the model class or of the task"
+    ]
+  },
+  "operator_consensus_vs_uncertainty": {
+    "previous_error": "|r_mask - r_sub| / 2 was used as a standard deviation in reliance +/- k*SD. It is the HALF-RANGE of two values (the sample SD of two values is |a-b|/sqrt(2)), and two hand-chosen operators are not a random sample, so no sampling distribution exists and the interval had no coverage interpretation.",
+    "replacement": "an explicit consensus rule: confidently positive when every operator agrees reliance > tau, confidently negative when every operator agrees reliance < tau, otherwise NOT EVALUABLE",
+    "interpretation": "a robustness statement about operator choice; NOT a confidence interval and NOT ground truth"
+  },
+  "primary_outcome": {
+    "quantity": "AURC of a reliability score against per-isolate explanation error",
+    "error_definition": "error = -(AP - E[AP under random ranking for that isolate's label vector])",
+    "why_baseline_corrected": "AP rises with the positive rate and carries a positive finite-sample bias under random ranking; subtracting the prevalence is insufficient",
+    "aggregation": "one AURC per held-out country fold; folds are the unit of analysis"
+  },
+  "minimum_meaningful_improvement": {
+    "delta_aurc": 0.05,
+    "justification": "the largest effect observed in any exploratory run was 0.081 AURC and every interval contained zero. A threshold below 0.05 could not be distinguished from the exploratory noise already observed.",
+    "additional_requirement": "the improvement must hold in at least 8 of 11 country folds"
+  },
+  "baselines": [
+    {
+      "name": "random ranking at matched coverage",
+      "role": "floor"
+    },
+    {
+      "name": "prediction confidence |p-0.5|",
+      "role": "free baseline a practitioner already has"
+    },
+    {
+      "name": "occlusion on scoring positions S",
+      "role": "hardest baseline; same measurement type as the oracle, disjoint positions"
+    },
+    {
+      "name": "attribution entropy",
+      "role": "needs no interventions"
+    },
+    {
+      "name": "reverse-complement disagreement",
+      "role": "TB only; invalid on promoters"
+    }
+  ],
+  "score_directions": {
+    "rule": "chosen on the calibration country of each fold and frozen before the held-out country is scored",
+    "forbidden": "choosing direction from the evaluation error labels"
+  },
+  "explanation_methods": [
+    "input x gradient",
+    "saliency",
+    "a synthetic quality ladder with known ordering (very_strong, strong, medium, weak, random, anti) used as a positive control"
+  ],
+  "statistical_tests": {
+    "primary": "paired difference in AURC across country folds, with a cluster bootstrap over folds",
+    "reported": "point estimate, 95% interval, number of folds favouring the method",
+    "forbidden": [
+      "overlapping marginal confidence intervals as a test",
+      "pooling isolates across folds as if independent"
+    ]
+  },
+  "denominators_always_reported": [
+    "confidently positive positions",
+    "confidently negative positions",
+    "NOT EVALUABLE positions",
+    "isolates excluded for having no positive or no negative label"
+  ],
+  "positive_control_gate": "the metric must order the synthetic quality ladder monotonically; if it cannot order explanations of known quality, no result about real explanations is interpretable",
+  "activation": {
+    "frozen_when": [
+      "the positive-control gate passes on development data",
+      "an adequate confirmatory dataset is identified",
+      "the protocol parameters below are written and committed before any confirmatory evaluation"
+    ],
+    "parameters_to_freeze": [
+      "intervention operators",
+      "tau quantile",
+      "consensus margin",
+      "explanation method",
+      "baseline set",
+      "minimum effect size",
+      "fold structure"
+    ]
+  },
+  "prohibitions": [
+    "the Step 10B sealed test partition is spent and may not be reused",
+    "no exploratory dataset from Steps 10D-A/C may serve as confirmatory data",
+    "benchmark feasibility is NOT evidence of methodological novelty"
+  ]
+}
