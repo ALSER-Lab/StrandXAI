@@ -1,0 +1,167 @@
+{
+  "step": "11",
+  "kind": "technical novelty assessment + falsifiable experiment proposal",
+  "model_implemented": false,
+  "step10b_sealed_test_touched": false,
+  "gpu_used": false,
+  "jobs_submitted": 0,
+
+  "dataset": {
+    "name": "GB1",
+    "source": "Wu, Dai, Olson, Fraser, eLife 2016",
+    "pmcid": "PMC4985287",
+    "open_access": true,
+    "retrieval": "Europe PMC supplementaryFiles endpoint; elife-16965-supp1.xlsx",
+    "sites": 4,
+    "wild_type": "VDGV",
+    "n_variants_observed": 149361,
+    "n_variants_complete_space": 160000,
+    "coverage": 0.9335,
+    "hamming_composition": {"0": 1, "1": 76, "2": 2091, "3": 26019, "4": 121174},
+    "hamming_possible": {"0": 1, "1": 76, "2": 2166, "3": 27436, "4": 130321},
+    "missing_cells_imputation": "mean-imputed, 10639 cells (6.6%), identical in all paired arms"
+  },
+
+  "anova_variance_by_order": {"1": 0.1856, "2": 0.4293, "3": 0.3084, "4": 0.0767},
+
+  "identifiability_ceiling": {
+    "formula": "r_max <= sqrt(variance fraction representable by the model class)",
+    "order_le_1_predicted": 0.431,
+    "order_le_1_observed_at_n20000": 0.432,
+    "order_le_2_predicted": 0.784,
+    "order_le_2_observed_at_n20000": 0.738,
+    "caveat": "the order<=1 agreement is theory working as designed, not an independent discovery"
+  },
+
+  "design_beats_budget": {
+    "singles_only_n66": {"order_le_1": 0.176, "order_le_2": 0.203},
+    "singles_plus_all_doubles_n1876": {"order_le_1": 0.275, "order_le_2": 0.331},
+    "random_whole_landscape_n2167": {"order_le_1": 0.403, "order_le_2": 0.451},
+    "interpretation": "at matched budget ~2000, uniform design beats low-order design 0.451 vs 0.331"
+  },
+
+  "detection_floor": {
+    "frac_exact_zero": 0.197,
+    "frac_dead_lt_0.01": 0.769,
+    "frac_dead_at_depth_ge_3000": 0.654,
+    "zero_rate_by_depth": {"10-25": 0.744, "25-50": 0.596, "50-100": 0.415,
+                           "100-300": 0.164, "300-1000": 0.019, "ge1000": 0.000},
+    "min_nonzero_fitness_by_depth": {"10-25": 0.0114, "ge1000": 0.000144},
+    "conclusion": "exact zeros are a depth-dependent left-censoring floor; the broad dead mass is genuine biology"
+  },
+
+  "hypothesis_censoring_inflates_high_order_epistasis": {
+    "verdict": "FALSIFIED",
+    "design": "paired semi-synthetic, Poisson detection dropout only, calibrated to observed 19.7% zero rate",
+    "observed_order_ge3_energy": 0.3851,
+    "sweep": {
+      "alpha_4.0": {"censored": 0.184, "order_ge3": 0.3851, "delta": -0.0000},
+      "alpha_1.0": {"censored": 0.197, "order_ge3": 0.3851, "delta": -0.0000},
+      "alpha_0.25": {"censored": 0.299, "order_ge3": 0.3849, "delta": -0.0001},
+      "alpha_0.1": {"censored": 0.422, "order_ge3": 0.3850, "delta": -0.0001}
+    },
+    "reason": "censoring maps already-near-zero values to exactly zero and barely perturbs the spectrum"
+  },
+
+  "hypothesis_design_identifiability_predicts_error": {
+    "verdict": "REJECTED",
+    "setup": "order<=2 ridge trained on singles+doubles (n=1518), tested on triples+quads under design shift",
+    "conformal_coverage_in_design": 0.900,
+    "conformal_coverage_shifted": 0.843,
+    "spearman_vs_abs_error": {
+      "leverage_all": -0.2398,
+      "prediction_all": 0.9383,
+      "leverage_alive_only": -0.1689,
+      "prediction_alive_only": 0.7186
+    },
+    "partial_spearman_leverage_given_prediction": {"all": -0.0185, "alive": -0.0243},
+    "coverage_by_leverage_quartile": {"q1_lowest": 0.682, "q2": 0.869, "q3": 0.888, "q4_highest": 0.926},
+    "conclusion": "design leverage ranks errors backwards and adds nothing over the free model-internal baseline"
+  },
+
+  "sparsity_vs_low_rank": {
+    "frac_coefficients_for_90pct_energy": {"1": 0.562, "2": 0.315, "3": 0.193, "4": 0.109},
+    "order2_rank_at_90pct_of_19": [2, 2, 1, 2, 2, 3],
+    "order2_top_singular_value_share": [0.848, 0.685, 0.941, 0.819, 0.891, 0.653],
+    "order3_rank_at_90pct_of_20": [5, 4, 4, 3],
+    "order3_top_singular_value_share": [0.584, 0.685, 0.603, 0.689],
+    "parameter_ratio_sparse_over_lowrank": {"order2": 1.4, "order3": 5.5, "order4": 44},
+    "conclusion": "components are dense in the coefficient basis but strongly low-rank as tensors"
+  },
+
+  "hypothesis_lowrank_is_merely_global_epistasis": {
+    "verdict": "NOT SUPPORTED - the low-rank structure survives",
+    "global_epistasis_variance_explained": 0.4201,
+    "additive_only_variance_explained": 0.1856,
+    "residual_variance_remaining": 0.5799,
+    "residual_variance_by_order": {"1": 0.0464, "2": 0.3816, "3": 0.4253, "4": 0.1467},
+    "mean_order2_rank_before": 2.0, "mean_order2_rank_after": 2.7, "order2_max_rank": 19,
+    "mean_order3_rank_before": 4.0, "mean_order3_rank_after": 4.5, "order3_max_rank": 20,
+    "caveats": [
+      "latent trait taken as the order-1 ANOVA component rather than fitted jointly with g",
+      "isotonic fit is in-sample",
+      "a joint global-epistasis fit absorbing this residual structure would falsify the direction"
+    ]
+  },
+
+  "prior_art_verified": [
+    {"ref": "Brookes, Aghazadeh, Listgarten, PNAS 2022, sparsity of fitness functions", "pmid": "34937698"},
+    {"ref": "Aghazadeh et al., Epistatic Net, Nature Communications 2021"},
+    {"ref": "arXiv:2210.02604 Spectral Regularization Allows Data-frugal Learning over Combinatorial Spaces"},
+    {"ref": "arXiv:2401.00743 Walsh coefficients and circuits for several alleles"},
+    {"ref": "arXiv:2501.12365 sparse q-ary Fourier transform (2025)"},
+    {"ref": "PLOS Comput Biol 2024 multiallelic WHT extension", "pmcid": "PMC11161127"},
+    {"ref": "Poelwijk, Socolich, Ranganathan, Nat Commun 2019 10:4213, complete 2^13 landscape", "pmcid": "PMC6746860", "data_link_confirmed": false}
+  ],
+
+  "references_requested_but_NOT_VERIFIED": [
+    {"as_described": "July 2026 evolutionary Walsh-Hadamard transform (eWHT) preprint", "status": "not found in standard or extended search"},
+    {"as_described": "2025 Nature Communications Walsh coefficients work", "status": "not found; nearest is Epistatic Net, Nat Commun 2021"}
+  ],
+
+  "replication_poelwijk_2019": {
+    "source": "Poelwijk, Socolich, Ranganathan, Nat Commun 2019 10:4213",
+    "pmcid": "PMC6746860",
+    "retrieval": "Europe PMC supplementaryFiles; 41467_2019_12130_MOESM7_ESM.xlsx",
+    "data_confirmed_in_hand": true,
+    "n_variants": 8192,
+    "complete": true,
+    "sites": 13,
+    "alphabet_size": 2,
+    "walsh_variance_by_order": {"1": 0.1374, "2": 0.7360, "3": 0.0639, "4": 0.0361,
+                                 "5": 0.0126, "6": 0.0060},
+    "variance_order_ge3": 0.1266,
+    "coefficients_for_90pct_energy": 17,
+    "total_coefficients": 8191,
+    "sparsity_fraction": 0.0021,
+    "verdict": "CONTRADICTS the premise of the low-rank direction: at L=13 the landscape is pairwise-dominated and the spectrum is extremely sparse",
+    "attribution_caveat": "GB1 and Poelwijk differ in BOTH L (4 vs 13) AND alphabet q (20 vs 2); the difference cannot be cleanly attributed",
+    "structural_limitation": "with q=2 each interaction component is a scalar, so Poelwijk CANNOT test the low-rank claim at all"
+  },
+
+  "recommendation": {
+    "pursue_now": "nothing - run one go/no-go measurement first",
+    "go_no_go_test": {
+      "dataset": "Olson et al. 2014, Curr Biol - all GB1 single and double mutants across 55 positions",
+      "availability_verified": false,
+      "measurement": "rank-at-90%-energy of the 20x20 order-2 ANOVA component for each of 1485 position pairs",
+      "go_criterion": "median rank <= 3 of 19, matching all 6 pairs measured in Wu 2016",
+      "no_go_consequence": "GB1 structure was an L=4 artifact; drop the direction",
+      "cost": "minutes of login-node CPU, no GPU, no job submission"
+    },
+    "do_not_pursue": ["spectral / sparse-Walsh (occupied prior art)",
+                      "identifiability-aware / partial identification (measured failure)"],
+    "if_go_primary_endpoint": "paired held-out Spearman difference, arm6 (global epistasis + low-rank residual) vs arm5 (joint global epistasis)",
+    "if_go_gate": "95% bootstrap CI of the paired difference excludes zero at >=3 of 6 budgets on BOTH held-out axes",
+    "if_go_cost": "one devel job, 30 min, 0.1x; CPU only",
+    "largest_threat": "GB1 has only 4 variable sites, so order>=3 nearly spans the sequence; the 13-site replication showed a sparse pairwise-dominated spectrum",
+    "fallback_if_no_go": "publish the negative results plus the methodological finding below"
+  },
+
+  "methodological_finding": {
+    "statement": "In two independent domains the elaborate proposed mechanism lost to a free model-internal baseline.",
+    "step10d": "occlusion - confidence = -0.0011, 45x below the pre-registered 0.05 gate",
+    "step11": "partial rho(design leverage, error | prediction) = -0.018",
+    "protocol_rule": "every proposed mechanism must be pre-registered against the cheapest model-internal scalar"
+  }
+}
