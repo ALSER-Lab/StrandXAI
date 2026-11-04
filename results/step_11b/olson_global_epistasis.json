@@ -1,0 +1,13 @@
+{
+  "n_parameters": 1045,
+  "n_obs": 536962,
+  "joint_global_epistasis_variance_explained": 0.9366266704463079,
+  "additive_only_variance_explained": -0.32474676206322317,
+  "residual_n_pairs": 1485,
+  "residual_r90_median": 7.0,
+  "residual_r90_q25": 6.0,
+  "residual_r90_q75": 8.0,
+  "residual_r95_median": 9.0,
+  "residual_r99_median": 13.0,
+  "residual_frac_r90_le3": 0.006060606060606061
+}

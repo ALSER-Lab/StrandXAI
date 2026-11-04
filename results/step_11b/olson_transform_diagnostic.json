@@ -1,0 +1,23 @@
+{
+  "raw fitness (Step 11 transform)": {
+    "n_pairs": 1485,
+    "r90_median": 3.0,
+    "r90_q25": 1.0,
+    "r90_q75": 6.0,
+    "r90_frac_le3": 0.560942760942761,
+    "r95_median": 5.0,
+    "r99_median": 8.0,
+    "eff_rank_median": 1.6849707967261813
+  },
+  "log2 fitness (Step 11b transform)": {
+    "n_pairs": 1485,
+    "r90_median": 7.0,
+    "r90_q25": 6.0,
+    "r90_q75": 8.0,
+    "r90_frac_le3": 0.022895622895622896,
+    "r95_median": 9.0,
+    "r99_median": 13.0,
+    "eff_rank_median": 3.8882318343085567
+  },
+  "fraction_raw_fitness_below_0.01": 0.2679208934513465
+}

@@ -1,0 +1,148 @@
+{
+  "step": "11b",
+  "question": "Does the low-rank premise hold on Olson 2014 (GB1, all singles and doubles across 55 positions)?",
+  "verdict": "NO-GO",
+  "gate": {
+    "pre_registered": "median rank@90% <= 3 of 19 across the 1485 position pairs",
+    "preserved_unchanged": true,
+    "measured_median": 7.0,
+    "bootstrap_ci95_of_median": [7.0, 7.0],
+    "fraction_of_pairs_passing": 0.023,
+    "passed": false
+  },
+
+  "dataset": {
+    "source": "Olson, Wu, Sun 2014, Current Biology",
+    "retrieval": "MAVE-NN public repo raw workbook mavenn/examples/datasets/raw/gb1_raw.xlsx (24,067,138 bytes)",
+    "note_on_pmc": "PMC supplementary sits behind a bot check and PMC4254498 is not open access via Europe PMC; no browser spoofing was attempted",
+    "positions": 55,
+    "position_range": [2, 56],
+    "substitutions_per_position": 19,
+    "singles": 1045,
+    "pairs": 1485,
+    "doubles_measured": 535917,
+    "doubles_possible": 536085,
+    "doubles_coverage": 1.0,
+    "doubles_missing": 168,
+    "wt_sequence": "QYKLILNGKTLKGETTTEAVDAATAEKVFKQYANDNGVDGEWTYDDATKTFTVTE",
+    "wt_input_count": 1759616,
+    "wt_selection_count": 3041819,
+    "single_fitness_crosscheck_corr": 1.0,
+    "cross_validation": "positions 39/40/41/54 read V,D,G,V matching the Wu 2016 wild type VDGV"
+  },
+
+  "estimand": {
+    "what_this_is": "WT-background pairwise epistasis",
+    "what_this_is_not": "the order-2 component of a full 55-site ANOVA decomposition",
+    "reason": "Olson measures only singles and doubles on the wild-type background, so a pair's table averages over the paired substitution, not over the other 53 sites",
+    "double_centering_identity_max_abs_diff": 1.11e-15,
+    "max_attainable_rank": 19
+  },
+
+  "primary_result": {
+    "transform": "log2 fitness, pseudocount 1 on selection count",
+    "pairs": 1485,
+    "r90_median": 7.0, "r90_mean": 6.67, "r90_iqr": [6, 8], "r90_min": 1, "r90_max": 10,
+    "r95_median": 9.0, "r99_median": 13.0,
+    "effective_rank_median": 3.89,
+    "shuffled_control_r90_median": 9.7,
+    "interpretation": "observed below shuffled control, so real coherent structure exists, but 7 of 19 is not low rank"
+  },
+
+  "sensitivity": {
+    "pseudocount_0.5": {"r90_median": 7.0, "frac_le3": 0.032},
+    "pseudocount_1": {"r90_median": 7.0, "frac_le3": 0.023},
+    "pseudocount_2": {"r90_median": 7.0, "frac_le3": 0.028},
+    "min_input_10": {"r90_median": 7.0, "frac_le3": 0.024},
+    "min_input_50": {"r90_median": 7.0, "frac_le3": 0.038},
+    "min_input_100": {"r90_median": 7.0, "frac_le3": 0.077},
+    "selection_count_gt0_only": {"r90_median": 7.0, "frac_le3": 0.022},
+    "conclusion": "median 7.0 under every variant"
+  },
+
+  "informative_pairs": {
+    "criterion": "interaction energy > 2x expected Poisson noise energy",
+    "n": 559, "of": 1485, "fraction": 0.376,
+    "r90_median_among_informative": 6.0
+  },
+
+  "measurement_quality": {
+    "r90_median_by_input_count_quartile": [7.0, 7.0, 7.0, 7.0],
+    "quartile_input_ranges": [[18, 170], [170, 284], [284, 464], [464, 3590]],
+    "conclusion": "flat across a 200-fold range of read depth"
+  },
+
+  "joint_global_epistasis": {
+    "model": "y = g(phi), phi = sum of additive substitution effects, g monotone, fitted jointly",
+    "n_parameters": 1045, "n_obs": 536962,
+    "variance_explained": 0.9366,
+    "additive_baseline_variance_explained": 0.8643,
+    "residual_r90_median": 7.0,
+    "residual_frac_le3": 0.006,
+    "conclusion": "low-rank structure does not emerge after removing global epistasis",
+    "correction": "an earlier run printed additive variance explained as -0.3247; that was computed from the uncalibrated latent trait and is invalid. The correct least-squares additive baseline is 0.8643."
+  },
+
+  "heldout_prediction_log2": {
+    "design": "300 pairs x 5 repeats, 20% of observed cells masked",
+    "additive_mean_r2": 0.8492,
+    "fullrank_ridge_mean_r2": 0.8492,
+    "note": "fullrank_ridge coincides with additive on held-out cells by construction",
+    "paired_gain_over_additive": {
+      "rank-1": {"delta_r2": -0.0240, "ci95": [-0.0318, -0.0168]},
+      "rank-2": {"delta_r2": -0.0534, "ci95": [-0.0618, -0.0458]},
+      "rank-3": {"delta_r2": -0.0837, "ci95": [-0.0918, -0.0755]},
+      "rank-5": {"delta_r2": -0.1101, "ci95": [-0.1187, -0.1019]},
+      "rank-8": {"delta_r2": -0.0937, "ci95": [-0.1014, -0.0865]}
+    },
+    "conclusion": "low rank hurts at every rank; all CIs exclude zero on the negative side"
+  },
+
+  "why_step11_differed": {
+    "hotspot_hypothesis": {
+      "claim": "Wu 2016 positions 39/40/41/54 were an unrepresentative epistatic hotspot",
+      "verdict": "REFUTED",
+      "their_ranks": [6, 6, 7, 7, 7, 6],
+      "percentiles_within_all_pairs": [0.237, 0.237, 0.435, 0.435, 0.435, 0.237],
+      "all_pairs_median": 7.0
+    },
+    "transform_artifact": {
+      "verdict": "CONFIRMED - this is the cause",
+      "raw_fitness_r90_median": 3.0,
+      "raw_fitness_frac_le3": 0.561,
+      "raw_fitness_effective_rank": 1.68,
+      "log2_r90_median": 7.0,
+      "log2_frac_le3": 0.023,
+      "log2_effective_rank": 3.89,
+      "fraction_raw_fitness_below_0.01_in_olson": 0.268,
+      "mechanism": "a multiplicative table W_ij(a,b) = W_i(a)*W_j(b) is exactly rank 1 in raw space and exactly additive in log space; the dead mass amplifies this into a near-binary alive/dead outer product"
+    },
+    "heldout_prediction_raw": {
+      "additive_mean_r2": 0.5738,
+      "rank-1": {"mean_r2": 0.7150, "delta_r2": 0.1412, "ci95": [0.0787, 0.2086], "beats_additive": true},
+      "rank-2": {"mean_r2": 0.6158, "delta_r2": 0.0420, "ci95": [0.0099, 0.0770], "beats_additive": true},
+      "rank-3": {"mean_r2": 0.5810, "delta_r2": 0.0071, "ci95": [-0.0182, 0.0342], "beats_additive": false},
+      "interpretation": "rank-1 wins in raw space because additive-in-raw is the wrong model for a multiplicative quantity; the rank-1 term is recovering multiplicativity, which log-additive captures for free",
+      "caveat": "R2 on raw-fitness targets and on log-fitness targets are not strictly comparable; the argument rests on the structural identity, not on a cross-transform R2 comparison"
+    }
+  },
+
+  "limitations": [
+    "Olson contains only single and double mutants, so it CANNOT validate recovery of order >= 3 interactions or generalization to triple mutants",
+    "the estimand is WT-background pairwise epistasis, not a 55-site ANOVA order-2 component",
+    "a single protein domain under a single selection pressure (GB1/IgG binding)",
+    "passing the gate would not by itself have proved architectural novelty (instruction 8)"
+  ],
+
+  "consequences": {
+    "step11_section4_status": "overturned - the low-rank finding there was a raw-fitness transform artifact",
+    "step11_sections_still_standing": ["1 identifiability ceiling", "2 spectral/sparse as occupied prior art",
+                                        "3 identifiability direction rejected", "5a Poelwijk reversal"],
+    "directions_now_closed": ["spectral / sparse-Walsh", "identifiability-aware / partial identification",
+                               "low-rank interaction structure"],
+    "no_fourth_direction_proposed": "proposing one immediately after three failures, without a demonstrated limitation to derive it from, would repeat the error this exercise was designed to avoid"
+  },
+
+  "compute": {"gpu_jobs_submitted": 0, "slurm_jobs_submitted": 0, "cpu_only": true,
+              "threads_capped": 4, "ran_on": "login node, small CPU analyses"}
+}

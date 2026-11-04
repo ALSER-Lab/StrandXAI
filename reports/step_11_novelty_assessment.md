@@ -1,5 +1,28 @@
 # Step 11 — Technical novelty assessment and falsifiable experiment proposal
 
+> ## ⚠ SUPERSEDED IN PART — read `step_11b_olson_lowrank_test.md` first
+>
+> The go/no-go recommended in §6 was run on Olson 2014 (all GB1 singles and doubles across 55
+> positions, 1,485 pairs). **It failed, and in doing so it overturned this report's §4.**
+>
+> - The gate (median rank@90% ≤ 3 of 19) measured **7.0**; only 2.3% of pairs pass.
+> - **§4's low-rank finding was a transform artifact.** Step 11 analysed Wu 2016 on *raw*
+>   fitness. Re-running the identical pipeline on Olson gives median rank **3.0** on raw fitness
+>   and **7.0** on log2 fitness — same data, same pairs, only the transform differs. On a linear
+>   scale a landscape with a large dead mass is nearly a binary alive/dead outer product, which is
+>   approximately rank 1. That is thresholding, not exploitable low-dimensional structure.
+> - The "survives global epistasis" check in §4 is therefore also void: it was run in the same raw
+>   space. A *jointly* fitted global-epistasis model on Olson explains 0.937 of variance and leaves
+>   residual median rank still at 7.0.
+> - My proposed explanation for the discrepancy — that Wu's four positions were an epistatic
+>   hotspot — was tested and **refuted**: those 6 pairs rank [6,6,7,7,7,6] within Olson, at
+>   percentiles 0.24–0.44 of all 1,485. Entirely typical.
+>
+> **Everything else in this report stands**, including §1 (the identifiability ceiling), §2
+> (spectral/sparse as occupied prior art), §3 (the identifiability direction rejected on
+> measurement), and §5a (the Poelwijk reversal). The verdict is now NO-GO on all three directions.
+
+
 **Status:** investigation only. No model implemented, no StrandGuard code written, the Step 10B
 sealed test set was not touched. All computation ran on the login node at ≤4 threads on a
 160,000-cell tensor (seconds each); nothing here needed or used a GPU.

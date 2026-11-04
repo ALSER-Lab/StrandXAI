@@ -1,0 +1,182 @@
+{
+  "rank_distribution": {
+    "n_pairs": 1485,
+    "median": 7.0,
+    "q25": 6.0,
+    "q75": 8.0,
+    "min": 1.0,
+    "max": 10.0,
+    "bootstrap_median_ci95": [
+      7.0,
+      7.0
+    ],
+    "frac_le3": 0.022895622895622896,
+    "histogram": {
+      "1.0": 3,
+      "2.0": 10,
+      "3.0": 21,
+      "4.0": 102,
+      "5.0": 216,
+      "6.0": 294,
+      "7.0": 380,
+      "8.0": 267,
+      "9.0": 151,
+      "10.0": 41
+    }
+  },
+  "informative_pairs": {
+    "criterion": "interaction energy > 2x expected Poisson noise energy",
+    "n_informative": 559,
+    "fraction": 0.37643097643097645,
+    "median_rank_informative": 6.0
+  },
+  "rank_by_measurement_quality": {
+    "q1": {
+      "input_range": [
+        18.0,
+        169.5
+      ],
+      "median_rank": 7.0,
+      "n": 373
+    },
+    "q2": {
+      "input_range": [
+        169.5,
+        284.0
+      ],
+      "median_rank": 7.0,
+      "n": 373
+    },
+    "q3": {
+      "input_range": [
+        284.0,
+        464.0
+      ],
+      "median_rank": 7.0,
+      "n": 374
+    },
+    "q4": {
+      "input_range": [
+        464.0,
+        3590.0
+      ],
+      "median_rank": 7.0,
+      "n": 372
+    }
+  },
+  "wu2016_hotspot_diagnostic": {
+    "positions": [
+      39,
+      40,
+      41,
+      54
+    ],
+    "ranks": [
+      6,
+      6,
+      7,
+      7,
+      7,
+      6
+    ],
+    "median_rank": 6.5,
+    "percentiles_within_all_pairs": [
+      0.23703703703703705,
+      0.23703703703703705,
+      0.435016835016835,
+      0.435016835016835,
+      0.435016835016835,
+      0.23703703703703705
+    ],
+    "all_pairs_median": 7.0
+  },
+  "heldout_prediction": {
+    "models": {
+      "grandmean": {
+        "mean_r2": -0.017549084898210304,
+        "median_r2": -0.00735689774054582,
+        "n": 1500
+      },
+      "additive": {
+        "mean_r2": 0.8491558448169405,
+        "median_r2": 0.8978188319341137,
+        "n": 1500
+      },
+      "fullrank_ridge": {
+        "mean_r2": 0.8491558448169405,
+        "median_r2": 0.8978188319341137,
+        "n": 1500
+      },
+      "rank-1": {
+        "mean_r2": 0.8251922386085403,
+        "median_r2": 0.883480646343417,
+        "n": 1500
+      },
+      "rank-2": {
+        "mean_r2": 0.7957106629035119,
+        "median_r2": 0.8615368682078065,
+        "n": 1500
+      },
+      "rank-3": {
+        "mean_r2": 0.7654854028824088,
+        "median_r2": 0.8425073449687708,
+        "n": 1500
+      },
+      "rank-5": {
+        "mean_r2": 0.739066834106206,
+        "median_r2": 0.8257914271320799,
+        "n": 1500
+      },
+      "rank-8": {
+        "mean_r2": 0.7554461087659462,
+        "median_r2": 0.8495020105619748,
+        "n": 1500
+      }
+    },
+    "paired_gain_over_additive": {
+      "rank-1": {
+        "mean_delta_r2": -0.02396360620840012,
+        "ci95": [
+          -0.031834889352140176,
+          -0.016799689733130074
+        ],
+        "beats_additive": false
+      },
+      "rank-2": {
+        "mean_delta_r2": -0.05344518191342837,
+        "ci95": [
+          -0.06182790304140904,
+          -0.04584464616935459
+        ],
+        "beats_additive": false
+      },
+      "rank-3": {
+        "mean_delta_r2": -0.0836704419345316,
+        "ci95": [
+          -0.09182578829525585,
+          -0.07554731063061335
+        ],
+        "beats_additive": false
+      },
+      "rank-5": {
+        "mean_delta_r2": -0.1100890107107345,
+        "ci95": [
+          -0.11872311721477727,
+          -0.10193556672335853
+        ],
+        "beats_additive": false
+      },
+      "rank-8": {
+        "mean_delta_r2": -0.0937097360509943,
+        "ci95": [
+          -0.10143948447683315,
+          -0.08652012794490846
+        ],
+        "beats_additive": false
+      }
+    },
+    "n_pairs_sampled": 300,
+    "repeats": 5,
+    "note": "fullrank_ridge coincides with additive on held-out cells by construction"
+  }
+}
