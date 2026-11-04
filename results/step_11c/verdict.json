@@ -1,0 +1,138 @@
+{
+  "step": "11c",
+  "question": "Is there a measurable opportunity for a new learned, explanation-producing certificate for read mapping, beyond analytical baselines?",
+  "verdict": "NO-GO on the coverage claim; narrow conditional GO on cost only",
+  "neural_network_trained": false,
+  "gpu_jobs_submitted": 0,
+  "slurm_jobs_submitted": 0,
+  "cpu_only": true,
+
+  "deterministic_vs_probabilistic": {
+    "deterministic_certificate": "d2 - d1 > 2k; quantifies over ALL edits including indels; sound",
+    "probabilistic_risk": "posterior under a declared substitution error model; NOT a guarantee",
+    "phred_limitation": "Phred scores describe base-call substitutions only and cannot guarantee robustness against every possible edit",
+    "withdrawn_claim": "an earlier message said quality weighting would 'recover the 2k slack'; that was loose and is withdrawn. Quality weighting does not tighten a worst-case bound, it replaces the question with a distributional one."
+  },
+
+  "search_completeness": {
+    "method": "pigeonhole lossless filtration, D+1 disjoint seeds of length floor(L/(D+1))",
+    "read_len": 150, "max_dist_D": 12, "seed_q": 11,
+    "verified_against_brute_force": true,
+    "brute_force_scope": "every position, both strands, on a 120 kb slice",
+    "random_reads_checked": 120, "random_mismatches": 0,
+    "adversarial_reads_checked": 60, "adversarial_mismatches": 0,
+    "overflow_policy": "CandidateOverflow raised; never silently truncated",
+    "censoring": "distances above D reported as lower bounds, never as exact values"
+  },
+
+  "references": {
+    "ecoli": {"accession": "NC_000913.3", "bp": 4641652, "non_unique_fraction": 0.0250},
+    "chr21": {"assembly": "GRCh38", "bp": 46709983, "acgt_fraction": 0.858,
+              "non_unique_fraction": 0.2073}
+  },
+
+  "repeat_class_distribution": {
+    "ecoli": {"exact-repeat": 0.0140, "segdup-like": 0.0065, "near-repeat": 0.0045, "unique": 0.9750},
+    "chr21": {"exact-repeat": 0.0940, "segdup-like": 0.0607, "near-repeat": 0.0527, "unique": 0.7927}
+  },
+
+  "deterministic_certificate_coverage": {
+    "ecoli": {"k=1": 0.9810, "k=2": 0.9780, "k=3": 0.9775},
+    "chr21": {"k=1": 0.8573, "k=2": 0.8413, "k=3": 0.8280},
+    "chr21_by_stratum_k1": {"unique": 1.0, "near-repeat": 1.0, "segdup-like": 0.1978,
+                             "exact-repeat": 0.0}
+  },
+
+  "incorrect_certifications": {
+    "unsound_certifications_ecoli": 0,
+    "unsound_certifications_chr21": 0,
+    "audit_method": "exhaustive enumeration of all 1204 single-edit neighbours per read, 120 reads each",
+    "certified_but_wrong_origin_ecoli": 0,
+    "certified_but_wrong_origin_chr21": 0,
+    "total_certified_audited": 2548,
+    "mapping_accuracy_ecoli": 0.9910,
+    "mapping_accuracy_chr21": 0.9367
+  },
+
+  "measurement_correction": {
+    "bug": "stability was tested with argmin, which breaks ties by index; exact repeats (d1 == d2) were therefore scored as perfectly stable",
+    "impact": "inflated chr21 headroom to 0.0740; 108 of 111 apparently-recoverable reads were this artifact",
+    "fix": "a read is stable only if a STRICTLY best distinct locus exists and persists; ties mean no unique best match",
+    "corrected_headroom_k1_ecoli": 0.0,
+    "corrected_headroom_k1_chr21": 0.0,
+    "tests_pinning_the_fix": 6
+  },
+
+  "necessity_gap": {
+    "k=1": {"exhaustive": true, "uncertified_chr21": 0.1414, "checked": 99,
+            "already_ambiguous": 68, "strictly_stable": 0,
+            "headroom_point": 0.0, "headroom_95_upper": 0.0053},
+    "k=2": {"exhaustive": false, "perturbations_sampled_per_read": 1500,
+            "uncertified_chr21": 0.1571, "checked": 80, "already_ambiguous": 49,
+            "stable": 4, "margins_of_stable": [3, 3, 4, 4],
+            "headroom_point": 0.0079, "headroom_95_upper": 0.0191},
+    "k=3": {"exhaustive": false, "perturbations_sampled_per_read": 1500,
+            "uncertified_chr21": 0.1686, "checked": 80, "already_ambiguous": 43,
+            "stable": 6, "margins_of_stable": [3, 3, 4, 5, 5, 6],
+            "headroom_point": 0.0126, "headroom_95_upper": 0.0260},
+    "structural_finding": "the uncertified set decomposes into reads that are already ambiguous (no unique correct answer) and reads that genuinely flip; neither is recoverable by any sound certificate",
+    "sampling_direction": "sampling over-estimates stability, so k=2,3 figures are UPPER bounds on headroom"
+  },
+
+  "probabilistic_risk": {
+    "is_certificate": false,
+    "model": "independent per-base substitutions p_i = 10^(-Q_i/10), uniform-quality approximation within a read",
+    "quality_calibration_max_relative_deviation": 0.242,
+    "calibration_chr21_high_risk_bin": {"predicted": 0.6445, "empirical": 0.6738, "n": 141},
+    "coverage_at_risk_lt_1e-2": {"ecoli": 0.9860, "chr21": 0.9047},
+    "empirical_errors_among_accepted": 0,
+    "gain_over_deterministic_chr21_pp": 4.74
+  },
+
+  "indel_sensitivity": {
+    "prediction": "Phred-derived risk would become mis-calibrated once the error process contains indels, which Phred cannot describe",
+    "outcome": "PREDICTION FAILED - calibration held",
+    "empirical_over_predicted": {"indel_rate_0": 1.0, "indel_rate_0.002": 0.9, "indel_rate_0.01": 1.1},
+    "max_indels_per_read_tested": 1.43,
+    "reason": "the risk is computed from OBSERVED edit distances, which already absorb indels; the posterior depends mainly on the margin d2-d1",
+    "consequence": "the simple baseline is more robust than claimed, raising the bar for a learned replacement",
+    "untested": "quality-correlated or clustered indels, and much higher rates"
+  },
+
+  "cost": {
+    "ecoli_search_ms_per_read": 13.19,
+    "chr21_search_ms_per_read": 493.11,
+    "ecoli_verified_candidates_per_read": 1.1,
+    "chr21_verified_candidates_per_read": 45.7,
+    "scaling_note": "37x cost for a 10x larger reference; candidate counts track repeat content",
+    "caveat": "unoptimised NumPy; relative figures only, not a benchmark against tuned C implementations"
+  },
+
+  "capabilities_a_new_model_would_need": {
+    "C1": {
+      "statement": "a function g(r,Q) computable in o(T_exhaustive) with g(r) <= d2(r) for EVERY read (soundness), tight enough that {g(r) - d1(r) > 2k} covers nearly the same reads as the exact certificate",
+      "nature": "a learned admissible heuristic; learning alone provides no soundness, so this requires either a provable slack term or a learned retriever paired with an exact verifier",
+      "payoff_axis": "cost only"
+    },
+    "C2": {
+      "statement": "a sound decision procedure for 'is the best locus invariant under all <=k edits?' that exploits which positions can actually be edited toward c2, rather than assuming an optimal adversary",
+      "measured_looseness": "the 2k bound is loose for ~7.5% of uncertified reads at k=3",
+      "payoff": "<= 1.3% of reads overall"
+    },
+    "neither_is_an_explanation_mechanism": "nothing in these data creates a role for learned per-position evidence beyond what d1, d2 and the quality string already determine"
+  },
+
+  "recommendation": {
+    "build_proofmap_xai_as_scoped": false,
+    "if_pursued": "re-scope as a cost result targeting C1, benchmarked from day one against Columba and optimized search schemes, not against our NumPy baseline",
+    "expected_venue_if_successful": "Bioinformatics-class systems contribution, not NeurIPS/ICML"
+  },
+
+  "limitations": [
+    "simulated reads, one error model, Illumina-like 150 bp; no real sequencing data",
+    "D=12, so 'unique' means no other locus within 12 edits, not globally unique",
+    "k=1 exhaustive; k=2,3 sampled with small-sample CIs reported",
+    "two references; chr21 is repeat-rich but not the whole human genome",
+    "cost figures are unoptimised NumPy"
+  ]
+}

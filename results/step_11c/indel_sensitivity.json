@@ -1,0 +1,24 @@
+{
+  "indel_rate_0": {
+    "mean_indels_per_read": 0.0,
+    "mean_predicted_risk": 0.00877144919753583,
+    "empirical_error_rate": 0.009166666666666667,
+    "empirical_over_predicted": 1.0450572602349295,
+    "n": 1200
+  },
+  "indel_rate_0.002": {
+    "mean_indels_per_read": 0.2625,
+    "mean_predicted_risk": 0.01871383103279983,
+    "empirical_error_rate": 0.0175,
+    "empirical_over_predicted": 0.9351372238708183,
+    "n": 1200
+  },
+  "indel_rate_0.01": {
+    "mean_indels_per_read": 1.4325,
+    "mean_predicted_risk": 0.013368962867971318,
+    "empirical_error_rate": 0.014166666666666666,
+    "empirical_over_predicted": 1.0596683382677685,
+    "n": 1200
+  },
+  "note": "Phred scores describe substitution errors only. Under an error process containing indels the Phred-derived risk is stated against the wrong model. The deterministic certificate d2-d1>2k is unaffected because it quantifies over all edit operations."
+}

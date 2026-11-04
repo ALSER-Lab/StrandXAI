@@ -1,0 +1,82 @@
+{
+  "reference": "chr21",
+  "n_reads": 700,
+  "n_perturbations_sampled": 1500,
+  "sampling_note": "stable fraction is an UPPER bound; unsampled perturbations could still flip a read declared stable",
+  "by_k": {
+    "k=2": {
+      "uncertified_fraction": 0.15714285714285714,
+      "checked": 80,
+      "already_ambiguous": 49,
+      "stable_sampled": 4,
+      "gap_fraction_of_uncertified": 0.05,
+      "headroom_upper_bound_fraction_of_all_reads": 0.007857142857142858,
+      "margins_of_stable_reads": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "by_stratum": {
+        "exact-repeat": {
+          "stable": 0,
+          "ambiguous": 49,
+          "checked": 49
+        },
+        "segdup-like": {
+          "stable": 2,
+          "ambiguous": 0,
+          "checked": 29
+        },
+        "near-repeat": {
+          "stable": 2,
+          "ambiguous": 0,
+          "checked": 2
+        },
+        "unique": {
+          "stable": 0,
+          "ambiguous": 0,
+          "checked": 0
+        }
+      }
+    },
+    "k=3": {
+      "uncertified_fraction": 0.16857142857142857,
+      "checked": 80,
+      "already_ambiguous": 43,
+      "stable_sampled": 6,
+      "gap_fraction_of_uncertified": 0.075,
+      "headroom_upper_bound_fraction_of_all_reads": 0.012642857142857141,
+      "margins_of_stable_reads": [
+        3,
+        3,
+        4,
+        5,
+        5,
+        6
+      ],
+      "by_stratum": {
+        "exact-repeat": {
+          "stable": 0,
+          "ambiguous": 43,
+          "checked": 43
+        },
+        "segdup-like": {
+          "stable": 2,
+          "ambiguous": 0,
+          "checked": 31
+        },
+        "near-repeat": {
+          "stable": 4,
+          "ambiguous": 0,
+          "checked": 6
+        },
+        "unique": {
+          "stable": 0,
+          "ambiguous": 0,
+          "checked": 0
+        }
+      }
+    }
+  }
+}

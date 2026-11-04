@@ -1,0 +1,38 @@
+{
+  "reference": "ecoli",
+  "reference_bp": 4641652,
+  "n_reads": 2000,
+  "k": 1,
+  "certified_fraction": 0.98,
+  "uncertified_fraction": 0.020000000000000018,
+  "uncertified_checked": 40,
+  "already_ambiguous": 31,
+  "already_ambiguous_fraction_of_checked": 0.775,
+  "strictly_stable_but_uncertified": 0,
+  "gap_fraction_of_uncertified": 0.0,
+  "corrected_headroom_fraction_of_all_reads": 0.0,
+  "by_stratum": {
+    "exact-repeat": {
+      "stable": 0,
+      "ambiguous": 31,
+      "checked": 31
+    },
+    "segdup-like": {
+      "stable": 0,
+      "ambiguous": 0,
+      "checked": 9
+    },
+    "near-repeat": {
+      "stable": 0,
+      "ambiguous": 0,
+      "checked": 0
+    },
+    "unique": {
+      "stable": 0,
+      "ambiguous": 0,
+      "checked": 0
+    }
+  },
+  "tie_rule": "a tie between distinct loci means NO unique best match; such reads are ambiguous, not stable",
+  "enumeration": "exhaustive single edits"
+}

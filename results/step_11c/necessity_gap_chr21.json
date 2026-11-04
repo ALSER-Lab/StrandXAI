@@ -1,0 +1,38 @@
+{
+  "reference": "chr21",
+  "reference_bp": 46709983,
+  "n_reads": 700,
+  "k": 1,
+  "certified_fraction": 0.8585714285714285,
+  "uncertified_fraction": 0.14142857142857146,
+  "uncertified_checked": 99,
+  "already_ambiguous": 68,
+  "already_ambiguous_fraction_of_checked": 0.6868686868686869,
+  "strictly_stable_but_uncertified": 0,
+  "gap_fraction_of_uncertified": 0.0,
+  "corrected_headroom_fraction_of_all_reads": 0.0,
+  "by_stratum": {
+    "exact-repeat": {
+      "stable": 0,
+      "ambiguous": 68,
+      "checked": 68
+    },
+    "segdup-like": {
+      "stable": 0,
+      "ambiguous": 0,
+      "checked": 31
+    },
+    "near-repeat": {
+      "stable": 0,
+      "ambiguous": 0,
+      "checked": 0
+    },
+    "unique": {
+      "stable": 0,
+      "ambiguous": 0,
+      "checked": 0
+    }
+  },
+  "tie_rule": "a tie between distinct loci means NO unique best match; such reads are ambiguous, not stable",
+  "enumeration": "exhaustive single edits"
+}

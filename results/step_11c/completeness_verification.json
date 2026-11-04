@@ -1,0 +1,12 @@
+{
+  "slice_bp": 120000,
+  "read_len": 150,
+  "max_dist": 12,
+  "seed_q": 11,
+  "random_reads_checked": 120,
+  "random_mismatches": 0,
+  "adversarial_reads_checked": 60,
+  "adversarial_mismatches": 0,
+  "completeness_verified": true,
+  "mismatch_examples": []
+}
