@@ -1,0 +1,117 @@
+{
+  "step": "12",
+  "stage": "1 - novelty audit",
+  "decision": "STOP as scoped; narrow REVISE possible but not recommended for ICML/NeurIPS/ICLR",
+  "compute_spent": "literature verification only",
+  "data_downloaded_bytes": 0,
+  "jobs_submitted": 0,
+  "model_trained": false,
+
+  "blocking_finding": {
+    "work": "SeqQC-former: A sequence-quality fusion framework for QC-aware review prioritization of candidate somatic SNVs in cancer genomics",
+    "authors": "Zubair M, Li J, Wang Z, Qian J",
+    "journal": "Computational Biology and Chemistry",
+    "year": 2026,
+    "first_publication_date": "2026-08-26",
+    "doi": "10.1016/j.compbiolchem.2026.109348",
+    "pmid": "42648276",
+    "open_access": false,
+    "verified_via": "Europe PMC REST API (PubMed served a cookie wall)",
+    "overlap": {
+      "sequence_quality_fusion_model": true,
+      "candidate_somatic_snv_prioritization": true,
+      "seqc2_dataset": true,
+      "chromosome_held_out_splits": true,
+      "scoped_to_qc_not_biological_truth": true,
+      "tabular_ml_baseline_comparison": true
+    },
+    "dataset": {"candidate_loci": 89447, "positive": 1378, "negative": 88069,
+                "prevalence": 0.0154},
+    "reported": {"auroc": 0.9479, "auprc": 0.9448,
+                 "baseline_test": "DeLong p < 0.01 vs classical ML baselines"},
+    "external_application": {"glioblastoma_variants": 53164},
+    "critical_quote": "Ablation analyses revealed that structured QC covariates provided the dominant predictive signal under the current SEQC2-derived labeling regime.",
+    "why_critical": "this is the proposed Stage-4 result (B2 tabular carries the signal, richer sequence model adds little) already published by the closest prior work, from its own ablation"
+  },
+
+  "verified_prior_work": [
+    {"name": "RePlow", "venue": "Nature Communications 2019",
+     "doi": "10.1038/s41467-019-09026-y",
+     "relevance": "library-level technical replicates for low-VAF somatic detection; replication-as-evidence is established"},
+    {"name": "StratoMod", "venue": "Communications Biology 2024", "pmcid": "PMC11471861",
+     "relevance": "interpretable prediction of sequencing and variant-calling errors; quantifies FN as well as FP"},
+    {"name": "DeepSomatic", "venue": "bioRxiv 2024", "doi": "10.1101/2024.08.16.608331",
+     "relevance": "DeepVariant-derived somatic caller over tumour+normal pileup tensors",
+     "caution": "name collision with an unrelated 2018 Roche tool of the same name"},
+    {"name": "SPLASH / SPLASH2 / SPLASH+", "venue": "Cell",
+     "relevance": "reference-free anchor-target k-mer statistics on raw reads"},
+    {"name": "Invariant Rationalization", "venue": "ICML 2020, PMLR 119:1448-1458",
+     "authors": "Chang, Zhang, Yu, Jaakkola",
+     "relevance": "environment-invariant rationale selection excluding spurious correlation"},
+    {"name": "Towards Explaining Distribution Shifts", "venue": "ICML 2023, PMLR 202:17931-17952",
+     "authors": "Kulinski, Inouye",
+     "relevance": "interpretable transport maps between source and shifted distributions"},
+    {"name": "Interpretable Distribution Features with Maximum Testing Power",
+     "venue": "NIPS 2016", "authors": "Jitkrittum, Szabo, Chwialkowski, Gretton",
+     "relevance": "locations maximising two-sample test power as an interpretable summary of where distributions differ"}
+  ],
+
+  "could_not_verify": [
+    {"name": "Readformer", "searches": 2,
+     "note": "nothing found under this name; adjacent real work includes DeepConsensus, Lerna, MetaTransformer",
+     "impact_if_real": "if it is a transformer over read sets it is a second direct overlap and changes the assessment",
+     "need_from_user": "DOI or author list"},
+    {"name": "2-kupl", "searches": 2, "note": "not found", "need_from_user": "reference"}
+  ],
+
+  "what_would_remain": {
+    "a_target_is_replication_not_truth": {
+      "novel_relative_to_seqqc_former": true,
+      "classification": "application novelty",
+      "problem": "replication has a closed-form analytical baseline - binomial or beta-binomial tail in the observed allele fraction given discovery depth and replicate depth; parameter-free and free to compute",
+      "prior_pattern": "fourth closed-form free baseline in this project after prediction confidence (10D), |prediction| (11), d2-d1>2k and MAPQ (11c), 1/(1-rho^2) (explanation identifiability); the elaborate method lost every time"
+    },
+    "b_read_and_base_attribution": {
+      "classification": "architecture change",
+      "problem": "SeqQC-Former's ablation says the signal is dominated by structured QC covariates, so attribution would explain an already-tabular, already-interpretable signal - the StratoMod niche"
+    },
+    "c_permutation_invariance_and_rc_consistency": {
+      "classification": "architecture change",
+      "problem": "set permutation invariance is Deep Sets / Set Transformer; RC equivariance by construction is settled (Shrikumar 2017, Mallet & Vert NeurIPS 2021, Caduceus 2024) and already closed StrandGuard-IC in Step 11"
+    },
+    "methodological_novelty_found": false
+  },
+
+  "flag_on_prior_work_numbers": {
+    "observation": "AUPRC 0.9448 at 1.54% prevalence, with AUROC 0.9479; AUPRC approximately equal to AUROC at that prevalence implies near-perfect separation",
+    "authors_own_caveat": "the SEQC2-derived labels contain QC-associated information; results should be interpreted as QC-aware prioritization capability rather than independent validation of biological variant correctness",
+    "consequence_1": "weak target to beat - beating a possibly leakage-inflated number proves little",
+    "consequence_2": "the same leakage would affect us, since it comes from SEQC2 label construction not from their model",
+    "required_check": "audit whether truth construction used the same held-out reads, before any number on this dataset means anything"
+  },
+
+  "narrow_revise_options": [
+    {"framing": "measurement/audit paper - quantify how much of replication is determined by the analytical binomial model, and audit QC-label leakage in SEQC2-derived benchmarks",
+     "venue": "Bioinformatics / GigaScience class",
+     "icml_neurips_viable": false},
+    {"framing": "none other identified", "icml_neurips_viable": false}
+  ],
+
+  "what_would_change_the_decision": [
+    "a verified Readformer reference that is NOT a transformer over read sets",
+    "evidence that the analytical binomial baseline leaves substantial headroom on real replicate data"
+  ],
+
+  "not_done_pending_approval": {
+    "action": "downloading SEQC2 BAM/CRAM data",
+    "reason": "hundreds of GB into shared lab $WORK (1.4 TB free across the whole project, 79% used); CLAUDE.md requires asking before large downloads; premature given a Stage-1 STOP"
+  },
+
+  "environment": {
+    "node": "login1", "slurm_allocation": false,
+    "home_total_g": 24, "home_free_g": 22,
+    "work_total_t": 6.4, "work_free_t": 1.4, "work_used_pct": 79,
+    "work_mine_g": 6.7,
+    "devel_idle_nodes": true
+  }
+}
