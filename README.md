@@ -132,7 +132,7 @@ results/              dataset summary and validation report
 ## Cluster notes
 
 Generation and testing are CPU-only and take seconds, so they run fine on the
-login node. Later steps that train models must go through Slurm — see the
+login node. Later steps that train models must go through Slurm. see the
 project `CLAUDE.md`.
 
 ## Acknowledgement
