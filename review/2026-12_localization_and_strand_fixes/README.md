@@ -6,10 +6,12 @@ seed-noise level: cluster GPU runs remain the reference.
 
 | Section | What | Changes the paper? |
 |---|---|---|
-| 1 | Localization on V2-B was scored against motif A only (k=8), not both motifs (k=16). Fixed in `src/strandxai/xai/experiment.py` | Yes: §2.2, §3.3, Fig. 6, probably §3.4 |
+| 1 | Localization on V2-B was scored against motif A only (k=8), not both motifs (k=16). Fixed in `src/strandxai/xai/experiment.py` | Yes: §2.2, §3.3, Fig. 6, and §3.4 (section 6) |
 | 2 | Four strand fixes compared, including a strand-symmetric-by-design model | New table/panel for §3.3 |
 | 3 | Test-time RC averaging and dinucleotide-shuffled references | One sentence or table row each |
-| 4 | Smaller reporting points | Wording |
+| 4 | Smaller reporting points and verified related work | Wording, citations |
+| 5 | Gradient correction: small gains, does not fix strand disagreement | One sentence; answers "is it just gradient noise?" |
+| 6 | Step 7 real reads rerun with the fixed scoring | §3.4 method ranking changes; ISM was capped near 0.5 |
 
 ![strand fix comparison](figures/strand_fix_comparison.png)
 
@@ -47,7 +49,7 @@ The Step 5 quality-control ladder (`step05/pipeline.py::_evidence_masks`) alread
 Method order changes too. For C, IG-uniform drops from third to last. The §3.3 claim "localization spread falls
 from 0.2969 to 0.0874" does not hold under the combined mask.
 
-**Still to do (needs the cluster arrays):** regenerate the localization outputs of Steps 5, 6A and 7.
+**Still to do (needs the cluster arrays):** regenerate the localization outputs of Steps 5, 6A and 7 (section 6 shows Step 7 on CPU).
 `results/` in this repo still holds the old scoring. To rescore without recomputing attributions, run
 `scripts/loc_both_masks.py <v2b data dir> <out.csv> <arrays>.npz...` on the saved arrays. ISM covers a 60-sequence
 subset stored without its own ids, so that script skips it, while the fixed pipeline scores it. Also note the Step 5
@@ -83,7 +85,7 @@ Suggested use: a table or panel in §3.3. It answers "doesn't an equivariant arc
 does for agreement, at little cost. Most published models are not built this way, which is why the audit is needed.
 
 **Definitions**
-- *Strand-symmetric by design* is a "conjoined" model (Zhou et al. 2021): f(x) = (g(x) + g(rc x)) / 2, in both
+- *Strand-symmetric by design* is a "conjoined" model (Zhou, Shrikumar & Kundaje, PMLR 165, 2022): f(x) = (g(x) + g(rc x)) / 2, in both
   training and evaluation, computed as one stacked forward pass so Captum DeepLIFT works.
   Verified: identical scores and identical DeepLIFT maps on both strands. See `scripts/rcdesign.py`.
 - *Prediction agreement* is the share of test sequences with the same call on both strands.
@@ -128,13 +130,67 @@ These come from a separate 6A rerun (2026-11-29) with the same code and seeds.
 - **§2.2:** "training durations differ" is 70.9 s vs 505.5 s, a 7× difference (`step_06a/architecture_comparison.csv`).
 - **§3.3:** "13–14 of 15 pairs" holds for `random_substitution` (13/15) and `composition_matched` (14/15).
   `all_a` gives 12/15 and `zero_mask` 0/15. `saliency_signed` is excluded from the 15 pairs.
-- **Related evaluation work a reviewer may expect:**
-  - Adebayo et al. 2018 (sanity checks)
-  - Hooker et al. 2019 (ROAR)
-  - Tomsett et al. 2020
-  - Rong et al. 2022 (ROAD)
-  - Majdandzic & Koo 2023 (gradient correction)
-  - Bartoszewicz et al., DeePaC (RC-consistent explanations)
+- **Related evaluation work a reviewer may expect** (each checked against the proceedings or PubMed):
+
+| Reference | Relevance |
+|---|---|
+| Adebayo J, Gilmer J, Muelly M, Goodfellow I, Hardt M, Kim B. Sanity checks for saliency maps. NeurIPS 31 (2018). arXiv:1810.03292 | the weight-randomization check used in `xai/experiment.py` |
+| Hooker S, Erhan D, Kindermans P-J, Kim B. A benchmark for interpretability methods in deep neural networks. NeurIPS 32 (2019), 9737–9748 | ROAR; many methods no better than random |
+| Tomsett R, Harborne D, Chakraborty S, Gurram P, Preece A. Sanity checks for saliency metrics. AAAI 34(04) (2020), 6021–6029 | evaluation metrics disagree and are unreliable: closest prior point to evaluator disagreement |
+| Rong Y, Leemann T, Borisov V, Kasneci G, Kasneci E. A consistent and efficient evaluation strategy for attribution methods. ICML 2022, PMLR 162:18770–18795 | ROAD; removal-based rankings conflict across strategies |
+| Majdandzic A, Rajesh C, Koo PK. Correcting gradient-based interpretations of deep neural networks for genomics. Genome Biol 24:109 (2023). doi:10.1186/s13059-023-02956-3 | off-simplex gradient correction (section 5) |
+| Zhou H, Shrikumar A, Kundaje A. Towards a better understanding of reverse-complement equivariance for deep learning models in genomics. MLCB 2021, PMLR 165:1–33 (2022) | conjoined vs RCPS; recommends post-hoc conjoined (test-time averaging) as the default. Section 3 shows that this breaks the threshold of a one-strand model, while a model trained conjoined does not |
+| Bartoszewicz JM, Seidel A, Rentzsch R, Renard BY. DeePaC: predicting pathogenic potential of novel DNA with reverse-complement neural networks. Bioinformatics 36(1):81–89 (2020). doi:10.1093/bioinformatics/btz541 | RC parameter sharing on sequencing reads |
+| Bartoszewicz JM, Seidel A, Renard BY. Interpretable detection of novel human viruses from genome sequencing data. NAR Genom Bioinform 3(1):lqab004 (2021). doi:10.1093/nargab/lqab004 | interpretability for RC-aware read classifiers |
+
+---
+
+## 5. Gradient correction
+
+Majdandzic et al. (2023) show that the input gradient of a one-hot DNA model has a component off the one-hot simplex,
+which no real base change can follow, and remove it by subtracting the per-position mean over the 4 channels.
+Applied to saliency on the 6A models (`scripts/gradient_correction.py`, `results/gradient_correction_6a_*.csv`;
+all test sequences, mean over 3 seeds × 2 lengths):
+
+| Model | Training | Finds both motifs (p@16), raw → corrected | Map strand agreement (r), raw → corrected |
+|---|---|---|---|
+| 25 bp (B) | one strand | 0.638 → 0.641 | 0.604 → 0.634 |
+| 25 bp (B) | both strands | 0.673 → 0.685 | 0.702 → 0.729 |
+| 71 bp (C) | one strand | 0.623 → 0.661 | −0.073 → −0.080 |
+| 71 bp (C) | both strands | 0.622 → 0.674 | 0.664 → 0.709 |
+
+About a third of the gradient magnitude is off-simplex (0.32 for B, 0.36 for C). Removing it improves localization by up
+to 0.05 and strand agreement by 0.03–0.05. It does not change the strand disagreement of the one-strand 71 bp model,
+whose maps stay uncorrelated between strands. The disagreement comes from what the model learned, not from gradient
+noise, so only training (augmentation) or design (strand symmetry) fixes it.
+
+---
+
+## 6. Step 7 real reads with the fixed scoring
+
+CPU rerun of `strandxai.real_reads.cli run --skip-species` at the fixed commit. The first 100k reads of each run were
+used, and the four primary ERR runs match `results/step_07/accession_manifest.json` checksums exactly. Runtime 20 min.
+
+Classification reproduces the committed results (accuracy within 0.01; one-strand RC agreement 0.499 vs 0.523 on
+real_v1 and 0.479 vs 0.487 on synth101; `results/step07_classification_metrics.csv`).
+
+Localization, old vs new scoring on the same rerun models (6 gradient/reference methods, forward maps;
+`results/step07_loc_both_masks_*.csv`; pipeline output with the new scoring in `results/step07_xai_localization_fixed_scoring.csv`):
+
+| Background | Scoring | Mean | Spread | Method order (best → worst) |
+|---|---|---|---|---|
+| real_v1 | motif A@8 (old) | 0.566 | 0.185 | IG-zero > IG-uniform > DeepLIFT > saliency-L2 > saliency > input×gradient |
+| real_v1 | both@16 (new) | 0.672 | 0.104 | DeepLIFT > IG-zero > saliency-L2 > saliency > input×gradient > IG-uniform |
+| synth101 | motif A@8 (old) | 0.423 | 0.152 | saliency-L2 > saliency > input×gradient > IG-uniform > IG-zero > DeepLIFT |
+| synth101 | both@16 (new) | 0.684 | 0.136 | DeepLIFT > IG-zero > saliency-L2 > saliency > input×gradient > IG-uniform |
+
+ISM (60-sequence subset) scores 0.554 / 0.524 under the old scoring and 0.999 / 0.998 under the new. ISM finds both
+motifs almost perfectly, but counting only motif A in the top 8 caps a perfect method near 0.5.
+
+The §3.4 method ranking therefore changes: DeepLIFT moves to first on both backgrounds and IG-uniform to last.
+Localization varies between training runs (the rerun scored the old way differs from the committed values by up to
+0.2 for some methods), so the cluster rerun should be the reference. The direction of the scoring effect is the same
+on both backgrounds.
 
 ---
 
@@ -163,8 +219,11 @@ WORK=/path/to/scratch bash review/2026-12_localization_and_strand_fixes/run_all.
 | `scripts/map_strand_agreement.py` | forward vs RC-aligned map correlation per array and method |
 | `scripts/rc_average.py` | test-time RC averaging on checkpoints |
 | `scripts/shuffled_refs.py` | DeepLIFT/IG with dinucleotide-shuffled references |
+| `scripts/gradient_correction.py` | raw vs corrected saliency (section 5) |
 | `scripts/strand_fix_table.py`, `scripts/strand_fix_figure.py` | section 2 table and figure |
 | `results/standard_*`, `results/symmetric_*` | 6A rerun as committed, and the strand-symmetric model |
 | `results/strand_fix_table.csv` | section 2 table |
 | `results/rc_average_*`, `results/shuffled_refs_*` | section 3 |
+| `results/gradient_correction_6a_*` | section 5 |
+| `results/step07_*` | section 6 |
 | `figures/strand_fix_comparison.png` | section 2 figure |
