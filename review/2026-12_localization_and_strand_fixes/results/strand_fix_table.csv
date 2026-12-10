@@ -1,0 +1,9 @@
+architecture,fix,accuracy,auroc,prediction_strand_agreement,map_strand_correlation,localization_combined_p16
+B_undilated,no fix,0.748,0.802,0.778,0.653,0.696
+B_undilated,augmentation,0.783,0.822,0.911,0.719,0.707
+B_undilated,test-time averaging,0.775,0.821,1.0,1.0,0.742
+B_undilated,strand-symmetric by design,0.768,0.819,1.0,1.0,0.819
+C_dilated,no fix,0.961,0.995,0.483,0.066,0.632
+C_dilated,augmentation,0.907,0.973,0.921,0.705,0.641
+C_dilated,test-time averaging,0.683,0.984,1.0,1.0,0.562
+C_dilated,strand-symmetric by design,0.929,0.979,1.0,1.0,0.648
