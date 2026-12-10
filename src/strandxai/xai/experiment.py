@@ -25,6 +25,7 @@ import numpy as np
 import torch
 
 from strandxai.data.records import SequenceRecord, attribution_mask
+from strandxai.data.synthetic_v2 import evidence_mask as v2_evidence_mask
 from strandxai.nn.cnn import CNNConfig, build_model
 from strandxai.nn.dataset import encode_one_hot, load_records
 from strandxai.nn.experiment import REPO_ROOT
@@ -165,6 +166,48 @@ def _randomization_check(
     }
 
 
+def localization_mask(record: SequenceRecord) -> np.ndarray:
+    """Mask that localization is scored against.
+
+    For V2-B the label depends on both motifs, so the evidence is the union of
+    the motif A and motif B spans (16 bp). ``attribution_mask`` returns the
+    record's primary span only (motif A for V2-B), which would score a map
+    that finds motif B as a miss. This matches the combined mask the Step 5
+    quality-control ladder already scores against. Every other benchmark has
+    one motif, and its mask is ``attribution_mask`` unchanged.
+    """
+    if (record.generation or {}).get("benchmark") == "v2b":
+        return v2_evidence_mask(record)
+    return attribution_mask(record)
+
+
+def localization_k(record: SequenceRecord, mask: np.ndarray, top_k: int) -> int:
+    """k for precision@k: the evidence size for V2-B positives, else ``top_k``.
+
+    Setting k to the number of evidence positions keeps precision@k equal to
+    recall@k, which is how ``top_k = motif_width`` behaves on single-motif data.
+    """
+    if (record.generation or {}).get("benchmark") == "v2b" and int(mask.sum()) > 0:
+        return int(mask.sum())
+    return top_k
+
+
+def _reference_width_and_k(
+    records: list[SequenceRecord], motif_width: int, top_k: int
+) -> tuple[int, int]:
+    """Evidence width and k for the random-ranking reference.
+
+    V2-B positives carry two 8 bp motifs, so the reference uses their 16 bp
+    evidence; single-motif benchmarks keep ``motif_width`` and ``top_k``.
+    """
+    v2b = [r for r in records if r.label == 1
+           and (r.generation or {}).get("benchmark") == "v2b"]
+    if not v2b:
+        return motif_width, top_k
+    width = int(np.median([localization_mask(r).sum() for r in v2b]))
+    return width, width
+
+
 def run_experiment(
     config: dict[str, Any],
     *,
@@ -223,6 +266,7 @@ def run_experiment(
         forward_oh = encode_one_hot([r.sequence for r in rows], entry.length_bp)
         reverse_oh = encode_one_hot([r.rc_sequence for r in rows], entry.length_bp)
         masks = np.stack([attribution_mask(r) for r in rows])
+        evidence = np.stack([localization_mask(r) for r in rows])
 
         model = load_model(entry, device)
         fingerprint_before = weights_fingerprint(model)
@@ -291,13 +335,14 @@ def run_experiment(
                 }
 
                 # --- Experiment A: localization (positives only) ---
+                loc_k = localization_k(record, evidence[idx], top_k)
                 if record.label == 1:
                     for orientation, scores in (
                         ("forward", nuc_f[row]),
                         ("rc_aligned", aligned_r[row]),
                     ):
                         metrics = localization_metrics(
-                            scores, masks[idx], k=top_k
+                            scores, evidence[idx], k=loc_k
                         )
                         localization_rows.append(
                             {**shared, "orientation": orientation, **metrics}
@@ -307,8 +352,8 @@ def run_experiment(
                 consistency = rc_consistency_metrics(
                     nuc_f[row], aligned_r[row], k=top_k
                 )
-                loc_f = localization_metrics(nuc_f[row], masks[idx], k=top_k)
-                loc_r = localization_metrics(aligned_r[row], masks[idx], k=top_k)
+                loc_f = localization_metrics(nuc_f[row], evidence[idx], k=loc_k)
+                loc_r = localization_metrics(aligned_r[row], evidence[idx], k=loc_k)
                 localization_delta = (
                     float(loc_f["precision_at_k"] - loc_r["precision_at_k"])
                     if record.label == 1
@@ -380,6 +425,7 @@ def run_experiment(
             record_ids=np.array(ids),
             labels=labels,
             motif_mask=masks,
+            evidence_mask=evidence,
             prob_forward=prob_f,
             prob_rc=prob_r,
             **saved_arrays,
@@ -427,7 +473,9 @@ def run_experiment(
             "positive_subset_ids": {str(k): v for k, v in subset_ids.items()},
         },
         "random_reference": {
-            str(length): random_reference(length, motif_width, top_k)
+            str(length): random_reference(length, *_reference_width_and_k(
+                by_length[length], motif_width, top_k
+            ))
             for length in lengths
         },
         "localization": localization_rows,
