@@ -1,0 +1,60 @@
+{
+  "_comment": "Step 6A Matched XAI Localization. Can an attribution method localize motifs A and B on a classifier that fails to generalize their spacing relationship? Uses the epoch-60 checkpoints of Step 6A-FixedEpoch (B: RF 25 bp, C: RF 71 bp; identical parameters, data, init, minibatch order and 1,320 updates). NO retraining. Everything below was fixed before any attribution was computed.",
+  "step": "6a_matched_xai",
+  "benchmark": "v2b",
+  "checkpoint_epoch": 60,
+  "replicates": {
+    "1": {"role": "primary", "fixed_epoch_results": "results/step_06a_fixed_epoch"},
+    "2": {"role": "robustness", "fixed_epoch_results": "results/step_06a_fixed_epoch/replicate_2"}
+  },
+  "architectures": ["B_undilated", "C_dilated"],
+  "xai_config": "configs/xai_step05.json",
+  "_xai_config_note": "Methods, projections, IG steps, baselines, ISM scope and the 60-positive subset rule are taken unchanged from configs/xai_step05.json. Localization uses xai.experiment.localization_mask / localization_k, i.e. the combined motif A+B mask with k = 16 for V2-B positives.",
+  "duplicate_methods": {
+    "saliency_signed": "input_x_gradient",
+    "_note": "Analytically identical under the 'observed' projection on one-hot input (attribution.project_to_nucleotide docstring); verified numerically per checkpoint. Aggregates over methods count the pair once, as input_x_gradient."
+  },
+  "distinct_methods": [
+    "saliency_l2", "input_x_gradient", "integrated_gradients_zero",
+    "integrated_gradients_uniform", "deeplift_zero", "in_silico_mutagenesis"
+  ],
+  "metrics": {
+    "_ranking": "positions ranked by |attribution| descending, ties broken by ascending position (xai.localization.rank_order); T_k = top-k positions",
+    "precision_at_16": "|T_16 ∩ (A ∪ B)| / 16 on positives; |A ∪ B| = 16 is asserted for every positive, so this equals recall@16 and 'combined motif coverage'",
+    "motif_a_coverage": "|T_16 ∩ A| / 8",
+    "motif_b_coverage": "|T_16 ∩ B| / 8",
+    "combined_coverage": "|T_16 ∩ (A ∪ B)| / 16 (identical to precision_at_16; = mean of the two motif coverages)",
+    "both_motifs_detected": "primary: motif_a_coverage >= 0.5 AND motif_b_coverage >= 0.5 (at least 4 of 8 positions of each motif in T_16); lenient variant: at least 1 position of each",
+    "legacy_precision_at_8": "|T_8 ∩ A| / 8 (motif A only), the scoring used before the December 2026 fix",
+    "strand_consistency_r": "Pearson r between the forward nucleotide map and the reverse-complement map aligned back to forward coordinates (signed values; per sequence)",
+    "strand_top16_overlap": "|T_16(forward) ∩ T_16(rc_aligned)| / 16",
+    "rc_precision_at_16": "precision_at_16 of the RC-aligned map"
+  },
+  "example_sets": {
+    "primary": "the 60-positive subset per length (first 60 positive test records by record_id): identical sequences for every method, model and replicate",
+    "full": "all 150 positive test sequences per length; gradient methods only (ISM is computed on the subset only)",
+    "sensitivity_correct": "positives in the primary set that the given model classifies correctly (forward prob >= 0.5); per model, so unpaired",
+    "sensitivity_jointly_correct": "positives in the primary set classified correctly by both B and C of the same pair (paired)"
+  },
+  "controls": {
+    "random_ranking": "closed form 16/L (xai.localization.random_reference with 16 evidence positions, k = 16), plus an empirical seeded random-permutation map",
+    "oracle": "score = evidence mask (A ∪ B); precision@16 = 1 by construction",
+    "motif_scan": "model-free: score 1 at every position inside an exact occurrence of motif A, motif B or either reverse complement in the forward sequence"
+  },
+  "statistics": {
+    "unit": "paired condition (length x augmentation x seed): B and C share data, initial weights, minibatch order and test sequences",
+    "bootstrap": "crossed: resample the 3 seeds with replacement (one draw shared by all strata) and the evaluated positives with replacement (one draw per length shared by all runs and methods)",
+    "n_bootstrap": 10000,
+    "bootstrap_seed": 6061,
+    "ci_level": 0.95,
+    "tests": "exact sign-flip test on the 12 condition-level differences and on the 3 seed-level differences (minimum attainable p = 0.25)",
+    "practical_equivalence_margin": 0.05,
+    "_equivalence_note": "A difference is called practically equivalent only if its entire 95% CI lies within ±0.05 precision@16. A CI that crosses zero but exceeds the margin is reported as inconclusive, never as 'no difference'.",
+    "multiplicity": "6 distinct methods; per-method results are reported with unadjusted CIs and a Holm-adjusted sign-flip p across the 6 methods"
+  },
+  "figure_c_examples": {
+    "rule": "first two positive records (by record_id) of the 60-positive subset at 150 bp, one with gap <= 20 bp and one with gap > 20 bp if available; seed 0, standard training, replicate 1. Chosen by rule before viewing any map.",
+    "methods": ["saliency_l2", "integrated_gradients_zero", "in_silico_mutagenesis"]
+  },
+  "known_issue": "xai.experiment._randomization_check rebuilds a random model via CNNConfig.from_dict, which drops 'dilations'; for C it randomizes an undilated network. That output is recorded but excluded from all interpretation in this step (pre-existing, also affected Step 6A)."
+}

@@ -123,7 +123,10 @@ def load_model(
     # predate the tag and are the plain CNN; Step 6A's dilated models and their
     # undilated control carry an explicit one.
     architecture = payload.get("architecture", "cnn_step02")
-    if architecture in ("dilated", "undilated_control"):
+    # Step 6A-FixedEpoch checkpoints are tagged with the Step 6A architecture
+    # names ("B_undilated", "C_dilated") rather than the trainer labels; both
+    # are the same DilatedDNACNN family (additive; earlier tags unchanged).
+    if architecture in ("dilated", "undilated_control", "B_undilated", "C_dilated"):
         from strandxai.nn.dilated import DilatedCNNConfig, build_dilated_model
 
         model = build_dilated_model(DilatedCNNConfig.from_dict(payload["cnn_config"]))
