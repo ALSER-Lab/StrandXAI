@@ -1,0 +1,11 @@
+replicate,metric,architecture,spread_max_minus_min,best,worst,mean_over_methods,ci_low,ci_high
+1,p16,B_undilated,0.379601,in_silico_mutagenesis,input_x_gradient,0.645747,,
+1,p16,C_dilated,0.463802,in_silico_mutagenesis,integrated_gradients_uniform,0.685894,,
+1,legacy_p8,B_undilated,0.590625,integrated_gradients_uniform,saliency_l2,0.35298,,
+1,legacy_p8,C_dilated,0.147743,in_silico_mutagenesis,input_x_gradient,0.376273,,
+2,p16,B_undilated,0.365972,in_silico_mutagenesis,input_x_gradient,0.649826,,
+2,p16,C_dilated,0.463802,in_silico_mutagenesis,integrated_gradients_uniform,0.685894,,
+2,legacy_p8,B_undilated,0.406424,integrated_gradients_zero,saliency_l2,0.295399,,
+2,legacy_p8,C_dilated,0.147743,in_silico_mutagenesis,input_x_gradient,0.376273,,
+1,p16,C_minus_B,0.0824815,,,,-0.0122396,0.196354
+1,legacy_p8,C_minus_B,-0.438909,,,,-0.594792,-0.158841

@@ -1,0 +1,15 @@
+replicate,method,spearman_all_24,spearman_within_B_12,spearman_within_C_12
+1,saliency_l2,0.72662,-0.0684211,-0.020979
+1,input_x_gradient,0.641444,0.0210158,-0.00699301
+1,integrated_gradients_zero,-0.115075,-0.403509,-0.195804
+1,integrated_gradients_uniform,-0.673625,-0.33275,-0.335664
+1,deeplift_zero,-0.327241,-0.364912,0.101576
+1,in_silico_mutagenesis,0.793996,0.486866,-0.147369
+1,MEAN,0.21309,-0.0350263,-0.153846
+2,saliency_l2,0.612005,-0.596491,-0.020979
+2,input_x_gradient,0.504458,-0.528897,-0.00699301
+2,integrated_gradients_zero,-0.110024,-0.2662,-0.195804
+2,integrated_gradients_uniform,-0.675441,-0.377193,-0.335664
+2,deeplift_zero,-0.166159,-0.542908,0.101576
+2,in_silico_mutagenesis,0.710898,-0.182137,-0.147369
+2,MEAN,0.15786,-0.577934,-0.153846

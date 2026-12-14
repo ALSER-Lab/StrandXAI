@@ -22,10 +22,21 @@ def main(argv=None) -> None:
     b.add_argument("--n-boot", type=int)
     b.add_argument("--no-figures", action="store_true")
     b.add_argument("--config")
+    g = sub.add_parser("figures", help="rebuild figures from saved CSVs")
+    g.add_argument("--results-dir", type=Path)
+    g.add_argument("--work-dir", type=Path)
     args = p.parse_args(argv)
 
     from strandxai.step06a_matched_xai.attribute import load_config, run_attribution
 
+    if args.cmd == "figures":
+        from strandxai.nn.experiment import REPO_ROOT
+        from strandxai.step06a_matched_xai.attribute import work_root
+        from strandxai.step06a_matched_xai.figures import make_from_csv
+
+        make_from_csv(args.results_dir or REPO_ROOT / "results" / "step_06a_matched_xai",
+                      args.work_dir or work_root(), load_config())
+        return
     if args.cmd == "attribute":
         cfg = load_config(args.config)
         if args.replicates:

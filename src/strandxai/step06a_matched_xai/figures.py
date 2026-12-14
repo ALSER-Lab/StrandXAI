@@ -115,11 +115,11 @@ def fig_c(plt, out_dir: Path, config, subset_ids, by_id, out):
                 ax.set_yticks([])
                 ax.set_xlim(0, len(v))
                 if e == 0 and a_i == 0:
-                    ax.set_title(SHORT_M[m])
+                    ax.set_title(SHORT_M[m], pad=16)
                 if j == 0:
                     ax.set_ylabel(f"{arch[0]}\np={p:.2f}", rotation=0, ha="right", va="center", fontsize=6.5)
             if a_i == 0:
-                axes[e * len(ARCHS), 0].annotate(f"{rid} (gap {g['gap']} bp)", (0, 1.25), xycoords="axes fraction",
+                axes[e * len(ARCHS), 0].annotate(f"{rid} (gap {g['gap']} bp)", (0, 1.14), xycoords="axes fraction",
                                                  fontsize=6, ha="left")
     from matplotlib.patches import Patch
     fig.legend(handles=[Patch(color=MOTIF_COL["a"], alpha=0.4, label="motif A"),
@@ -134,35 +134,39 @@ def fig_c(plt, out_dir: Path, config, subset_ids, by_id, out):
 
 def fig_d(plt, rank_rows, methods, out):
     fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH_IN, 2.3), sharey=True)
-    cmap = plt.get_cmap("tab10")
     for ax, arch in zip(axes, ARCHS):
         for i, m in enumerate(methods):
             p8 = _sel(rank_rows, replicate="1", metric="legacy_p8", architecture=arch, method=m)[0]
             p16 = _sel(rank_rows, replicate="1", metric="p16", architecture=arch, method=m)[0]
-            ax.plot([0, 1], [p8["mean"], p16["mean"]], "-o", ms=3, lw=0.9, color=cmap(i))
-            ax.annotate(f"{SHORT_M[m]} #{p8['rank_of_mean']}", (0, p8["mean"]), xytext=(-3, 0),
-                        textcoords="offset points", ha="right", va="center", fontsize=5.5, color=cmap(i))
-            ax.annotate(f"#{p16['rank_of_mean']} {SHORT_M[m]}", (1, p16["mean"]), xytext=(3, 0),
-                        textcoords="offset points", ha="left", va="center", fontsize=5.5, color=cmap(i))
-        ax.set_xticks([0, 1])
-        ax.set_xticklabels(["legacy\nmotif A, P@8", "corrected\nA ∪ B, P@16"])
-        ax.set_xlim(-0.6, 1.6)
+            ax.plot([i, i], [p8["mean"], p16["mean"]], color=COLOR[arch], lw=0.8, alpha=0.6)
+            ax.scatter(i, p8["mean"], s=14, facecolor="white", edgecolor=COLOR[arch], lw=0.9, zorder=3,
+                       label="legacy: motif A, P@8" if i == 0 else None)
+            ax.scatter(i, p16["mean"], s=14, color=COLOR[arch], zorder=3,
+                       label="corrected: A ∪ B, P@16" if i == 0 else None)
+            ax.annotate(f"#{p8['rank_of_mean']}", (i, p8["mean"]), xytext=(5, -2), textcoords="offset points",
+                        fontsize=5.5, color="0.35")
+            ax.annotate(f"#{p16['rank_of_mean']}", (i, p16["mean"]), xytext=(5, -2), textcoords="offset points",
+                        fontsize=5.5, color="k")
+        ax.set_xticks(range(len(methods)))
+        ax.set_xticklabels([SHORT_M[m] for m in methods], rotation=45, ha="right")
+        ax.set_xlim(-0.5, len(methods) - 0.3)
         ax.set_title(ABBR[arch], color=COLOR[arch])
-    axes[0].set_ylabel("Mean precision (12 runs)")
-    axes[0].set_ylim(0, 1)
+        ax.legend(frameon=False, loc="lower right", fontsize=5.5)
+    axes[0].set_ylabel("Mean precision (12 runs); #rank")
+    axes[0].set_ylim(0, 1.05)
     fig.tight_layout()
     _save(fig, out, "fig_D_legacy_vs_corrected")
     plt.close(fig)
 
 
 def fig_e(plt, aug_rows, methods, out):
-    fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH_IN, 2.0))
+    fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH_IN, 2.4))
     w = 0.2
-    for ax, metric, lab in ((axes[0], "strand_r", "Forward vs aligned-RC map (Pearson r)"),
-                            (axes[1], "p16", "Precision@16 (forward)")):
+    for ax, metric, lab, ylim in ((axes[0], "strand_r", "Forward vs aligned-RC map (Pearson r)", (-0.6, 1.05)),
+                                  (axes[1], "rc_p16", "Precision@16 of aligned-RC map", (0, 1.05))):
         k = 0
         for arch in ARCHS:
-            for model, alpha, hatch in (("standard", 0.45, None), ("rc_augmented", 1.0, None)):
+            for model, alpha in (("standard", 0.4), ("rc_augmented", 1.0)):
                 for i, m in enumerate(methods):
                     r = _sel(aug_rows, replicate="1", metric=metric, architecture=arch, method=m)[0]
                     mean = r["standard_mean"] if model == "standard" else r["rc_aug_mean"]
@@ -172,14 +176,43 @@ def fig_e(plt, aug_rows, methods, out):
                            label=f"{arch[0]}, {'RC-aug.' if model == 'rc_augmented' else 'standard'}" if i == 0 else None)
                     ax.errorbar(x, mean, yerr=sd, color="k", lw=0.5, capsize=1)
                 k += 1
+        ax.axhline(0, color="0.3", lw=0.5)
         ax.set_xticks(range(len(methods)))
-        ax.set_xticklabels([SHORT_M[m] for m in methods], rotation=0)
+        ax.set_xticklabels([SHORT_M[m] for m in methods], rotation=45, ha="right")
         ax.set_ylabel(lab, fontsize=6.5)
-        ax.set_ylim(0, 1.05)
-    axes[0].legend(ncol=4, frameon=False, loc="upper center", bbox_to_anchor=(1.1, 1.2))
-    fig.tight_layout()
+        ax.set_ylim(*ylim)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, ncol=4, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.06))
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     _save(fig, out, "fig_E_strand_consistency")
     plt.close(fig)
+
+
+def make_from_csv(results_dir, out_dir, config):
+    """Rebuild all figures from the saved CSVs (no re-scoring or bootstrap)."""
+    import csv
+
+    from strandxai.nn.dataset import load_records
+    from strandxai.step05.pipeline import data_dir_for
+
+    def load(name):
+        rows = list(csv.DictReader(open(Path(results_dir) / name)))
+        for r in rows:
+            for k, v in r.items():
+                if k in ("replicate", "architecture", "method", "model", "example_set", "metric", "best", "worst"):
+                    continue
+                try:
+                    r[k] = int(v) if v.lstrip("-").isdigit() else float(v)
+                except (ValueError, AttributeError):
+                    pass
+        return rows
+    records = load_records(data_dir_for(config["benchmark"]))
+    by_id = {r.record_id: r for r in records}
+    subset_ids = {L: [r.record_id for r in sorted((r for r in records if r.split == "test" and r.label == 1
+                                                  and r.length == L), key=lambda r: r.record_id)][:60]
+                  for L in (150, 300)}
+    make_all(results_dir, out_dir, config, load("per_run_localization.csv"), load("method_rankings.csv"),
+             load("rc_augmentation_effect.csv"), load("controls.csv"), None, subset_ids, by_id)
 
 
 def make_all(results_dir, out_dir, config, run_rows, rank_rows, aug_rows, ctrl, clf, subset_ids, by_id):

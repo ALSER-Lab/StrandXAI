@@ -1,0 +1,17 @@
+length_bp,example_set,method,n,p16,cov_a,cov_b,both_half,both_any,legacy_p8
+150,primary_subset60,control_oracle,60,1,1,1,1,1,1
+150,primary_subset60,control_random,60,0.111458,0.110417,0.1125,0,0.35,0.0520833
+150,primary_subset60,control_motif_scan,60,1,1,1,1,1,1
+150,primary_subset60,control_random_closed_form,60,0.106667,,,,,0.0533333
+150,full150,control_oracle,150,1,1,1,1,1,1
+150,full150,control_random,150,0.11125,0.118333,0.104167,0,0.386667,0.0616667
+150,full150,control_motif_scan,150,1,1,1,1,1,1
+150,full150,control_random_closed_form,150,0.106667,,,,,0.0533333
+300,primary_subset60,control_oracle,60,1,1,1,1,1,1
+300,primary_subset60,control_random,60,0.053125,0.0458333,0.0604167,0,0.166667,0.0270833
+300,primary_subset60,control_motif_scan,60,1,1,1,1,1,1
+300,primary_subset60,control_random_closed_form,60,0.0533333,,,,,0.0266667
+300,full150,control_oracle,150,1,1,1,1,1,1
+300,full150,control_random,150,0.0545833,0.0525,0.0566667,0,0.166667,0.0308333
+300,full150,control_motif_scan,150,1,1,1,1,1,1
+300,full150,control_random_closed_form,150,0.0533333,,,,,0.0266667

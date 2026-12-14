@@ -1,0 +1,13 @@
+architecture,method,preliminary_cpu_early_stopped_p16,n_ckpt_prelim,fixed_epoch_cluster_p16,n_ckpt_now
+B_undilated,deeplift_zero,0.75816,12,0.686389,12
+B_undilated,input_x_gradient,0.655451,12,0.502188,12
+B_undilated,integrated_gradients_uniform,0.733125,12,0.642813,12
+B_undilated,integrated_gradients_zero,0.780556,12,0.671632,12
+B_undilated,saliency_l2,0.626111,12,0.498056,12
+B_undilated,saliency_signed,0.655451,12,0.502188,12
+C_dilated,deeplift_zero,0.681632,12,0.671319,12
+C_dilated,input_x_gradient,0.622049,12,0.611701,12
+C_dilated,integrated_gradients_uniform,0.537535,12,0.526806,12
+C_dilated,integrated_gradients_zero,0.700347,12,0.68125,12
+C_dilated,saliency_l2,0.655174,12,0.64434,12
+C_dilated,saliency_signed,0.622049,12,0.611701,12
