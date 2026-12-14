@@ -126,7 +126,7 @@ def make_all(results_dir: Path, runs: dict, config: dict[str, Any], orig_rows: l
                 ax.hlines(np.mean(bvals), xb - 0.11, xb + 0.11, color=COLOR["B_undilated"], lw=1.6, zorder=2)
                 ax.hlines(np.mean(cvals), xc - 0.11, xc + 0.11, color=COLOR["C_dilated"], lw=1.6, zorder=2)
         ax.set_xticks(range(len(groups)))
-        ax.set_xticklabels([f"{L} bp\n{MODEL_TXT[m]}" for L, m in groups])
+        ax.set_xticklabels([f"{L} bp\n{'std.' if m == 'standard' else 'RC-aug.'}" for L, m in groups])
         ax.set_ylabel(ylabel)
         ax.set_ylim(-0.02 if key == "acc_bad_spacing" else 0.45, 1.02)
         if key == "acc_bad_spacing":

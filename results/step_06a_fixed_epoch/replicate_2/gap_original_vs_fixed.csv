@@ -1,0 +1,4 @@
+endpoint,n_pairs,orig_gap_mean,orig_gap_sd,fixed_gap_mean,fixed_gap_sd,change_in_gap
+acc_bad_spacing,12,0.764506,0.107153,0.721465,0.1157,-0.0430415
+accuracy,12,0.180278,0.0592624,0.199722,0.0296259,0.0194444
+roc_auc,12,0.181222,0.0226304,0.1856,0.0214907,0.00437778

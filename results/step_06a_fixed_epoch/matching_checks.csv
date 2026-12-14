@@ -1,0 +1,13 @@
+length_bp,model,seed,initial_weights_identical,minibatch_order_identical,augmented_inputs_identical,updates_B,updates_C,updates_identical,epochs_B,epochs_C,n_parameters_B,n_parameters_C,train_seconds_B,train_seconds_C,replay_B_bitwise,replay_C_bitwise,replay_B_max_abs_weight_diff,replay_C_max_abs_weight_diff,replay_B_test_decisions_agree,replay_C_test_decisions_agree
+150,standard,0,True,True,True,1320,1320,True,60,60,163841,163841,15.6,44.6,False,True,1.39186,0,0.87,1
+150,standard,1,True,True,True,1320,1320,True,60,60,163841,163841,10.77,43.78,False,True,1.03605,0,0.816667,1
+150,standard,2,True,True,True,1320,1320,True,60,60,163841,163841,10.69,43.82,False,True,1.13124,0,0.936667,1
+150,rc_augmented,0,True,True,True,1320,1320,True,60,60,163841,163841,10.95,43.91,False,True,1.74799,0,0.9,1
+150,rc_augmented,1,True,True,True,1320,1320,True,60,60,163841,163841,11.18,43.96,False,True,1.34271,0,0.976667,1
+150,rc_augmented,2,True,True,True,1320,1320,True,60,60,163841,163841,10.75,44.03,False,True,1.47249,0,0.97,1
+300,standard,0,True,True,True,1320,1320,True,60,60,163841,163841,15.94,71.78,False,False,1.06215,2.51513,0.866667,0.956667
+300,standard,1,True,True,True,1320,1320,True,60,60,163841,163841,15.64,71.08,False,False,1.01646,2.60826,0.903333,0.95
+300,standard,2,True,True,True,1320,1320,True,60,60,163841,163841,15.79,71.11,False,False,1.38747,2.94328,0.923333,0.973333
+300,rc_augmented,0,True,True,True,1320,1320,True,60,60,163841,163841,16.31,71.75,False,False,1.438,4.25413,0.973333,0.933333
+300,rc_augmented,1,True,True,True,1320,1320,True,60,60,163841,163841,16.44,71.47,False,False,1.83379,3.61063,0.923333,0.973333
+300,rc_augmented,2,True,True,True,1320,1320,True,60,60,163841,163841,16.4,71.64,False,False,1.8986,3.19154,0.983333,0.916667
