@@ -71,16 +71,15 @@ def _curves(plt, runs, config, key: str, ylabel: str, ylim, orig_stops, name: st
             ax.set_xlim(0, config["training"]["epochs"] + 1)
             ax.set_xticks([0, 10, 20, 30, 40, 50, 60])
             ax.grid(axis="y", lw=0.3, alpha=0.4)
-            if i == len(models) - 1:
-                ax.set_xlabel("Training epoch (22 optimizer updates / epoch)")
-            if j == 0:
-                ax.set_ylabel(ylabel)
+
     handles, labels = axes[0, 0].get_legend_handles_labels()
     from matplotlib.lines import Line2D
 
     handles.append(Line2D([], [], marker="v", ls="none", color="grey", mec="black", mew=0.3, ms=3.2))
     labels.append("original early-stop epoch")
     fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.04))
+    fig.supxlabel("Training epoch (22 optimizer updates per epoch)", fontsize=7.5, y=0.0)
+    fig.supylabel(ylabel.replace("\n", " "), fontsize=7.5, x=0.0)
     fig.tight_layout(h_pad=0.6, w_pad=0.6)
     _save(fig, out, name)
     plt.close(fig)
@@ -150,7 +149,7 @@ def make_all(results_dir: Path, runs: dict, config: dict[str, Any], orig_rows: l
             ("orig_test_acc_bad_spacing", "fixed_test_acc_bad_spacing", "Test accuracy, incorrect-spacing negatives"),
             ("orig_test_accuracy", "fixed_test_accuracy", "Test accuracy, all sequences"),
         )):
-            for arch, x0 in (("B_undilated", 0.0), ("C_dilated", 1.25)):
+            for arch, x0 in (("B_undilated", 0.0), ("C_dilated", 1.7)):
                 rows = [r for r in orig_rows if r["architecture"] == arch]
                 for r in rows:
                     mk = "o" if r["model"] == "standard" else "s"
@@ -160,8 +159,9 @@ def make_all(results_dir: Path, runs: dict, config: dict[str, Any], orig_rows: l
                 if rows:
                     ax.hlines(np.mean([r[ok] for r in rows]), x0 - 0.12, x0 + 0.12, color="black", lw=1.4)
                     ax.hlines(np.mean([r[fk] for r in rows]), x0 + 0.68, x0 + 0.92, color="black", lw=1.4)
-            ax.set_xticks([0, 0.8, 1.25, 2.05])
-            ax.set_xticklabels(["B\nearly stop", "B\n60 epochs", "C\nearly stop", "C\n60 epochs"])
+            ax.set_xticks([0, 0.8, 1.7, 2.5])
+            ax.set_xlim(-0.35, 2.85)
+            ax.set_xticklabels(["B\nearly\nstop", "B\n60\nepochs", "C\nearly\nstop", "C\n60\nepochs"])
             ax.set_title(ylabel, pad=2)
             ax.set_ylim(-0.02, 1.02)
             ax.grid(axis="y", lw=0.3, alpha=0.4)

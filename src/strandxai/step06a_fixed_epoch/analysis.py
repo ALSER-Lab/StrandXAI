@@ -244,7 +244,7 @@ def run_analysis(results_dir: Path, config_path: str | None = None, *, make_figu
             seed_draws[n_boot] = rng.integers(0, len(seeds), size=(n_boot, len(seeds)))
             item_draws[n_boot] = {}
             for L in lengths:
-                any_run = runs[("B_undilated", L, models[0], seeds[0])]["_pred"]
+                any_run = next(r for k, r in runs.items() if k[1] == L)["_pred"]
                 item_draws[n_boot][L] = _stratified_indices(any_run["test_kinds"], n_boot, rng)
         sd = seed_draws[n_boot]
         # per-condition bootstrap differences, shape (n_boot,)
@@ -261,8 +261,12 @@ def run_analysis(results_dir: Path, config_path: str | None = None, *, make_figu
         strata = {}
         for L in lengths:
             for m in models:
-                cols = np.stack([per_cond[(L, m, s)] for s in seeds], 1)  # (n_boot, 3)
-                strata[(L, m)] = np.take_along_axis(cols, sd, 1).mean(1)  # resample seeds
+                present = [s for s in seeds if (L, m, s) in per_cond]
+                if not present:
+                    continue
+                cols = np.stack([per_cond[(L, m, s)] for s in present], 1)  # (n_boot, n_seeds)
+                draw = sd if len(present) == len(seeds) else rng.integers(0, len(present), size=(n_boot, len(present)))
+                strata[(L, m)] = np.take_along_axis(cols, draw, 1).mean(1)  # resample seeds
         overall = np.mean(np.stack(list(strata.values()), 1), 1)
         boot[ep] = {"per_condition": per_cond, "strata": strata, "overall": overall, "n_boot": n_boot}
 
@@ -301,6 +305,7 @@ def run_analysis(results_dir: Path, config_path: str | None = None, *, make_figu
             if L == "all":
                 row["sign_flip_p_12_conditions"] = sign_flip_p(d)
                 seed_level = [np.mean([d[i] for i, c in enumerate(conds) if c[2] == s]) for s in seeds]
+                seed_level = [x for x in seed_level if np.isfinite(x)]
                 row["seed_level_diffs"] = ";".join(f"{x:.4f}" for x in seed_level)
                 row["sign_flip_p_3_seeds"] = sign_flip_p(np.array(seed_level))
             summary_rows.append(row)
