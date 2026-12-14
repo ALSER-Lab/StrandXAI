@@ -1,0 +1,51 @@
+{
+  "_comment": "Step 6A-FixedEpoch. Answers the co-author concern that Step 6A's B-vs-C contrast was confounded by early stopping (B stopped at 17-37 epochs, C ran 29-60). Same V2-B data, splits, architectures and hyperparameters as configs/architecture_step06a.json; the ONLY change is that every run trains exactly `epochs` epochs with no early stopping and no best-checkpoint restoration. Pre-specified before any result was seen: primary endpoint = forward-orientation test accuracy on bad_spacing negatives at epoch 60, threshold 0.5, definitions as in step06a.pipeline.negative_subtype_analysis.",
+  "step": "6a_fixed_epoch",
+  "benchmark": "v2b",
+  "lengths": [150, 300],
+  "models": ["standard", "rc_augmented"],
+  "seeds": [0, 1, 2],
+  "architectures": {
+    "B_undilated": {
+      "conv_channels": [64, 64, 128, 128],
+      "kernel_sizes": [11, 7, 5, 5],
+      "dilations": [1, 1, 1, 1],
+      "fc_hidden": 64,
+      "dropout": 0.2,
+      "batch_norm": true,
+      "in_channels": 4,
+      "expected_receptive_field": 25,
+      "expected_n_parameters": 163841
+    },
+    "C_dilated": {
+      "conv_channels": [64, 64, 128, 128],
+      "kernel_sizes": [11, 7, 5, 5],
+      "dilations": [1, 2, 4, 8],
+      "fc_hidden": 64,
+      "dropout": 0.2,
+      "batch_norm": true,
+      "in_channels": 4,
+      "expected_receptive_field": 71,
+      "expected_n_parameters": 163841
+    }
+  },
+  "training": {
+    "epochs": 60,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "early_stopping": false,
+    "restore_best_checkpoint": false,
+    "threshold": 0.5,
+    "_identical_to_step06a": "epochs, batch_size, learning_rate, weight_decay, threshold, optimizer (AdamW), loss (BCEWithLogits), seeding (strandxai.nn.train.set_seed), loader construction (strandxai.nn.dataset.build_dataloaders) and RC reseeding (seed*1000+epoch)"
+  },
+  "checkpoint_epochs": [10, 20, 30, 40, 50, 60],
+  "primary_epoch": 60,
+  "primary_endpoint": "test_forward_bad_spacing_accuracy",
+  "analysis": {
+    "n_bootstrap_primary": 10000,
+    "n_bootstrap_secondary": 2000,
+    "bootstrap_seed": 6060,
+    "ci_level": 0.95
+  }
+}
