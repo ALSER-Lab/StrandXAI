@@ -1,0 +1,161 @@
+{
+  "step": "11C.1",
+  "date": "2026-12-15",
+  "branch": "step11c-archive-feasibility",
+  "scope": "archive inventory, metadata, existing numerical summaries, statistical feasibility. No code from the archive was executed; no model training or inference; no sequence processing; no new predictions.",
+  "overall_recommendation": "GO (conditional on recomputation)",
+  "overall_justification": "The archive contains a complete, balanced 4-method x 3-model x 15-locus set of per-locus attribution maps (180/180, zero missing), and the CAGI5 measured variant effects are in the public GitHub repo. No correlation, p-value or summary statistic is stored anywhere in the deposit, so Table 1 cannot be read off; it can however be recomputed exactly and deterministically, with no DNN inference. Every statistical question we care about therefore becomes answerable - but only after a recomputation step, which is Step 11C.2.",
+  "archive": {
+    "source_record": "https://zenodo.org/records/10266248",
+    "concept_doi": "10.5281/zenodo.10047747",
+    "version_doi": "10.5281/zenodo.10266248",
+    "also_present_in": "https://zenodo.org/records/10047748 (identical file, same md5)",
+    "file": "examples_CAGI5.zip",
+    "license": "MIT",
+    "bytes_downloaded": 502881712,
+    "md5_expected": "34ff0b87cf93a9de654be6451602392a",
+    "md5_actual": "34ff0b87cf93a9de654be6451602392a",
+    "md5_verified": true,
+    "uncompressed_bytes": 1299581804,
+    "entries_total": 1247,
+    "files_excluding_macosx_and_dirs": 1108,
+    "local_path": "$WORK/strandxai/step11c/archive/examples_CAGI5.zip",
+    "committed_to_git": false,
+    "disk_free_at_extraction": "556 GB on $WORK (project-shared, 92% used)"
+  },
+  "contents": {
+    "figure": 540,
+    "attribution_map": 270,
+    "surrogate_model_UNSAFE_pickle": 90,
+    "metadata": 48,
+    "mave_predictions": 45,
+    "surrogate_model_h5": 45,
+    "surrogate_coef": 45,
+    "os_cruft": 22,
+    "other": 3,
+    "precomputed_statistics": 0,
+    "note": "270 attribution-map files = 180 unique method x model x locus combinations (ISM and Saliency are stored as both .npy and .csv)."
+  },
+  "coverage": {
+    "methods": [
+      "Saliency",
+      "ISM",
+      "SQUID-Ridge",
+      "SQUID-GE"
+    ],
+    "models": [
+      "model_Basenji32_GELU_single",
+      "model_ResidualBind32_Exp_single",
+      "model_ENFORMER_agnostic_DNASE"
+    ],
+    "loci_per_model": 15,
+    "complete": true,
+    "missing_cells": 0,
+    "identical_evaluation_population": true,
+    "population_note": "All three models are evaluated on the same 15 loci with identical per-locus window lengths, so all comparisons are fully paired."
+  },
+  "ground_truth": {
+    "in_archive": false,
+    "location": "GitHub repo examples/examples_CAGI5/a_model_assets/CAGI5_info/saturation_scores/combined_<locus>.tsv",
+    "n_files": 15,
+    "total_variants": 18330,
+    "per_variant_uncertainty_column": "Confidence [0-1]",
+    "variants_with_confidence_zero": 3646,
+    "range_variants_per_locus": [
+      564,
+      1773
+    ],
+    "note": "Per-locus variant counts vary 3.1x (HBB 564 to MSMB 1773) yet Table 1 weights each locus equally."
+  },
+  "effective_sample_size": {
+    "reported_observations": 15,
+    "distinct_regulatory_elements": 14,
+    "dependent_pair": [
+      "TERT-HEK293T (rank4)",
+      "TERT-GBM (rank7)"
+    ],
+    "evidence": {
+      "identical_variant_key_set": true,
+      "n_variants_each": 771,
+      "shared_positions": 257,
+      "window_bp": 258,
+      "measured_effect_vectors_pearson_r": 0.7629,
+      "ISM_attribution_maps_bitwise_identical_all_3_models": true,
+      "saliency_maps_pearson_r": 1.0,
+      "ridge_maps_pearson_r_range": [
+        0.9899,
+        0.9927
+      ]
+    },
+    "interpretation": "Two of the 15 observations share an essentially identical predictor vector and differ only in measured ground truth. Consistent with the design (GOPHER class_idx is NaN for both; the ENFORMER head is the cell-type-agnostic DNASE track), but the dependence is real and affects all 9 published tests. Effective n <= 14."
+  },
+  "statistical_outputs": {
+    "stored_in_archive": 0,
+    "table1_means_stored": false,
+    "per_locus_correlations_stored": false,
+    "p_values_stored": false,
+    "only_persisted_output_of_the_table1_pipeline": "pearson_barplots_<model>.pdf (a figure)",
+    "repo_wide_counts": {
+      "plt_savefig_calls": 78,
+      "numeric_save_calls": 76,
+      "wilcoxon_calls": 12,
+      "mannwhitneyu_calls": 46
+    },
+    "numeric_saves_note": "The 76 numeric saves persist attribution maps (inputs to the statistics), not statistical results.",
+    "wilcoxon_tests_computed_per_model": 5,
+    "wilcoxon_tests_published_per_model": 3,
+    "computed_but_unpublished": [
+      "SQUID-Ridge vs ISM (calc_correlations.py:524)",
+      "SQUID-Ridge vs Saliency (calc_correlations.py:525)"
+    ],
+    "never_computed": [
+      "ISM vs Saliency"
+    ],
+    "second_metric_available_but_disabled": "Spearman (calc_correlations.py:301-304, gated by `spearman = False` at line 74)"
+  },
+  "research_question": {
+    "question": "Does Saliency favour ResidualBind-32 while ISM, SQUID-Ridge and SQUID-GE favour Basenji-32?",
+    "pattern_confirmed_in_published_means": true,
+    "deltas_ResidualBind_minus_Basenji": {
+      "Saliency": 0.0119,
+      "ISM": -0.0187,
+      "SQUID-Ridge": -0.0133,
+      "SQUID-GE": -0.0124
+    },
+    "interaction_saliency_vs_mean_of_others": 0.0267,
+    "testable_from_published_aggregates": false,
+    "reason_not_testable": "Table 1 supplies 8 means and zero degrees of freedom; the paper reports no cross-model test of any kind.",
+    "testable_after_recomputation": true,
+    "decision": "GO for Step 11C.2",
+    "power_caveat": "With n<=14 independent elements and an interaction of ~0.027 r, power is low. A nonsignificant result will not establish absence of an interaction."
+  },
+  "analyses": {
+    "GO": [
+      "A1 reproduce Table 1",
+      "A2 per-locus dispersion",
+      "A3 recover 2 unpublished tests",
+      "A4 test the 0.0012 inversion",
+      "A5 method x model interaction (our research question)",
+      "A6 cross-metric Pearson vs Spearman",
+      "A8 correct TERT pseudo-replication",
+      "A9 multiplicity-corrected re-analysis"
+    ],
+    "NO_GO": [
+      "A7 cross-metric using the paper's attribution-variation metric (never computed on CAGI5)",
+      "A10 read per-locus values off published material (they exist only as a plot)"
+    ]
+  },
+  "safety": {
+    "archive_code_executed": false,
+    "pickles_present": 90,
+    "pickles_loaded": false,
+    "npy_loaded_with_allow_pickle": false,
+    "note": "ridge_model.pkl and mavenn_model.pickle were inventoried by name only. Unpickling executes arbitrary code and was not done. All .npy reads used allow_pickle=False."
+  },
+  "unresolved": [
+    "Whether recomputed means will match the published 4-dp values has NOT been tested; the gauge/centering convention (gauge='wildtype') and the exact variant-to-position mapping must be reproduced first. This is the first task of Step 11C.2.",
+    "The authors' own printed p-values are permanently unrecoverable from the deposit; any value we obtain is our recomputation, not theirs.",
+    "Whether the Version-of-Record supplementary differs from the author-site PDF retrieved here.",
+    "Why the two TERT entries yield bitwise-identical ISM maps under ENFORMER despite differing class_idx (HEK293 vs glioblastoma) - consistent with the agnostic DNASE head, but not confirmed from documentation."
+  ]
+}
