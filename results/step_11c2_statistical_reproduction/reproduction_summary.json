@@ -1,0 +1,20 @@
+{
+  "cells": 12,
+  "exact_match_4dp": 12,
+  "within_0p0005": 12,
+  "within_0p005": 12,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "median_abs_diff": 0.0,
+  "per_model_max_abs_diff": {
+    "Basenji-32": 0.0,
+    "ResidualBind-32": 0.0,
+    "Enformer": 0.0
+  },
+  "per_method_max_abs_diff": {
+    "Saliency": 0.0,
+    "ISM": 0.0,
+    "SQUID-Ridge": 0.0,
+    "SQUID-GE": 0.0
+  }
+}

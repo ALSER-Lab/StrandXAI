@@ -9,6 +9,8 @@
 
 ---
 
+> **Update (2026-12-15, Step 11C.2).** The recomputation this report made every GO conditional on **has now been run and passed**: all 12 published means reproduce exactly (max \|Δ\| = 0.0000 at 4 dp). Two corrections follow from it — the Enformer wild-type file `CAGI5_onehots_centered_393216.h5` is **absent from the public repo** (A1's "missing: none" was wrong; a validated substitute exists), and three line references cited here were off (296-299 -> 301-304, 301-304 -> 307-310, 538 -> 540). See `reports/step_11c2_statistical_reproduction.md`.
+
 ## 0. Headline
 
 ## GO — conditional on a recomputation step
@@ -33,7 +35,7 @@ The review was right on all five points, and **three of them were errors in my S
 | 4 | 15 observations = 14 distinct elements | **Confirmed, and stronger than stated** | See §1.4 |
 | 5 | A failed DOI retrieval does not establish a broken DOI | **Confirmed — I was wrong** | See §1.5 |
 
-### 1.1 The Ridge-vs-ISM test was computed and withheld, not omitted
+### 1.1 The Ridge-vs-ISM test was computed but not reported
 
 The authors' public analysis script computes **five** paired Wilcoxon tests per model:
 
@@ -42,10 +44,12 @@ The authors' public analysis script computes **five** paired Wilcoxon tests per 
 | `ADD_diff_ISM` | SQUID-GE − ISM | 532 | yes (star band) |
 | `ADD_diff_SAL` | SQUID-GE − Saliency | 533 | yes (star band) |
 | `ADD_diff_ADD_L` | SQUID-GE − SQUID-Ridge | 538 | yes (star band) |
-| **`ADD_diff_ISM_L`** | **SQUID-Ridge − ISM** | **524** | **NO** |
-| **`ADD_diff_SAL_L`** | **SQUID-Ridge − Saliency** | **525** | **NO** |
+| **`ADD_diff_ISM_L`** | **SQUID-Ridge − ISM** | **524** | **not reported** |
+| **`ADD_diff_SAL_L`** | **SQUID-Ridge − Saliency** | **525** | **not reported** |
 
-**Five computed, three published.** My Step 11B wording ("the untested 9 include the pair that inverts") implied the comparison was never made. It was made. The accurate finding is **selective reporting of a computed test** — a stronger and more citable observation than the one I originally recorded, and one that only inspection of the code could have produced.
+**Five computed, three reported.** My Step 11B wording ("the untested 9 include the pair that inverts") implied the comparison was never made. It was made. The accurate, observable finding is that **two computed tests do not appear in the paper** — a more precise statement than the one I originally recorded, and one only inspection of the code could have produced.
+
+> **Correction (2026-12-15, Step 11C.2).** Earlier wording in Steps 11B and 11C.1 described these results as "withheld" and as "selective reporting". **Both assert intent, which is not supported by any evidence available to me and is withdrawn.** What is observable is only that the code computes five tests and the paper reports three. Reasons for that difference are not recoverable from code or deposit, and none is claimed. Routine explanations — scope, length limits, reviewer-driven edits — are at least as consistent with the evidence.
 
 ISM vs Saliency is the only within-model pair neither computed nor published.
 
@@ -260,7 +264,7 @@ Three constraints remain non-negotiable. It is a **method paper, not a benchmark
 In order:
 1. **Validate the recomputation first.** Reproduce the 12 Table 1 means to 4 dp. Everything downstream is contingent on this, and it may fail.
 2. Recover the 15 per-locus values per method × model, **with dispersion** (A2).
-3. Re-run all 18 within-model pairs **two-sided, Holm-corrected**, including the two the authors computed and withheld (A3, A9).
+3. Re-run all 18 within-model pairs **two-sided, Holm-corrected**, including the two computed but not reported (A3, A9).
 4. Test the research question — the method × model interaction — with a **pre-specified equivalence margin** (A5), and the 0.0012 inversion likewise (A4).
 5. Run the **Pearson vs Spearman** cross-metric comparison (A6).
 6. Report everything at **effective n = 14**, with n = 15 as a sensitivity analysis (A8).

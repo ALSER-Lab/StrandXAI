@@ -1,0 +1,13 @@
+model,method,published,reproduced_n15,abs_diff,signed_diff,match_4dp,within_0p0005,within_0p005,n_observations,n_distinct_elements,reproduced_n14_elements,sd_across_loci,min_locus_r,max_locus_r,reproduced_full_precision,signed_diff_full_precision
+Basenji-32,Saliency,0.2727,0.2727,0.0,0.0,True,True,True,15,14,0.2628,0.1392,0.048,0.4777,0.272738189452,3.819e-05
+Basenji-32,ISM,0.3575,0.3575,0.0,0.0,True,True,True,15,14,0.3391,0.1664,0.1356,0.6501,0.357533869813,3.387e-05
+Basenji-32,SQUID-Ridge,0.37,0.37,0.0,-0.0,True,True,True,15,14,0.3527,0.1571,0.1597,0.6436,0.369994121177,-5.879e-06
+Basenji-32,SQUID-GE,0.4036,0.4036,0.0,-0.0,True,True,True,15,14,0.3883,0.1639,0.1742,0.651,0.403596116484,-3.884e-06
+ResidualBind-32,Saliency,0.2846,0.2846,0.0,-0.0,True,True,True,15,14,0.2843,0.1188,0.0663,0.5198,0.284566097108,-3.390e-05
+ResidualBind-32,ISM,0.3388,0.3388,0.0,0.0,True,True,True,15,14,0.3259,0.1617,0.1209,0.6059,0.338814616095,1.462e-05
+ResidualBind-32,SQUID-Ridge,0.3567,0.3567,0.0,0.0,True,True,True,15,14,0.3415,0.1606,0.1395,0.6151,0.356719122238,1.912e-05
+ResidualBind-32,SQUID-GE,0.3912,0.3912,0.0,0.0,True,True,True,15,14,0.3787,0.1637,0.1493,0.6551,0.391208654698,8.655e-06
+Enformer,Saliency,0.2977,0.2977,0.0,-0.0,True,True,True,15,14,0.2873,0.1852,-0.1391,0.5679,0.297651191953,-4.881e-05
+Enformer,ISM,0.4498,0.4498,0.0,0.0,True,True,True,15,14,0.4358,0.2253,-0.1275,0.7164,0.449833885930,3.389e-05
+Enformer,SQUID-Ridge,0.4486,0.4486,0.0,0.0,True,True,True,15,14,0.4344,0.2229,-0.139,0.714,0.448640529752,4.053e-05
+Enformer,SQUID-GE,0.4801,0.4801,0.0,0.0,True,True,True,15,14,0.4677,0.2235,-0.1208,0.7381,0.480125334468,2.533e-05
