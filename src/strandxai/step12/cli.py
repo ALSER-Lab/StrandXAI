@@ -246,14 +246,50 @@ def smoke(model_keys: list[str], out_dir: Path, device: str, batch_size: int) ->
             entry["single_vs_batched_max_delta"] = delta
             entry["single_vs_batched_ok"] = delta < 1e-3
 
-            # Padding leakage, explicitly: pooling a short sequence alongside a
-            # long one must not change its representation.
-            short = probe_sequences[0][:60]
-            alone = encoder.pooled([short], "mean", 1)
-            with_long = encoder.pooled([short, probe_sequences[1]], "mean", 2)[:1]
-            pad_delta = float(np.abs(alone - with_long).max())
+            # Padding leakage, measured deliberately by mixing lengths. The
+            # production guard refuses this, so it is switched off just here.
+            # A model that fails this is NOT disqualified: every Step 12 batch
+            # is 150 bp, so padding never occurs in the real run. The number is
+            # recorded because it says what WOULD go wrong if it ever did.
+            _saved_guard = encoder.require_uniform_length
+            encoder.require_uniform_length = False
+            try:
+                short = probe_sequences[0][:60]
+                alone = encoder.pooled([short], "mean", 1)
+                with_long = encoder.pooled([short, probe_sequences[1]], "mean", 2)[:1]
+                pad_delta = float(np.abs(alone - with_long).max())
+            finally:
+                encoder.require_uniform_length = _saved_guard
             entry["padding_leakage_max_delta"] = pad_delta
             entry["padding_leakage_ok"] = pad_delta < 1e-3
+            entry["padding_side"] = encoder.tokenizer.padding_side
+            entry["uniform_length_guard_active"] = True
+
+            entry["pad_policy"] = spec.pad_policy
+            # The guard must fire on a mixed-length batch for a forbid-policy
+            # model, and must NOT fire for one that legitimately allows right
+            # masked padding.
+            try:
+                encoder.pooled([probe_sequences[0], probe_sequences[0][:60]], "mean", 2)
+                entry["mixed_length_batch_refused"] = False
+            except RuntimeError:
+                entry["mixed_length_batch_refused"] = True
+            entry["pad_policy_behaves_as_declared"] = (
+                entry["mixed_length_batch_refused"] == (spec.pad_policy == "forbid")
+            )
+
+            # Does a 150 bp input always give the same token count? A k-mer or
+            # single-nucleotide tokenizer does; a BPE tokenizer does NOT, which
+            # decides whether padding is ever needed at all.
+            counts = sorted(
+                {
+                    int(encoder.tokenize([r.sequence])["input_ids"].shape[1])
+                    for r in train[:64]
+                }
+            )
+            entry["token_counts_over_64_sequences"] = counts
+            entry["token_count_is_constant"] = len(counts) == 1
+            entry["departures"] = list(getattr(encoder, "departures", []))
 
             # RC twice restores the input.
             entry["rc_twice_restores_input"] = all(

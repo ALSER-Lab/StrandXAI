@@ -26,8 +26,10 @@ limitation of the primary readout and is labelled wherever it matters.
 
 from __future__ import annotations
 
+import contextlib
+import sys
 from dataclasses import dataclass
-from typing import Iterable, Iterator
+from typing import Iterator
 
 import numpy as np
 
@@ -55,13 +57,45 @@ def revcomp(sequence: str) -> str:
 
 @dataclass(frozen=True)
 class EncoderSpec:
-    """A pinned checkpoint. ``revision`` is never allowed to float."""
+    """A pinned checkpoint. ``revision`` is never allowed to float.
+
+    ``loader`` records how the checkpoint must be instantiated. Each value is a
+    documented departure forced by the checkpoint itself, not a preference:
+
+    ``automodel``
+        Plain ``AutoModel``. Works when the repo registers one.
+    ``nt_esm``
+        Nucleotide Transformer repos register ``AutoModelForMaskedLM``,
+        ``AutoModelForTokenClassification`` and
+        ``AutoModelForSequenceClassification`` in ``auto_map`` but **no**
+        ``AutoModel``, so ``AutoModel`` cannot resolve them. The masked-LM
+        wrapper is loaded and its ``.esm`` encoder submodule is used, which
+        avoids instantiating a randomly initialised classifier head that would
+        play no part in a frozen-encoder study.
+    ``dnabert2``
+        ``bert_layers.BertModel`` inherits ``config_class`` from the *stock*
+        ``transformers`` ``BertConfig`` via ``BertPreTrainedModel``, while
+        ``auto_map`` points ``AutoConfig`` at the repo's *own* ``BertConfig``.
+        transformers refuses the mismatch. Passing an explicitly constructed
+        stock ``BertConfig`` (which preserves the repo's extra fields, such as
+        ``alibi_starting_size``) satisfies the check without patching the
+        remote code.
+    """
 
     key: str
     model_id: str
     revision: str
     has_cls: bool
+    loader: str = "automodel"
     trust_remote_code: bool = True
+    #: ``forbid``  -- refuse any batch that needs padding. Required for a model
+    #: that pads on the LEFT and/or returns no attention mask, because then the
+    #: pads sit in the model's context and contaminate content representations.
+    #: ``allow_right_masked`` -- padding is permitted because the tokenizer pads
+    #: on the right AND emits an attention_mask, so a bidirectional encoder
+    #: never attends to a pad. Needed for BPE tokenizers, whose token count
+    #: varies between sequences of identical nucleotide length.
+    pad_policy: str = "forbid"
 
     @property
     def short(self) -> str:
@@ -74,18 +108,22 @@ SPECS: dict[str, EncoderSpec] = {
         model_id="InstaDeepAI/nucleotide-transformer-v2-500m-multi-species",
         revision="06615c1660c892fc199840c18123f8385b3542a8",
         has_cls=True,
+        loader="nt_esm",
     ),
     "dnabert2": EncoderSpec(
         key="dnabert2",
         model_id="zhihan1996/DNABERT-2-117M",
         revision="7bce263b15377fc15361f52cfab88f8b586abda0",
         has_cls=True,
+        loader="dnabert2",
+        pad_policy="allow_right_masked",
     ),
     "hyenadna": EncoderSpec(
         key="hyenadna",
         model_id="LongSafari/hyenadna-small-32k-seqlen-hf",
         revision="8fe770c78eb13fe33bf81501612faeddf4d6f331",
         has_cls=False,
+        loader="automodel",
     ),
 }
 
@@ -95,12 +133,44 @@ BRIDGE_SPEC = EncoderSpec(
     model_id="InstaDeepAI/nucleotide-transformer-v2-50m-multi-species",
     revision="81b29e5786726d891dbf929404ef20adca5b36f1",
     has_cls=True,
+    loader="nt_esm",
 )
 
 
 def _chunks(items: list[str], size: int) -> Iterator[list[str]]:
     for start in range(0, len(items), size):
         yield items[start : start + size]
+
+
+@contextlib.contextmanager
+def _triton_hidden():
+    """Make ``import triton`` fail for the duration of the block.
+
+    DNABERT-2 ships ``flash_attn_triton.py`` and selects it whenever triton
+    imports *and* attention dropout is 0 — which is this checkpoint's config.
+    ROCm's PyTorch bundles ``pytorch-triton-rocm``, so the import succeeds and
+    the kernel is chosen, then fails to compile: the kernel calls
+    ``tl.dot(..., trans_b=True)``, an argument removed from modern triton.
+
+    The repo already handles a missing triton by setting
+    ``flash_attn_qkvpacked_func = None`` and using its own PyTorch attention
+    (``bert_layers.py`` lines 28-31, 124-127). Hiding triton therefore selects
+    the checkpoint's **own documented fallback** rather than patching remote
+    code or altering the model. Numerical equivalence of the two paths is
+    asserted by the repo, not independently verified here; this is recorded as
+    a departure.
+    """
+    saved = {name: sys.modules.get(name) for name in ("triton", "triton.language")}
+    try:
+        sys.modules["triton"] = None  # type: ignore[assignment]
+        sys.modules["triton.language"] = None  # type: ignore[assignment]
+        yield
+    finally:
+        for name, value in saved.items():
+            if value is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = value
 
 
 class FrozenEncoder:
@@ -112,21 +182,53 @@ class FrozenEncoder:
     would be very large for no benefit.
     """
 
-    def __init__(self, spec: EncoderSpec, device: torch.device | str = "cpu"):
-        from transformers import AutoModel, AutoTokenizer
+    def __init__(
+        self,
+        spec: EncoderSpec,
+        device: torch.device | str = "cpu",
+        *,
+        require_uniform_length: bool | None = None,
+    ):
+        from transformers import AutoModel, AutoModelForMaskedLM, AutoTokenizer
 
         self.spec = spec
+        self.departures: list[str] = []
         self.device = torch.device(device)
+        # Every batch in this step is 150 bp, so padding should never happen.
+        # HyenaDNA pads on the LEFT and returns no attention mask, and a causal
+        # model's content representations are contaminated by left padding, so
+        # a silent pad would corrupt the features. Fail loudly instead.
+        self.require_uniform_length = (
+            spec.pad_policy == "forbid"
+            if require_uniform_length is None
+            else require_uniform_length
+        )
         self.tokenizer = AutoTokenizer.from_pretrained(
             spec.model_id,
             revision=spec.revision,
             trust_remote_code=spec.trust_remote_code,
         )
-        net = AutoModel.from_pretrained(
-            spec.model_id,
-            revision=spec.revision,
-            trust_remote_code=spec.trust_remote_code,
+        common = dict(
+            revision=spec.revision, trust_remote_code=spec.trust_remote_code
         )
+        if spec.loader == "nt_esm":
+            wrapper = AutoModelForMaskedLM.from_pretrained(spec.model_id, **common)
+            net = getattr(wrapper, "esm", None)
+            if net is None:
+                raise RuntimeError(f"{spec.key}: expected an .esm encoder submodule")
+        elif spec.loader == "dnabert2":
+            from transformers import BertConfig as StockBertConfig
+
+            config = StockBertConfig.from_pretrained(spec.model_id, revision=spec.revision)
+            with _triton_hidden():
+                net = AutoModel.from_pretrained(spec.model_id, config=config, **common)
+            self.departures = [
+                "triton hidden at load time so DNABERT-2 uses its own PyTorch "
+                "attention fallback; the bundled ROCm triton is API-incompatible "
+                "with the kernel the repo ships (tl.dot trans_b)."
+            ]
+        else:
+            net = AutoModel.from_pretrained(spec.model_id, **common)
         self.net = net.to(self.device).eval()
         for parameter in self.net.parameters():
             parameter.requires_grad_(False)
@@ -154,7 +256,26 @@ class FrozenEncoder:
             padding=True,
             add_special_tokens=True,
         )
-        return {k: v.to(self.device) for k, v in encoded.items() if torch.is_tensor(v)}
+        out = {k: v.to(self.device) for k, v in encoded.items() if torch.is_tensor(v)}
+        if self.spec.pad_policy == "allow_right_masked" and len(sequences) > 1:
+            if self.tokenizer.padding_side != "right" or "attention_mask" not in out:
+                raise RuntimeError(
+                    f"{self.spec.key}: pad_policy allows padding only with RIGHT "
+                    "padding and an attention mask; this tokenizer provides "
+                    f"padding_side={self.tokenizer.padding_side!r}, "
+                    f"attention_mask={'attention_mask' in out}"
+                )
+        if self.require_uniform_length and len(sequences) > 1:
+            pad_id = getattr(self.tokenizer, "pad_token_id", None)
+            if pad_id is not None and bool((out["input_ids"] == pad_id).any()):
+                raise RuntimeError(
+                    f"{self.spec.key}: a batch required padding. Every Step 12 batch "
+                    "is 150 bp, so this means sequences of unequal tokenised length "
+                    "were mixed. Padding is refused because this tokenizer pads on "
+                    f"the {self.tokenizer.padding_side} and the model's content "
+                    "representations would be contaminated."
+                )
+        return out
 
     def content_mask(self, input_ids: torch.Tensor, attention_mask: torch.Tensor | None):
         """True where a token is real content: not padding and not special."""

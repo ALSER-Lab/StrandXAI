@@ -1,0 +1,341 @@
+{
+  "provenance": {
+    "sequences_jsonl_sha256": "aa91474395d8a66462a885c875f37a014bf12a71d6cb112b456f69d449728ccf",
+    "sequences_jsonl_expected": "aa91474395d8a66462a885c875f37a014bf12a71d6cb112b456f69d449728ccf",
+    "sequences_jsonl_match": true,
+    "subset60_sha256": "dfdc1a84189508b4c49bb80c4e14c70ac3e70ffaf5534439ef703317639d1add",
+    "subset60_expected": "dfdc1a84189508b4c49bb80c4e14c70ac3e70ffaf5534439ef703317639d1add",
+    "subset60_matches_step06a_manifest": true,
+    "subset60_first": "L150-v2b-p00011-pos",
+    "subset60_last": "L150-v2b-p00408-pos",
+    "n_records_150": 2000,
+    "reused_benchmark": "The v2b test split was evaluated in Steps 5, 6A, 6A-FixedEpoch, 6A-MatchedXAI and 6B. It is a REUSED benchmark, not a sealed holdout."
+  },
+  "masks": {
+    "n_positives": 1000,
+    "all_combined_size_16": true,
+    "motifs_disjoint": true,
+    "rc_mask_flips_back_to_forward": true,
+    "rc_motif_text_is_revcomp_of_forward": true,
+    "negative_masks_all_zero": true,
+    "all_sequences_150bp": true,
+    "alphabet": [
+      "A",
+      "C",
+      "G",
+      "T"
+    ]
+  },
+  "pairing": {
+    "n_bad_spacing_pairs": 333,
+    "n_matched_background_and_motifs": 333,
+    "fraction_matched": 1.0,
+    "n_composition_preserved": 333,
+    "bad_gap_min": 31,
+    "bad_gap_max": 60,
+    "valid_gap_range": [
+      10,
+      30
+    ],
+    "bad_gaps_all_outside_valid_range": true
+  },
+  "device": "cuda",
+  "models": {
+    "nt500m": {
+      "model_id": "InstaDeepAI/nucleotide-transformer-v2-500m-multi-species",
+      "revision": "06615c1660c892fc199840c18123f8385b3542a8",
+      "load_seconds": 17.04,
+      "n_parameters": 493084113,
+      "status": "ok",
+      "tokenization": {
+        "n_tokens": 26,
+        "n_content_tokens": 25,
+        "n_special_tokens": 1,
+        "special_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "hidden_size": 1024,
+        "tokens_head": [
+          "<cls>",
+          "AATAGG",
+          "CTCTGC",
+          "CATACA",
+          "TGGGTT",
+          "CTATCA"
+        ],
+        "tokens_tail": [
+          "ATCCTC",
+          "CGCTTC",
+          "TGACGG"
+        ],
+        "unk_count": 0,
+        "roundtrip_covers_input": true,
+        "no_truncation_vs_longer_input": true
+      },
+      "deterministic_eval": true,
+      "max_abs_determinism_delta": 0.0,
+      "single_vs_batched_max_delta": 2.2411346435546875e-05,
+      "single_vs_batched_ok": true,
+      "padding_leakage_max_delta": 2.384185791015625e-06,
+      "padding_leakage_ok": true,
+      "padding_side": "right",
+      "uniform_length_guard_active": true,
+      "pad_policy": "forbid",
+      "mixed_length_batch_refused": true,
+      "pad_policy_behaves_as_declared": true,
+      "token_counts_over_64_sequences": [
+        26
+      ],
+      "token_count_is_constant": true,
+      "departures": [],
+      "rc_twice_restores_input": true,
+      "finite_outputs": true,
+      "constant_output": false,
+      "hidden_size": 1024,
+      "cls_pooling_available": true,
+      "cls_differs_from_mean": true,
+      "seconds_per_128_sequences": 0.158,
+      "peak_memory_mb": 2150.8
+    },
+    "dnabert2": {
+      "model_id": "zhihan1996/DNABERT-2-117M",
+      "revision": "7bce263b15377fc15361f52cfab88f8b586abda0",
+      "load_seconds": 1.17,
+      "n_parameters": 117068544,
+      "status": "ok",
+      "tokenization": {
+        "n_tokens": 36,
+        "n_content_tokens": 34,
+        "n_special_tokens": 2,
+        "special_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "hidden_size": 768,
+        "tokens_head": [
+          "[CLS]",
+          "AA",
+          "TAGG",
+          "CTCTG",
+          "CCATA",
+          "CATG"
+        ],
+        "tokens_tail": [
+          "CTGA",
+          "CGG",
+          "[SEP]"
+        ],
+        "unk_count": 0,
+        "roundtrip_covers_input": true,
+        "no_truncation_vs_longer_input": true
+      },
+      "deterministic_eval": true,
+      "max_abs_determinism_delta": 0.0,
+      "single_vs_batched_max_delta": 2.1457672119140625e-06,
+      "single_vs_batched_ok": true,
+      "padding_leakage_max_delta": 2.9802322387695312e-06,
+      "padding_leakage_ok": true,
+      "padding_side": "right",
+      "uniform_length_guard_active": true,
+      "pad_policy": "allow_right_masked",
+      "mixed_length_batch_refused": false,
+      "pad_policy_behaves_as_declared": true,
+      "token_counts_over_64_sequences": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "token_count_is_constant": false,
+      "departures": [
+        "triton hidden at load time so DNABERT-2 uses its own PyTorch attention fallback; the bundled ROCm triton is API-incompatible with the kernel the repo ships (tl.dot trans_b)."
+      ],
+      "rc_twice_restores_input": true,
+      "finite_outputs": true,
+      "constant_output": false,
+      "hidden_size": 768,
+      "cls_pooling_available": true,
+      "cls_differs_from_mean": true,
+      "seconds_per_128_sequences": 0.067,
+      "peak_memory_mb": 2006.3
+    },
+    "hyenadna": {
+      "model_id": "LongSafari/hyenadna-small-32k-seqlen-hf",
+      "revision": "8fe770c78eb13fe33bf81501612faeddf4d6f331",
+      "load_seconds": 0.11,
+      "n_parameters": 3277568,
+      "status": "ok",
+      "tokenization": {
+        "n_tokens": 151,
+        "n_content_tokens": 150,
+        "n_special_tokens": 1,
+        "special_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "hidden_size": 256,
+        "tokens_head": [
+          "A",
+          "A",
+          "T",
+          "A",
+          "G",
+          "G"
+        ],
+        "tokens_tail": [
+          "G",
+          "G",
+          "[SEP]"
+        ],
+        "unk_count": 0,
+        "roundtrip_covers_input": true,
+        "no_truncation_vs_longer_input": true
+      },
+      "deterministic_eval": true,
+      "max_abs_determinism_delta": 0.0,
+      "single_vs_batched_max_delta": 4.76837158203125e-07,
+      "single_vs_batched_ok": true,
+      "padding_leakage_max_delta": 2.1796717643737793,
+      "padding_leakage_ok": false,
+      "padding_side": "left",
+      "uniform_length_guard_active": true,
+      "pad_policy": "forbid",
+      "mixed_length_batch_refused": true,
+      "pad_policy_behaves_as_declared": true,
+      "token_counts_over_64_sequences": [
+        151
+      ],
+      "token_count_is_constant": true,
+      "departures": [],
+      "rc_twice_restores_input": true,
+      "finite_outputs": true,
+      "constant_output": false,
+      "hidden_size": 256,
+      "cls_pooling_available": false,
+      "seconds_per_128_sequences": 0.045,
+      "peak_memory_mb": 514.4
+    },
+    "nt50m": {
+      "model_id": "InstaDeepAI/nucleotide-transformer-v2-50m-multi-species",
+      "revision": "81b29e5786726d891dbf929404ef20adca5b36f1",
+      "load_seconds": 0.47,
+      "n_parameters": 53534401,
+      "status": "ok",
+      "tokenization": {
+        "n_tokens": 26,
+        "n_content_tokens": 25,
+        "n_special_tokens": 1,
+        "special_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "hidden_size": 512,
+        "tokens_head": [
+          "<cls>",
+          "AATAGG",
+          "CTCTGC",
+          "CATACA",
+          "TGGGTT",
+          "CTATCA"
+        ],
+        "tokens_tail": [
+          "ATCCTC",
+          "CGCTTC",
+          "TGACGG"
+        ],
+        "unk_count": 0,
+        "roundtrip_covers_input": true,
+        "no_truncation_vs_longer_input": true
+      },
+      "deterministic_eval": true,
+      "max_abs_determinism_delta": 0.0,
+      "single_vs_batched_max_delta": 1.9073486328125e-06,
+      "single_vs_batched_ok": true,
+      "padding_leakage_max_delta": 1.430511474609375e-06,
+      "padding_leakage_ok": true,
+      "padding_side": "right",
+      "uniform_length_guard_active": true,
+      "pad_policy": "forbid",
+      "mixed_length_batch_refused": true,
+      "pad_policy_behaves_as_declared": true,
+      "token_counts_over_64_sequences": [
+        26
+      ],
+      "token_count_is_constant": true,
+      "departures": [],
+      "rc_twice_restores_input": true,
+      "finite_outputs": true,
+      "constant_output": false,
+      "hidden_size": 512,
+      "cls_pooling_available": true,
+      "cls_differs_from_mean": true,
+      "seconds_per_128_sequences": 0.036,
+      "peak_memory_mb": 321.9
+    }
+  },
+  "trivial_all_negative": {
+    "n": 300,
+    "n_positive": 150,
+    "n_bad_spacing": 49,
+    "valid_positive_recall": 0.0,
+    "invalid_gap_rejection": 1.0,
+    "balanced_accuracy_pos_vs_bad": 0.5,
+    "auroc_pos_vs_bad": 0.5,
+    "auroc_overall": 0.5,
+    "overall_accuracy": 0.5,
+    "predicted_positive_rate": 0.0,
+    "prob_min": 0.0,
+    "prob_max": 0.0,
+    "prob_sd": 0.0,
+    "constant_output": true,
+    "accuracy_a_only": 1.0,
+    "n_a_only": 40,
+    "accuracy_b_only": 1.0,
+    "n_b_only": 61,
+    "accuracy_bad_spacing": 1.0
+  },
+  "trivial_all_positive": {
+    "n": 300,
+    "n_positive": 150,
+    "n_bad_spacing": 49,
+    "valid_positive_recall": 1.0,
+    "invalid_gap_rejection": 0.0,
+    "balanced_accuracy_pos_vs_bad": 0.5,
+    "auroc_pos_vs_bad": 0.5,
+    "auroc_overall": 0.5,
+    "overall_accuracy": 0.5,
+    "predicted_positive_rate": 1.0,
+    "prob_min": 1.0,
+    "prob_max": 1.0,
+    "prob_sd": 0.0,
+    "constant_output": true,
+    "accuracy_a_only": 0.0,
+    "n_a_only": 40,
+    "accuracy_b_only": 0.0,
+    "n_b_only": 61,
+    "accuracy_bad_spacing": 0.0
+  },
+  "scorer_controls": {
+    "oracle_p16_mean": 1.0,
+    "random_p16_mean": 0.10729166666666666,
+    "random_closed_form": 0.10666666666666667
+  }
+}
