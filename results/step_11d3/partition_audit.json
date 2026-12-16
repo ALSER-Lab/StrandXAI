@@ -1,0 +1,24 @@
+{
+  "barcode_count_distribution": {
+    "10": 4297,
+    "4": 118,
+    "5": 199,
+    "6": 338,
+    "7": 544,
+    "8": 1007,
+    "9": 1921
+  },
+  "barcode_surplus_of_second_half": {
+    "max": 4,
+    "mean": 1.264957264957265,
+    "median": 1.0,
+    "min": 0
+  },
+  "config_groups_examined": 8424,
+  "config_groups_with_odd_barcode_count": 2664,
+  "direction_note": "_halves returns a[:n//2], a[n//2:], so the SECOND half is the larger one when the count is odd. In 11D.2 the shared comparison used half-1 for BOTH replicates while the disjoint comparison used half-1 and half-2, so the disjoint arm carried >= as many barcodes as the shared arm. The \"matched for barcode count\" claim is therefore inexact, but the imbalance FAVOURS the disjoint arm and cannot by itself explain a lower disjoint correlation.",
+  "instances_usable_for_split": 2106,
+  "instances_with_unequal_total_halves": 1493,
+  "pct_config_groups_odd": 31.624,
+  "pct_instances_unequal": 70.893
+}

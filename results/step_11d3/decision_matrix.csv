@@ -1,0 +1,8 @@
+requirement,evidence,status,threshold,verdict
+Interaction reproducible per genomic instance,"r_DD = 0.0737 [0.0479, 0.0982] at m=4.33; <=0.055 at every m in 2..5",EMPIRICAL,0.25,FAIL
+Interaction reproducible per motif combination,"r_DD = 0.0765 [0.0043, 0.1520]",EMPIRICAL,0.25,FAIL
+Overall reporter activity reproducible,"r_DD = 0.8898 [0.8793, 0.8985]",EMPIRICAL,0.50,PASS
+Reduction attributable to the shared denominator alone,denominator 0.4456 vs barcodes 0.6739 - barcodes dominate,EMPIRICAL,n/a,FAIL (11D.2 claim refuted)
+Full-depth extrapolation identified,"1/m model intercept -10.87, must be 1.0; R2 0.884",MODEL CHECK,intercept~1,FAIL -> UNIDENTIFIED
+Published normalization changes the conclusion,"reconstructed published (divide,log) r_DD = 0.0637 vs ours 0.0739",RECONSTRUCTED,n/a,NO - same conclusion
+"Depth that would reach the 0.25 floor (1/m law, unvalidated)",16.4 barcodes/config needed vs 8.98 available (49.2 for 0.50),MODEL-DEPENDENT,8.98 available,FAIL

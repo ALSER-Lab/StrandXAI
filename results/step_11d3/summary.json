@@ -1,0 +1,248 @@
+{
+  "EMPIRICAL": {
+    "activity": {
+      "DD": 0.8900093668562175,
+      "DS": 0.8521002994147021,
+      "SD": 0.889479598838136,
+      "SS": 0.9820532269322003
+    },
+    "bootstrap_activity": {
+      "DD": {
+        "ci_hi": 0.8985246857412711,
+        "ci_lo": 0.879340551236614,
+        "mean": 0.8897549937673783,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "DS": {
+        "ci_hi": 0.8626019547751942,
+        "ci_lo": 0.8393344088848511,
+        "mean": 0.8518615544193099,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "SD": {
+        "ci_hi": 0.8973219208785479,
+        "ci_lo": 0.8800996748785453,
+        "mean": 0.8892818702398554,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "SS": {
+        "ci_hi": 0.9833510262284043,
+        "ci_lo": 0.9806874445278887,
+        "mean": 0.9820146755137994,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "barcode_contribution_SS_minus_DS": {
+        "ci_hi": 0.1414669610333276,
+        "ci_lo": 0.12058160018586878,
+        "mean": 0.13015312109448957,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "denominator_contribution_SS_minus_SD": {
+        "ci_hi": 0.10089301577608827,
+        "ci_lo": 0.08587239309559822,
+        "mean": 0.09273280527394402,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "reduction_SS_minus_DD": {
+        "ci_hi": 0.10134401742988874,
+        "ci_lo": 0.0843077383592149,
+        "mean": 0.0922596817464211,
+        "n_boot": 1000,
+        "n_clusters": 239
+      }
+    },
+    "bootstrap_dmc": {
+      "DD": {
+        "ci_hi": 0.15204125194685122,
+        "ci_lo": 0.004334240468309252,
+        "mean": 0.07645252437341644,
+        "n_boot": 500,
+        "n_clusters": 239
+      },
+      "DS": {
+        "ci_hi": 0.24795691648268406,
+        "ci_lo": 0.14901689169799995,
+        "mean": 0.19883883759006996,
+        "n_boot": 500,
+        "n_clusters": 239
+      },
+      "SD": {
+        "ci_hi": 0.44829515896937194,
+        "ci_lo": 0.3786574160905265,
+        "mean": 0.4133751977702039,
+        "n_boot": 500,
+        "n_clusters": 239
+      },
+      "SS": {
+        "ci_hi": 0.8760529892067526,
+        "ci_lo": 0.8502373778969335,
+        "mean": 0.8631463778230852,
+        "n_boot": 500,
+        "n_clusters": 239
+      },
+      "barcode_contribution_SS_minus_DS": {
+        "ci_hi": 0.7041418353104681,
+        "ci_lo": 0.6230903764876797,
+        "mean": 0.6643075402330153,
+        "n_boot": 500,
+        "n_clusters": 239
+      },
+      "denominator_contribution_SS_minus_SD": {
+        "ci_hi": 0.47789152117627803,
+        "ci_lo": 0.41997306852529787,
+        "mean": 0.4497711800528814,
+        "n_boot": 500,
+        "n_clusters": 239
+      },
+      "reduction_SS_minus_DD": {
+        "ci_hi": 0.8518570872265746,
+        "ci_lo": 0.7201337198591019,
+        "mean": 0.7866938534496688,
+        "n_boot": 500,
+        "n_clusters": 239
+      }
+    },
+    "bootstrap_instance": {
+      "DD": {
+        "ci_hi": 0.09821922333283484,
+        "ci_lo": 0.04787275146594338,
+        "mean": 0.07370822957305076,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "DS": {
+        "ci_hi": 0.2133779349763805,
+        "ci_lo": 0.1751772937447637,
+        "mean": 0.19472207621972945,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "SD": {
+        "ci_hi": 0.4380958826687554,
+        "ci_lo": 0.40918822242626746,
+        "mean": 0.4230502055686024,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "SS": {
+        "ci_hi": 0.8759370407069924,
+        "ci_lo": 0.8607335457333402,
+        "mean": 0.8686553688896657,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "barcode_contribution_SS_minus_DS": {
+        "ci_hi": 0.6913988116740771,
+        "ci_lo": 0.6562883151744459,
+        "mean": 0.6739332926699363,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "denominator_contribution_SS_minus_SD": {
+        "ci_hi": 0.45793889191139514,
+        "ci_lo": 0.4329554755846323,
+        "mean": 0.44560516332106326,
+        "n_boot": 1000,
+        "n_clusters": 239
+      },
+      "reduction_SS_minus_DD": {
+        "ci_hi": 0.8201336035089214,
+        "ci_lo": 0.7724929397699264,
+        "mean": 0.7949471393166149,
+        "n_boot": 1000,
+        "n_clusters": 239
+      }
+    },
+    "interaction": {
+      "DD": 0.07385952560219951,
+      "DS": 0.19511424241867728,
+      "SD": 0.42299463275097104,
+      "SS": 0.868747322266811
+    }
+  },
+  "MODEL_DEPENDENT": {
+    "activity_full_depth": {
+      "components_at_measured_depth": {
+        "replicate_specific": 0.01794677306779968,
+        "shared_barcode_and_denominator": 0.09204386007598286,
+        "true_signal": 0.8900093668562175
+      },
+      "k": 3,
+      "limit_many_replicates_full_depth": 0.952482750694152,
+      "m_full": 8.976495726495726,
+      "m_measured": 4.330128205128205,
+      "reliability_k_replicate_mean_full_depth": 0.9495502404813678,
+      "single_replicate_full_depth": 0.9437390603196824
+    },
+    "depth_curve_n_instances_common": 476,
+    "depth_curve_r_SS": {
+      "2": 0.9195360000722199,
+      "3": 0.9274601338765164,
+      "4": 0.9314744131558713,
+      "5": 0.9357720088207065
+    },
+    "depth_fit": {
+      "intercept": -10.865159352064675,
+      "m_used": [
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "max_abs_residual": 7.42156069432113,
+      "n_points": 4,
+      "r2_of_linearisation": 0.8839494315980004,
+      "r_used": [
+        0.01806990611181343,
+        0.042693065568661745,
+        0.05446393528010715,
+        0.050006495957815034
+      ],
+      "slope_s2_over_vT": 125.12918298960618,
+      "status": "FITTED"
+    },
+    "depth_model_check_passes": false,
+    "dmc_full_depth": {
+      "components_at_measured_depth": {
+        "replicate_specific": 0.13685362217691477,
+        "shared_barcode_and_denominator": 0.7866938534496688,
+        "true_signal": 0.07645252437341644
+      },
+      "k": 3,
+      "limit_many_replicates_full_depth": 0.16768038934897098,
+      "m_full": 8.976495726495726,
+      "m_measured": 4.330128205128205,
+      "reliability_k_replicate_mean_full_depth": 0.15996014236738249,
+      "single_replicate_full_depth": 0.14647252933330618
+    },
+    "instance_full_depth": {
+      "components_at_measured_depth": {
+        "replicate_specific": 0.13125267773318905,
+        "shared_barcode_and_denominator": 0.7948877966646114,
+        "true_signal": 0.07385952560219951
+      },
+      "k": 3,
+      "limit_many_replicates_full_depth": 0.16151163025145165,
+      "m_full": 8.976495726495726,
+      "m_measured": 4.330128205128205,
+      "reliability_k_replicate_mean_full_depth": 0.1543865839803389,
+      "single_replicate_full_depth": 0.14186950646181423
+    }
+  },
+  "depth": {
+    "full_m": 8.976495726495726,
+    "split_m": 4.330128205128205
+  },
+  "n_boot": 1000,
+  "n_instances": 2106,
+  "n_motif_pairs": 239,
+  "n_splits": 12,
+  "run_mode": "FULL",
+  "seconds": 105.0
+}

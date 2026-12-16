@@ -1,0 +1,6 @@
+arm,processing_status,n_instances,m_split_depth,r_SS_interaction,r_SS_activity,r_DS_interaction,r_DS_activity,r_SD_interaction,r_SD_activity,r_DD_interaction,r_DD_activity,DD_ci_lo,DD_ci_hi,SS_minus_DD,reliability_3rep_full_depth_MODEL
+O_original_11d2,ALTERNATIVE (introduced by our study),2106,4.33,0.86875,0.98205,0.19511,0.8521,0.42299,0.88948,0.07386,0.89001,0.04787,0.09822,0.79489,0.15439
+P_published_divide_log2,"PUBLISHED procedure, RECONSTRUCTED implementation",2106,4.33,0.71908,0.95888,,,,,0.06372,0.874,0.04403,0.08676,0.65536,0.14993
+P_published_divide_shrunk,"PUBLISHED procedure, RECONSTRUCTED implementation",2106,4.33,0.67188,0.9443,,,,,0.05377,0.85104,0.03389,0.07434,0.61811,0.13286
+P_published_multiply_log2,"PUBLISHED procedure, RECONSTRUCTED implementation",2106,4.33,0.9787,0.99806,,,,,0.03007,0.94446,-0.00221,0.06177,0.94863,0.06123
+P_published_multiply_shrunk,"PUBLISHED procedure, RECONSTRUCTED implementation",2106,4.33,0.9712,0.99789,,,,,0.03441,0.94307,0.00168,0.06541,0.9368,0.07009
