@@ -1,0 +1,134 @@
+{
+  "cell_type_identity": {
+    "all_sources_mapped": true,
+    "assayed_cell_types": {
+      "Colon": [
+        "Colon_1",
+        "Colon_2",
+        "Colon_3"
+      ],
+      "GM12878": [
+        "GM_1",
+        "GM_2",
+        "GM_3"
+      ],
+      "Keratinocyte": [
+        "KCD6_1",
+        "KCD6_2",
+        "KCD6_3"
+      ],
+      "Melanocyte": [
+        "MC_1",
+        "MC_2",
+        "MC_3"
+      ],
+      "Melanoma": [
+        "COLO_1",
+        "COLO_2",
+        "COLO_3"
+      ],
+      "cSCC": [
+        "A431_1",
+        "A431_2",
+        "A431_3"
+      ]
+    },
+    "namespaces_differ": true,
+    "note": "The identifier field names the SOURCE context an element was taken from; the count-matrix columns name the ASSAYED cell type. Every instance is assayed in all 6 cell types regardless of source, so source and assay are crossed, not matched.",
+    "source_contexts_in_identifier": {
+      "Colon": 15789,
+      "GDSD6": 18627,
+      "GM12878": 15054,
+      "MM": 15617,
+      "Melanocytes": 9831,
+      "SCC": 15538
+    },
+    "source_to_assay_map": {
+      "Colon": "Colon",
+      "GDSD6": "Keratinocyte",
+      "GM12878": "GM12878",
+      "MM": "Melanoma",
+      "Melanocytes": "Melanocyte",
+      "SCC": "cSCC"
+    }
+  },
+  "completeness": {
+    "barcodes_per_instance_all4": {
+      "max": 40,
+      "median": 37.0,
+      "min": 1
+    },
+    "design_complete_instances": 2388,
+    "lost_to_input_qc": 95,
+    "note": "Design completeness counts instances whose four configurations were DESIGNED and measured. Post-QC completeness additionally requires at least one input-covered barcode in each of the four configurations.",
+    "post_qc_complete_instances": 2293
+  },
+  "controls": {
+    "control_rows": 1510,
+    "excluded_from_effect_analysis": true,
+    "role": "assay diagnostics only; never contribute to D"
+  },
+  "declared_vs_observed": {
+    "assayed_cell_types": {
+      "declared": 6,
+      "observed": 6
+    },
+    "biological_replicates_per_cell_type": {
+      "declared": 3,
+      "observed": [
+        3
+      ]
+    },
+    "control_rows": {
+      "explains_gap": true,
+      "observed": 1510
+    },
+    "designed_instances": {
+      "declared": 2390,
+      "match": true,
+      "observed": 2390
+    },
+    "dmc_rows": {
+      "declared": 90456,
+      "match": true,
+      "observed": 90456
+    },
+    "instances_with_4_configs": {
+      "declared": 2388,
+      "match": true,
+      "observed": 2388
+    },
+    "measured_rows": {
+      "declared": 91966,
+      "match": true,
+      "observed": 91966
+    },
+    "motif_combinations": {
+      "declared": 239,
+      "match": true,
+      "observed": 239
+    },
+    "plasmid_input_columns": {
+      "declared": 1,
+      "observed": 1
+    },
+    "row_gap_explanation": "91,966 measured rows = 90,456 DMC rows + 1,510 control rows. The controls are positive/negative control oligos with no TF pair and no configuration; they are excluded from every effect analysis and retained only as assay diagnostics.",
+    "total_columns": 19
+  },
+  "input_library_coverage": {
+    "dmc_barcodes": 90456,
+    "input_below_threshold": 9410,
+    "input_missing": 0,
+    "input_zero": 2020,
+    "note": "Barcodes without adequate plasmid input cannot act as a denominator. This is a design-independent QC filter applied identically to every cell type and configuration.",
+    "pct_usable": 87.364,
+    "usable_barcodes": 79026
+  },
+  "min_input_counts_threshold": 10,
+  "missing_vs_zero": {
+    "depth_imbalance_ratio": 14.0,
+    "note": "A missing cell means the oligo has no entry; an observed zero means it was measured at zero reads. They are stored and counted separately and are never conflated.",
+    "total_missing_cells": 0,
+    "total_observed_zero_cells": 227260
+  }
+}

@@ -4,7 +4,7 @@
 #SBATCH -N 1
 #SBATCH -n 4
 #SBATCH -t 00:20:00
-#SBATCH -p mi2101x
+#SBATCH -p devel
 #SBATCH -q alloc_malser_04012026_03312027
 set -euo pipefail
 REPO=/home1/ssalemghahfarokhi1/strandxai/.claude/worktrees/step11d2-mpra-reliability

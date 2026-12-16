@@ -1,0 +1,357 @@
+{
+  "config_note": "analysis follows configs/step11d2.json as committed",
+  "group_bootstrap_r3_interaction": {
+    "ci95_hi": 0.9495960337028106,
+    "ci95_lo": 0.9412875437992406,
+    "mean": 0.9455167323301334,
+    "median": 0.9455078387805966,
+    "n_boot": 2000,
+    "n_groups_resampled": 239
+  },
+  "input_contrast_decomposition": {
+    "mean_corr_D_with_minus_input": 0.2524904947834387,
+    "mean_share_of_var_from_input": 1.0610610724055662,
+    "note": "D_input is a per-instance constant shared by all three replicates. Whatever variance it contributes is reproduced perfectly between replicates without any biological signal being involved.",
+    "per_cell_type": {
+      "Colon": {
+        "corr_D_with_minus_input_contrast": 0.2666581246326207,
+        "share_of_var_from_input": 0.9603818310782728,
+        "var_D": 1.2074426983095177,
+        "var_shared_input_contrast": 1.1596060295245851
+      },
+      "GM12878": {
+        "corr_D_with_minus_input_contrast": 0.2328688491209861,
+        "share_of_var_from_input": 1.1004640952713767,
+        "var_D": 1.0537427204643364,
+        "var_shared_input_contrast": 1.1596060295245851
+      },
+      "Keratinocyte": {
+        "corr_D_with_minus_input_contrast": 0.24226751062696003,
+        "share_of_var_from_input": 0.9208126319262379,
+        "var_D": 1.2593289767309317,
+        "var_shared_input_contrast": 1.1596060295245851
+      },
+      "Melanocyte": {
+        "corr_D_with_minus_input_contrast": 0.24621703656923727,
+        "share_of_var_from_input": 1.0477211186639417,
+        "var_D": 1.106788828503638,
+        "var_shared_input_contrast": 1.1596060295245851
+      },
+      "Melanoma": {
+        "corr_D_with_minus_input_contrast": 0.2721824974813426,
+        "share_of_var_from_input": 1.2983029349555466,
+        "var_D": 0.8931706139632887,
+        "var_shared_input_contrast": 1.1596060295245851
+      },
+      "cSCC": {
+        "corr_D_with_minus_input_contrast": 0.25474895026948546,
+        "share_of_var_from_input": 1.0386838225380226,
+        "var_D": 1.1164186871526403,
+        "var_shared_input_contrast": 1.1596060295245851
+      }
+    },
+    "var_shared_input_contrast": 1.1596060295245851
+  },
+  "n_boot_used": 2000,
+  "n_perm_used": 200,
+  "n_splits_used": 20,
+  "per_instance": {
+    "forbidden": "No later evaluation set may be defined by selecting significant units here.",
+    "identifiability": "WEAKLY IDENTIFIED. With 3 replicates the per-instance standard error rests on 2 degrees of freedom, so these counts are reported as approximate and the precision summary above is primary. A non-significant unit is NOT evidence of no interaction.",
+    "n_BH_q_lt_0.05_t2df": 4745,
+    "noise_to_signal_median_se_over_sd": 0.1318828568735765,
+    "sd_of_mean_D_across_instances": 1.0517809741917616,
+    "se_D_iqr": [
+      0.07468886761820542,
+      0.2489520556402796
+    ],
+    "se_D_median": 0.13871187968168297,
+    "units": 13758
+  },
+  "permutation_calibration": {
+    "frac_p_lt_0.05": 0.03532490187527257,
+    "n_perm": 200,
+    "n_units": 13758,
+    "null_tested": "exchangeability of the four configurations, which main effects alone violate. This is a calibration reference, NOT a valid test of D = 0."
+  },
+  "population": {
+    "assayed_cell_types": 6,
+    "barcodes_dropped_input_qc": 11430,
+    "barcodes_kept": 79026,
+    "eligible_instances": 2293,
+    "instance_x_celltype_units": 13758,
+    "motif_pair_groups": 239,
+    "note": "Eligibility depends only on plasmid input coverage, which is shared across cell types, so the primary population is identical in all six.",
+    "replicates_per_cell_type": 3
+  },
+  "reliability_primary_log2": {
+    "activity_Y": {
+      "equal_weight_mean_ceiling": 0.9937955036957886,
+      "equal_weight_mean_r1": 0.9641933607356051,
+      "equal_weight_mean_r3": 0.9876461844182473,
+      "n_cell_types_contributing": 6,
+      "n_cells_r3_ge_0.25": 6,
+      "n_cells_r3_ge_0.5": 6,
+      "per_cell_type": {
+        "Colon": {
+          "ceiling_sqrt_r3": 0.9970094699448538,
+          "lin_ccc_mean": 0.9820068734873907,
+          "mean_abs_diff": 0.17123874150852983,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.9822951206948619,
+          "r3_three_replicate_mean": 0.9940278831597185
+        },
+        "GM12878": {
+          "ceiling_sqrt_r3": 0.9858766199560531,
+          "lin_ccc_mean": 0.9198206496512772,
+          "mean_abs_diff": 0.30092050461894276,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.920327334095033,
+          "r3_three_replicate_mean": 0.971952709775972
+        },
+        "Keratinocyte": {
+          "ceiling_sqrt_r3": 0.9920878307897243,
+          "lin_ccc_mean": 0.9537495114434065,
+          "mean_abs_diff": 0.2563597882456905,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.9541598332171394,
+          "r3_three_replicate_mean": 0.9842382640010605
+        },
+        "Melanocyte": {
+          "ceiling_sqrt_r3": 0.9938082573874426,
+          "lin_ccc_mean": 0.9635210038858376,
+          "mean_abs_diff": 0.227193144760394,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.9638569401673746,
+          "r3_three_replicate_mean": 0.9876548524514654
+        },
+        "Melanoma": {
+          "ceiling_sqrt_r3": 0.9983470785536092,
+          "lin_ccc_mean": 0.9900529903209172,
+          "mean_abs_diff": 0.1115765925753658,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.9901557013866022,
+          "r3_three_replicate_mean": 0.9966968892565262
+        },
+        "cSCC": {
+          "ceiling_sqrt_r3": 0.9956437655430487,
+          "lin_ccc_mean": 0.9742634322897893,
+          "mean_abs_diff": 0.18197114929211347,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.97436523485262,
+          "r3_three_replicate_mean": 0.9913065078647413
+        }
+      },
+      "r3_max_cell": 0.9966968892565262,
+      "r3_min_cell": 0.971952709775972
+    },
+    "interaction_D": {
+      "equal_weight_mean_ceiling": 0.9722765403477761,
+      "equal_weight_mean_r1": 0.8569089842886642,
+      "equal_weight_mean_r3": 0.9455840021825533,
+      "n_cell_types_contributing": 6,
+      "n_cells_r3_ge_0.25": 6,
+      "n_cells_r3_ge_0.5": 6,
+      "per_cell_type": {
+        "Colon": {
+          "ceiling_sqrt_r3": 0.9849193351461046,
+          "lin_ccc_mean": 0.915210492482884,
+          "mean_abs_diff": 0.3256102360370223,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.9152708392363479,
+          "r3_three_replicate_mean": 0.9700660967446448
+        },
+        "GM12878": {
+          "ceiling_sqrt_r3": 0.9413942496062012,
+          "lin_ccc_mean": 0.718921802111154,
+          "mean_abs_diff": 0.6044524062301887,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.7219424363449528,
+          "r3_three_replicate_mean": 0.8862231331916227
+        },
+        "Keratinocyte": {
+          "ceiling_sqrt_r3": 0.9633481968664067,
+          "lin_ccc_mean": 0.8103729811351545,
+          "mean_abs_diff": 0.528691669105664,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.8112799323195996,
+          "r3_three_replicate_mean": 0.9280397484057571
+        },
+        "Melanocyte": {
+          "ceiling_sqrt_r3": 0.9749913120347289,
+          "lin_ccc_mean": 0.8635586735831698,
+          "mean_abs_diff": 0.4216502771101596,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.865145615371166,
+          "r3_three_replicate_mean": 0.950608058543202
+        },
+        "Melanoma": {
+          "ceiling_sqrt_r3": 0.9906010216660168,
+          "lin_ccc_mean": 0.9451881173898299,
+          "mean_abs_diff": 0.22260735079949234,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.945895693944164,
+          "r3_three_replicate_mean": 0.9812903841257564
+        },
+        "cSCC": {
+          "ceiling_sqrt_r3": 0.978405126767198,
+          "lin_ccc_mean": 0.8806455065034632,
+          "mean_abs_diff": 0.3745475102800844,
+          "n_pairs": 3,
+          "r1_single_replicate": 0.8819193885157551,
+          "r3_three_replicate_mean": 0.9572765920843369
+        }
+      },
+      "r3_max_cell": 0.9812903841257564,
+      "r3_min_cell": 0.8862231331916227
+    }
+  },
+  "run_mode": "FULL",
+  "sensitivity": {
+    "alpha_0.5": 0.9388568523402269,
+    "alpha_5.0": 0.9609495966080449,
+    "exclude_54_weak_instances": {
+      "n_weak_found_in_population": 38,
+      "note": "reported only; never used to select the primary cohort",
+      "r3": 0.9451959445432548
+    },
+    "input_threshold_30": {
+      "eligible_instances": 2134,
+      "r3": 0.9531954093698644
+    },
+    "leave_one_TF_out_r3": {
+      "KLF5": 0.945466310209051,
+      "NFE2L1": 0.9447666641465512,
+      "RORA": 0.9458335572341698,
+      "SP1": 0.9478651160812707,
+      "THAP1": 0.9476297526561064
+    },
+    "linear_scale_additivity_null": 0.9641105963866835
+  },
+  "shared_input_check": {
+    "activity_Y_r3_disjoint": 0.8779616204811993,
+    "activity_Y_r_disjoint_mean": 0.7057133847274643,
+    "activity_Y_r_shared_matched_mean": 0.9540684293261971,
+    "inflation_ci95": [
+      0.6756790533749744,
+      0.8898526107768521
+    ],
+    "inflation_mean": 0.7948111762203534,
+    "interpretation": "shared minus disjoint estimates how much of the apparent replicate agreement is carried by the common plasmid denominator and barcodes. Splits are sensitivity analyses, never new biological replicates.",
+    "losses": {
+      "eligible_instances": 2293,
+      "lost_to_barcode_minimum": 187,
+      "min_barcodes_required_per_config": 4,
+      "usable_for_split": 2106
+    },
+    "n_split_x_pair_rows": 360,
+    "r3_disjoint": 0.19478980778507202,
+    "r3_shared_matched": 0.9523273874993926,
+    "r_disjoint_mean": 0.07462009144079536,
+    "r_shared_matched_mean": 0.8694312676611489,
+    "variance_components": {
+      "assumptions": "D = T + B + R, mutually independent; B tied to the barcode set and shared by all replicates; R independent across replicates; variances matched for barcode count by construction.",
+      "attainable_model_correlation_ceiling": 0.29296130466685993,
+      "ceiling_with_infinite_replicates": 0.08582632603210874,
+      "k": 3,
+      "naive_spearman_brown_r3": 0.9523273874993926,
+      "note": "The ceiling is what no amount of extra biological replication can exceed, because the shared barcode/plasmid error is identical in every replicate.",
+      "reliability_of_k_replicate_mean": 0.08173476084882922,
+      "var_replicate_specific": 0.13056873233885113,
+      "var_shared_barcode_input": 0.7948111762203535,
+      "var_true_signal": 0.07462009144079536
+    },
+    "variance_components_activity_Y": {
+      "assumptions": "D = T + B + R, mutually independent; B tied to the barcode set and shared by all replicates; R independent across replicates; variances matched for barcode count by construction.",
+      "attainable_model_correlation_ceiling": 0.8600514149872411,
+      "ceiling_with_infinite_replicates": 0.7396884364215557,
+      "k": 3,
+      "naive_spearman_brown_r3": 0.984205842810614,
+      "note": "The ceiling is what no amount of extra biological replication can exceed, because the shared barcode/plasmid error is identical in every replicate.",
+      "reliability_of_k_replicate_mean": 0.7280056809855426,
+      "var_replicate_specific": 0.045931570673802935,
+      "var_shared_barcode_input": 0.2483550445987328,
+      "var_true_signal": 0.7057133847274643
+    },
+    "variance_components_per_cell": {
+      "Colon": {
+        "assumptions": "D = T + B + R, mutually independent; B tied to the barcode set and shared by all replicates; R independent across replicates; variances matched for barcode count by construction.",
+        "attainable_model_correlation_ceiling": 0.2900367442571434,
+        "ceiling_with_infinite_replicates": 0.08412131301928358,
+        "k": 3,
+        "naive_spearman_brown_r3": 0.9738093272522038,
+        "note": "The ceiling is what no amount of extra biological replication can exceed, because the shared barcode/plasmid error is identical in every replicate.",
+        "reliability_of_k_replicate_mean": 0.08191811923888061,
+        "var_replicate_specific": 0.07466116591641658,
+        "var_shared_barcode_input": 0.8474981163727394,
+        "var_true_signal": 0.07784071771084403
+      },
+      "GM12878": {
+        "assumptions": "D = T + B + R, mutually independent; B tied to the barcode set and shared by all replicates; R independent across replicates; variances matched for barcode count by construction.",
+        "attainable_model_correlation_ceiling": 0.2418423159070853,
+        "ceiling_with_infinite_replicates": 0.058487705763302436,
+        "k": 3,
+        "naive_spearman_brown_r3": 0.9034778079305462,
+        "note": "The ceiling is what no amount of extra biological replication can exceed, because the shared barcode/plasmid error is identical in every replicate.",
+        "reliability_of_k_replicate_mean": 0.052842344193915265,
+        "var_replicate_specific": 0.24271232492105377,
+        "var_shared_barcode_input": 0.7129956563607535,
+        "var_true_signal": 0.044292018718192785
+      },
+      "Keratinocyte": {
+        "assumptions": "D = T + B + R, mutually independent; B tied to the barcode set and shared by all replicates; R independent across replicates; variances matched for barcode count by construction.",
+        "attainable_model_correlation_ceiling": 0.3101193683108455,
+        "ceiling_with_infinite_replicates": 0.09617402260151788,
+        "k": 3,
+        "naive_spearman_brown_r3": 0.9330028191527575,
+        "note": "The ceiling is what no amount of extra biological replication can exceed, because the shared barcode/plasmid error is identical in every replicate.",
+        "reliability_of_k_replicate_mean": 0.08973063421647719,
+        "var_replicate_specific": 0.1772421004293121,
+        "var_shared_barcode_input": 0.7436299627417992,
+        "var_true_signal": 0.07912793682888872
+      },
+      "Melanocyte": {
+        "assumptions": "D = T + B + R, mutually independent; B tied to the barcode set and shared by all replicates; R independent across replicates; variances matched for barcode count by construction.",
+        "attainable_model_correlation_ceiling": 0.30379511594815484,
+        "ceiling_with_infinite_replicates": 0.09229147247395285,
+        "k": 3,
+        "naive_spearman_brown_r3": 0.952025335176686,
+        "note": "The ceiling is what no amount of extra biological replication can exceed, because the shared barcode/plasmid error is identical in every replicate.",
+        "reliability_of_k_replicate_mean": 0.08786382001596484,
+        "var_replicate_specific": 0.13132358456421378,
+        "var_shared_barcode_input": 0.7885049899518224,
+        "var_true_signal": 0.08017142548396389
+      },
+      "Melanoma": {
+        "assumptions": "D = T + B + R, mutually independent; B tied to the barcode set and shared by all replicates; R independent across replicates; variances matched for barcode count by construction.",
+        "attainable_model_correlation_ceiling": 0.3171048586572366,
+        "ceiling_with_infinite_replicates": 0.100555491384026,
+        "k": 3,
+        "naive_spearman_brown_r3": 0.983398854792906,
+        "note": "The ceiling is what no amount of extra biological replication can exceed, because the shared barcode/plasmid error is identical in every replicate.",
+        "reliability_of_k_replicate_mean": 0.0988861550701891,
+        "var_replicate_specific": 0.04820298607866702,
+        "var_shared_barcode_input": 0.8560885974886248,
+        "var_true_signal": 0.09570841643270828
+      },
+      "cSCC": {
+        "assumptions": "D = T + B + R, mutually independent; B tied to the barcode set and shared by all replicates; R independent across replicates; variances matched for barcode count by construction.",
+        "attainable_model_correlation_ceiling": 0.28149322502711066,
+        "ceiling_with_infinite_replicates": 0.07923843573616356,
+        "k": 3,
+        "naive_spearman_brown_r3": 0.9607147863490823,
+        "note": "The ceiling is what no amount of extra biological replication can exceed, because the shared barcode/plasmid error is identical in every replicate.",
+        "reliability_of_k_replicate_mean": 0.07612553685890387,
+        "var_replicate_specific": 0.10927023212344322,
+        "var_shared_barcode_input": 0.8201497344063824,
+        "var_true_signal": 0.07058003347017443
+      }
+    }
+  },
+  "three_replicate_variation": {
+    "n_pairs_total": 18,
+    "note": "Spread across only 3 biological replicates. Reported separately from the group bootstrap and never merged: 3 is too few to characterize a distribution.",
+    "pairwise_r_max": 0.9806338118547484,
+    "pairwise_r_min": 0.6825978444421655
+  }
+}

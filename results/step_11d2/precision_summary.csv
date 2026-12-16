@@ -1,0 +1,7 @@
+cell_type,n_units,se_D_p25,se_D_median,se_D_p75,sd_mean_D_across_instances,median_se_over_sd,note
+Colon,2293,0.0635,0.1126,0.1928,1.0988,0.1025,SE uses only the 3 replicates and therefore EXCLUDES the shared barcode/plasmid error
+GM12878,2293,0.1183,0.2129,0.3717,1.0265,0.2074,SE uses only the 3 replicates and therefore EXCLUDES the shared barcode/plasmid error
+Keratinocyte,2293,0.1051,0.1927,0.326,1.1222,0.1717,SE uses only the 3 replicates and therefore EXCLUDES the shared barcode/plasmid error
+Melanocyte,2293,0.0942,0.1584,0.2481,1.052,0.1505,SE uses only the 3 replicates and therefore EXCLUDES the shared barcode/plasmid error
+Melanoma,2293,0.046,0.0796,0.1325,0.9451,0.0842,SE uses only the 3 replicates and therefore EXCLUDES the shared barcode/plasmid error
+cSCC,2293,0.0705,0.1274,0.2328,1.0566,0.1205,SE uses only the 3 replicates and therefore EXCLUDES the shared barcode/plasmid error
