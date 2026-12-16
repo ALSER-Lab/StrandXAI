@@ -1,0 +1,11 @@
+analysis,comparison,n,mean,sd,dz,n_positive,ci95_lo,ci95_hi,p_signflip_exact,p_wilcoxon_exact,p_holm,favours
+primary_14_elements,Saliency,14,0.021471,0.092138,0.2330,10,-0.025106,0.067065,0.392212,0.42627,1,ResidualBind-32
+primary_14_elements,ISM,14,-0.013247,0.089023,-0.1488,6,-0.059726,0.030338,0.60083,0.807739,1,Basenji-32
+primary_14_elements,SQUID-Ridge,14,-0.011179,0.069169,-0.1616,6,-0.047147,0.022721,0.573853,0.714844,1,Basenji-32
+primary_14_elements,SQUID-GE,14,-0.009601,0.064614,-0.1486,6,-0.042451,0.022594,0.590942,0.6698,1,Basenji-32
+primary_14_elements,INTERACTION (Sal - mean(others)),14,0.032813,0.087455,0.3752,10,-0.009180,0.078166,0.187744,0.172607,(primary),-
+sensitivity_15_observations,Saliency,15,0.011828,0.096518,0.1225,10,-0.035422,0.058549,0.636536,0.678772,1,ResidualBind-32
+sensitivity_15_observations,ISM,15,-0.018719,0.088436,-0.2117,6,-0.062142,0.023126,0.43512,0.599487,1,Basenji-32
+sensitivity_15_observations,SQUID-Ridge,15,-0.013275,0.067359,-0.1971,6,-0.046044,0.017801,0.474304,0.524475,1,Basenji-32
+sensitivity_15_observations,SQUID-GE,15,-0.012387,0.063406,-0.1954,6,-0.042933,0.018064,0.46167,0.488708,1,Basenji-32
+sensitivity_15_observations,INTERACTION (Sal - mean(others)),15,0.026622,0.087631,0.3038,10,-0.014165,0.070768,0.268127,0.302795,(primary),-
