@@ -402,6 +402,14 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--batch-size", type=int, default=64)
     f.add_argument("--poolings", nargs="+", default=["mean", "cls"])
 
+    p = sub.add_parser("pilot", help="the 150 bp pilot: predictions + localization")
+    p.add_argument("--models", nargs="+", default=list(SPECS))
+    p.add_argument("--out", default="results/step_12")
+    p.add_argument("--device", default="cuda")
+    p.add_argument("--batch-size", type=int, default=256)
+    p.add_argument("--no-localization", action="store_true")
+    p.add_argument("--bridge", action="store_true")
+
     args = parser.parse_args(argv)
     out_dir = Path(args.out)
 
@@ -420,6 +428,43 @@ def main(argv: list[str] | None = None) -> int:
             )
             print(key, info[key]["written"])
         (out_dir / "feature_extraction.json").write_text(json.dumps(info, indent=2))
+        return 0
+
+    if args.command == "pilot":
+        from strandxai.step12.run_pilot import run, run_bridge
+
+        records = load_v2b()
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "provenance.json").write_text(
+            json.dumps(
+                {
+                    "data": verify_provenance(records),
+                    "masks": verify_masks(records),
+                    "pairing": verify_pairing(records),
+                },
+                indent=2,
+                default=str,
+            )
+        )
+        summary = run(
+            args.models,
+            out_dir,
+            load_features,
+            records,
+            subset60(records),
+            args.device,
+            args.batch_size,
+            do_localization=not args.no_localization,
+        )
+        if args.bridge:
+            try:
+                run_bridge(load_features, records, out_dir)
+                print("bridge: ok")
+            except Exception as exc:
+                print(f"bridge FAILED: {type(exc).__name__}: {exc}")
+        print(json.dumps(summary.get("timing", {}), indent=1))
+        if summary.get("missing"):
+            print("MISSING:", json.dumps(summary["missing"], indent=1))
         return 0
 
     return 1
