@@ -1,0 +1,64 @@
+{
+  "_comment": "Step 12B. Declared SECONDARY experiment to Step 12. Tests the pooling hypothesis rather than assuming it. Decision rules are in results/step_12b/preregistration.md, committed before any 12B result existed. Step 12 is preserved unchanged.",
+  "step": "12b_positional_readout",
+  "parent_step": "12_synthetic_foundation_models",
+  "benchmark": "v2b",
+  "length_bp": 150,
+  "cache_verification": {
+    "claim_checked": "Step 12 report section 7: no per-token arrays were stored",
+    "result": "CONFIRMED. All 14 cached arrays are 2-D (2000, hidden) pooled matrices.",
+    "consequence": "Positional representations are REGENERATED with fresh forward passes; nothing is reconstructed from the pooled cache."
+  },
+  "hypothesis": {
+    "H1": "Masked-mean pooling is permutation-invariant and destroys the positional information the spacing rule needs; a position-preserving readout should recover spacing.",
+    "H0": "It does not -- either the representations do not linearly encode the relation, or any gain is classifier capacity rather than position.",
+    "_stance": "H1 is TESTED, not assumed. Two controls below can refute it."
+  },
+  "shared_with_step_12": [
+    "the same V2-B 150 bp split and the same test records",
+    "per-feature z-score using TRAINING-split statistics only",
+    "LogisticRegression(lbfgs, max_iter=5000), C from {0.01,0.1,1,10} on VALIDATION AUROC only",
+    "threshold 0.5 fixed in advance",
+    "the forward-only deterministic probe, forward orientation"
+  ],
+  "_capacity_control_note": "The classifier CLASS never changes across arms; only the feature construction does. Capacity differences therefore reduce to feature count, which bins25_proj_shuffled holds fixed exactly.",
+  "projection": {"hidden_to": 64, "kind": "fixed seeded Gaussian", "seeds": {"nt500m": 90210, "dnabert2": 90211, "hyenadna": 90212},
+    "_note": "Identical across every positional arm and both orientations for a given model. mean_proj vs mean_full measures what the projection alone costs."},
+  "binning": {
+    "over": "BASE positions, not token indices, so the three models share one resolution",
+    "ladder": [2, 5, 10, 25],
+    "bin_widths_bp": [75, 30, 15, 6],
+    "assignment": "each content token goes to the bin containing its base-span midpoint; a bin averages its tokens",
+    "spans_from": "cumulative content-token string lengths, asserted to tile the 150 bp input exactly",
+    "empty_bins": "zero-filled and flagged; the empty-bin rate is reported, not hidden"
+  },
+  "arms": [
+    {"name": "mean_full", "role": "the Step 12 baseline, recomputed; must reproduce Step 12"},
+    {"name": "mean_proj", "role": "cost of the H->64 projection alone"},
+    {"name": "bins2_proj", "role": "positional ladder, 75 bp bins"},
+    {"name": "bins5_proj", "role": "positional ladder, 30 bp bins"},
+    {"name": "bins10_proj", "role": "positional ladder, 15 bp bins"},
+    {"name": "bins25_proj", "role": "positional ladder, 6 bp bins -- finer than the 10-30 bp gap tested"},
+    {"name": "bins25_proj_shuffled", "role": "CAPACITY CONTROL: identical dimension and classifier, bin order permuted PER SEQUENCE so positional correspondence is destroyed while everything else is held fixed"},
+    {"name": "onehot_composition", "role": "base composition only, no encoder"},
+    {"name": "onehot_bins25", "role": "positional, no encoder"},
+    {"name": "onehot_full", "role": "UPPER BOUND / positive control: perfect positional information, no encoder"}
+  ],
+  "_shuffle_note": "The permutation is independent PER SEQUENCE. A single fixed permutation of features cannot change a linear model at all, so it would be no control.",
+  "primary_endpoint": "AUROC restricted to positives vs bad_spacing, forward orientation, forward-only probe -- identical to Step 12's primary spacing endpoint (0.480 / 0.447 / 0.490)",
+  "statistics": {
+    "uncertainty": "paired percentile bootstrap of the DIFFERENCE on the same test examples, resampling PAIR GROUPS so a positive and its matched invalid partner move together",
+    "n_bootstrap_arm_comparisons": 2000,
+    "seed": 1212,
+    "multiplicity": "family = 3 models x 4 bins_k arms = 12 comparisons against mean_full, Holm-adjusted. The shuffle and one-hot comparisons are separate named controls, not family members."
+  },
+  "decision_rules": {
+    "1_supported": "H1 supported ONLY if some bins_k beats mean_full with a paired CI excluding 0 AND also beats bins25_proj_shuffled with a paired CI excluding 0.",
+    "2_refuted_capacity": "If bins_k beats mean_full but NOT bins25_proj_shuffled, the gain is capacity, not position.",
+    "3_refuted_no_gain": "If no bins_k beats mean_full with a CI excluding 0, there is no positional gain.",
+    "4_readout_class_bound": "Independently of 1-3: if onehot_full (perfect positional information, no encoder) is itself near chance, the LINEAR READOUT CLASS is the binding constraint and NEITHER Step 12 NOR Step 12B bounds what the encoders represent. Reported whichever way the others fall."
+  },
+  "pre_stated_expectation": "The rule is a conjunction over a RELATIVE distance. A linear function of position-indexed features can express 'motif-like pattern at i' but not '|i-j| in [10,30]' without an interaction term. Every arm, including onehot_full, may therefore fail. That would be informative, not a failed experiment; rule 4 names it.",
+  "budget": {"approved_remaining_billing_node_hours": 0.258, "estimated": 0.03, "partition": "mi2101x", "qos": "alloc_malser_04012026_03312027"},
+  "preservation": "Outputs go to results/step_12b/. results/step_12/ and reports/step_12_*.md are NOT modified. No fine-tuning, no architecture change, no model development."
+}
