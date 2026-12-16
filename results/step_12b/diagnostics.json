@@ -1,0 +1,29 @@
+{
+  "nt500m": {
+    "seconds_to_regenerate_positional": 4.9,
+    "finest_shape": [
+      2000,
+      25,
+      64
+    ],
+    "empty_bin_rate_at_25": 0.0
+  },
+  "dnabert2": {
+    "seconds_to_regenerate_positional": 2.6,
+    "finest_shape": [
+      2000,
+      25,
+      64
+    ],
+    "empty_bin_rate_at_25": 0.005739999999999967
+  },
+  "hyenadna": {
+    "seconds_to_regenerate_positional": 9.2,
+    "finest_shape": [
+      2000,
+      25,
+      64
+    ],
+    "empty_bin_rate_at_25": 0.0
+  }
+}
