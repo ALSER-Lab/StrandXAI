@@ -1,0 +1,10 @@
+quantity,published_11d2_value,reproduced_value,abs_diff,tolerance,status
+design-complete instances,2388,2388,0,0,MATCH
+post-QC instances,2293,2293,0,0,MATCH
+split-eligible instances,2106,2106,0,0,MATCH
+shared interaction correlation,0.869,0.869431,0.000431,0.001,MATCH
+disjoint interaction correlation,0.075,0.07462,0.00038,0.001,MATCH
+reliability of 3-replicate mean D,0.082,0.081735,0.000265,0.001,MATCH
+naive r3 (Spearman-Brown),0.946,0.945584,0.000416,0.001,MATCH
+inflation mean,0.795,0.794811,0.000189,0.001,MATCH
+bitwise identity vs committed 11D.2 outputs,identical,identical,0,0,MATCH

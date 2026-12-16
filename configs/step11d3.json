@@ -1,0 +1,146 @@
+{
+  "step": "11D.3",
+  "version": "1.0.0",
+  "title": "Independent statistical reassessment of the Donohue MPRA interaction endpoint",
+  "plan_dated": "2026-12-16",
+  "preregistered": true,
+  "supersedes_nothing": "Step 11D.2 (commit 3d1e16c) and its NO-GO remain on the record unchanged.",
+  "base_commit": "3d1e16c",
+  "reproduction_first": {
+    "status": "COMPLETE before this plan was written",
+    "verified": ["2388 design-complete", "2293 post-QC", "2106 split-eligible",
+                 "r_shared 0.869", "r_disjoint 0.075", "reliability 0.082"],
+    "result": "9/9 reproduce, bit-identical to the committed outputs"
+  },
+
+  "confirmed_defects_from_review": {
+    "factual_normalization_claim": {
+      "11d2_text": "Donohue et al. publish no MPRA normalization and no MPRA QC",
+      "status": "HALF FALSE - the normalization half is wrong",
+      "evidence": "STAR Methods: RNA counts normalized to plasmid fractions (ref 20), then DESeq2 rlog",
+      "qc_half": "still correct - Table S2 has sheets for RNA-seq, ATAC-seq and HiChIP only, no MPRA"
+    },
+    "unequal_halves": {
+      "status": "CONFIRMED",
+      "measure": "31.6% of config groups have an odd barcode count; 70.9% of instances had unequal halves; mean surplus +1.26 barcodes",
+      "direction": "the surplus went to the DISJOINT arm, so it cannot explain the collapse, but the 'matched for barcode count' claim was inexact",
+      "fix": "drop one barcode at random when the count is odd, so both arms are exactly equal"
+    },
+    "depth_confounded_with_estimand": {
+      "status": "CONFIRMED - material",
+      "issue": "0.082 was derived from HALF-depth split measurements but reported as the reliability of the full-depth 3-replicate mean",
+      "fix": "define the estimand with its depth; measure a barcode-count scaling curve and fit a measurement-error model instead of assuming one"
+    },
+    "sharing_confounded": {
+      "status": "CONFIRMED",
+      "issue": "swapping to disjoint barcodes changes the denominator AND which barcodes contribute RNA; 11D.2 attributed all of it to the shared denominator",
+      "fix": "2x2 sharing factorial that separates the two"
+    },
+    "invalid_interval": {
+      "status": "CONFIRMED",
+      "issue": "the inflation CI was a percentile spread over 360 dependent rows (20 splits x 6 cell types x 3 replicate pairs), not a sampling interval",
+      "fix": "cluster bootstrap over motif-pair groups, averaging splits within each resample"
+    },
+    "identifiability_overclaim": {
+      "status": "CONFIRMED",
+      "issue": "the T/B/R decomposition and the 'ceiling with infinite replicates' are model-dependent but were presented alongside empirical numbers; the ceiling is also depth-specific, so it is not universal",
+      "fix": "label every quantity EMPIRICAL or MODEL-DEPENDENT; report the ceiling only at a stated depth"
+    }
+  },
+
+  "estimands": {
+    "primary": {
+      "name": "reliability of the measured interaction with respect to the INSTANCE-LEVEL TRUE interaction",
+      "rationale": "a sequence model predicts from sequence and knows nothing about barcodes, so barcode-specific effects are ERROR for our purpose, not signal",
+      "depth": "must always be stated; reported at the measured depth and, separately, extrapolated to full depth under a fitted model"
+    },
+    "secondary": {
+      "name": "reliability with respect to the CONSTRUCT AS BUILT (barcode effects counted as signal)",
+      "rationale": "reported for completeness; NOT the relevant estimand for a sequence-model evaluation"
+    }
+  },
+
+  "sharing_factorial": {
+    "purpose": "separate the shared denominator from barcode-specific effects (review item C)",
+    "equal_sized_disjoint_sets": "S1, S2 with |S1| = |S2| exactly; one barcode dropped at random when the count is odd",
+    "conditions": {
+      "SS": "rep i and rep j both use S1 RNA and S1 input  (fully shared; the usual computation)",
+      "DS": "rep i uses S1 RNA, rep j uses S2 RNA; BOTH normalized by S1 input  (isolates barcode-specific RNA effects)",
+      "SD": "both use S1 RNA; rep i normalized by S1 input, rep j by S2 input  (isolates the shared denominator)",
+      "DD": "rep i uses S1 RNA/S1 input, rep j uses S2 RNA/S2 input  (the 11D.2 contrast)"
+    },
+    "attribution_rule": "SS-DS estimates the barcode-RNA contribution, SS-SD the denominator contribution. No single component may be credited with the whole reduction unless these contrasts identify it.",
+    "all_conditions_use_identical_barcode_counts": true
+  },
+
+  "depth_model": {
+    "purpose": "address review item A without unjustified extrapolation",
+    "measurement": "repeat the DD contrast at barcode-subset sizes m = 2, 3, 4, 5 per configuration, wherever coverage allows",
+    "model": "classical measurement-error form r(m) = varT / (varT + sigma2/m), i.e. 1/r(m) = 1 + (sigma2/varT)/m is LINEAR in 1/m",
+    "validation": "the linearity is TESTED on the observed curve (R^2 and residual pattern) before any extrapolation is reported",
+    "extrapolation": "only to the actual full depth m_full (median 9-10 barcodes), never to infinity, and always with a cluster-bootstrap interval",
+    "if_model_fails": "report the measured points only and declare the full-depth value UNIDENTIFIED"
+  },
+
+  "normalization_arms": {
+    "O_original_11d2": "log2(cpm_RNA + 1) - log2(cpm_input + 1), counts summed over barcodes  [ALTERNATIVE processing introduced by our study]",
+    "P_published_reconstructed": "plasmid-fraction normalization per the STAR Methods, then a regularized/variance-stabilizing log transform  [PUBLISHED procedure, RECONSTRUCTED implementation]",
+    "P_variants": {
+      "divide": "RNA / plasmid_fraction - the biologically conventional reading",
+      "multiply": "RNA * plasmid_fraction - the literal reading of the Methods sentence"
+    },
+    "ambiguities_not_silently_resolved": [
+      "the Methods say counts were MULTIPLIED by plasmid fractions; division is the conventional operation, and the text does not disambiguate",
+      "whether rlog was fitted per cell type or across all samples",
+      "whether rlog used blind=TRUE or a design formula",
+      "whether barcodes were collapsed before or after the transform",
+      "the authors' normalized matrix count_matrix_df_normlog.csv is read in their notebook from ../../miseq/mpraanalyze_results/dk_norm/, a path OUTSIDE the public repository, and is not distributed"
+    ],
+    "selection_rule": "BOTH arms are reported in full whatever the outcome. The normalization is NEVER chosen by which gives the better reliability."
+  },
+
+  "uncertainty": {
+    "method": "nonparametric cluster bootstrap resampling the 239 motif-pair groups with all their instances and cell types",
+    "splits_handling": "the repeated random barcode splits are averaged WITHIN each bootstrap resample; they are sensitivity analyses and are never counted as independent observations",
+    "n_boot": 1000,
+    "n_splits": 12,
+    "seed": 11030,
+    "reported_for": ["r_SS", "r_DS", "r_SD", "r_DD", "denominator contribution", "barcode contribution", "depth-extrapolated reliability"],
+    "effective_sample_size": "not asserted; the design is nested and crossed"
+  },
+
+  "evaluation_levels": {
+    "A_instance": "per genomic instance; the level a sequence model would be scored at",
+    "B_motif_combination": "per DMC, averaging its instances; EMPIRICALLY measured this time, not projected from a Spearman-Brown formula",
+    "C_overall_activity": "Y rather than D; reported so it is never confused with the interaction endpoint"
+  },
+
+  "simulation_validation": {
+    "purpose": "validate every estimator on non-biological data with known ground truth",
+    "checks": [
+      "variance components recovered when the model holds",
+      "depth model recovers a known sigma2 and varT",
+      "the sharing factorial attributes a simulated denominator-only artifact to the denominator, and a barcode-only artifact to barcodes",
+      "cluster bootstrap attains nominal coverage under a known clustered design",
+      "equal-size partitioning verified for odd and even barcode counts"
+    ]
+  },
+
+  "decision_thresholds": {
+    "unchanged_from_11d2": true,
+    "GO": "reliability >= 0.5 for the level's endpoint in a majority of cell types, surviving the sharing and depth corrections",
+    "CONDITIONAL_GO": "0.25 <= reliability < 0.5, or adequate only in some cell types, or dependent on an unvalidated model assumption",
+    "NO_GO": "reliability < 0.25",
+    "applied_separately_to": ["A_instance", "B_motif_combination", "C_overall_activity"],
+    "no_post_hoc_changes": "thresholds were fixed in 11D.2 and are not revisited after seeing results"
+  },
+
+  "prohibited": [
+    "cherry-picking cell types", "selecting examples on favourable outcomes",
+    "changing thresholds after inspecting results", "treating barcodes or splits as independent observations",
+    "presenting exploratory findings as confirmatory", "forcing a GO",
+    "abandoning the dataset merely because 11D.2 returned NO-GO",
+    "confusing functional interaction with spacing sensitivity, localization or model faithfulness"
+  ],
+  "out_of_scope": ["model training", "inference", "attribution", "manuscript changes", "GPU use"]
+}
