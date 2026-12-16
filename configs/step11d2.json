@@ -1,0 +1,159 @@
+{
+  "step": "11D.2",
+  "title": "MPRA measurement reliability and reproducibility of the joint (interaction) effect",
+  "plan_dated": "2026-12-15",
+  "preregistered": true,
+  "preregistration_note": "Committed before any interaction estimate (D) was computed or inspected. Reconciliation and coverage statistics were computed first, by design; they contain no effect estimate.",
+  "prior_access": {
+    "step_11d1_commit": "89378ba",
+    "what_was_already_seen": [
+      "design counts: 239 DMCs, 2390 instances, 2388 with all four configurations",
+      "100% id linkage between the count matrix and the designed oligo table",
+      "motif footprints recovered by scramble differencing; 54 instances (2.3%) with weak scrambles",
+      "native edge-to-edge motif gaps 0-107 bp",
+      "no MPRA QC is published in Table S2"
+    ],
+    "what_was_NOT_seen": "No activity value, no normalized signal, no replicate correlation and no interaction estimate of any kind was computed in 11D.1."
+  },
+
+  "inputs": {
+    "count_matrix": "$WORK/strandxai/step11d1/GSE188403_count_matrix.csv.gz",
+    "count_matrix_sha256": "1f741c96849628a9396b753b9645cf9a745b390523b3656a4945cca89c2739c5",
+    "motif_recovery": "results/step_11d1/motif_recovery.csv",
+    "reuse_cached": true,
+    "new_downloads": false
+  },
+
+  "exclusions": {
+    "control_rows": "excluded from every effect analysis (1510 rows, no TF pair, no configuration); retained as assay diagnostics only",
+    "input_coverage_filter": "a barcode must have plasmid input counts >= 10 to be used; barcodes without adequate input cannot serve as a denominator",
+    "instance_completeness": "an instance x cell type enters the primary population only if all four configurations retain >= 1 input-covered barcode",
+    "applied_identically": "the filter is design-independent and is applied the same way to every cell type, configuration and replicate",
+    "never": "no exclusion may depend on an observed activity, effect size, significance or replicate agreement"
+  },
+
+  "activity_scale": {
+    "primary": "log2 ratio of depth-normalized RNA to depth-normalized plasmid input",
+    "definition": "Y = log2(cpm_RNA_summed_over_barcodes + alpha) - log2(cpm_input_summed_over_barcodes + alpha)",
+    "depth_normalization": "counts per million within each column, computed over all rows including controls, because that is the actual sequencing depth of the library",
+    "pseudocount_alpha": 1.0,
+    "pseudocount_units": "counts per million",
+    "barcode_aggregation": "sum counts across the barcodes of an (instance, configuration) before taking the ratio; summing counts is depth-weighted and avoids averaging noisy per-barcode log-ratios",
+    "null_on_primary_scale": "D = 0 means the joint response equals the product of the two single-feature fold changes, i.e. MULTIPLICATIVITY on the original ratio scale",
+    "alternative_scale_checked": "linear fold-change scale, Y_lin = cpm_RNA/cpm_input, where D_lin = 0 means ADDITIVITY",
+    "published_processing": "Donohue et al. publish no MPRA normalization procedure and no MPRA QC, so nothing is reproduced from their pipeline. Every choice above is ours and is labelled as a departure."
+  },
+
+  "estimand": {
+    "notation": {"11": "A_B both intact", "10": "A_scrB only A intact", "01": "scrA_B only B intact", "00": "scrA_scrB neither intact"},
+    "D": "D = Y11 - Y10 - Y01 + Y00",
+    "unit": "per instance, per assayed cell type, per biological replicate",
+    "interpretation": "departure of the joint response from the response expected from the two individual effects on the declared scale",
+    "forbidden": [
+      "Y11 - Y00 is an overall signal contrast, NOT interaction evidence, and is never used as such",
+      "Table S5 consensus labels are derived from these same counts and are never used as independent interaction evidence"
+    ]
+  },
+
+  "primary_population": {
+    "definition": "all eligible instances in each assayed cell type after the prespecified exclusions",
+    "cell_type_weighting": "equal weight per assayed cell type in every prespecified summary",
+    "missing_data_rule": "a cell type contributes an instance only if that instance is eligible in that cell type; summaries across cell types are computed as the unweighted mean of per-cell-type statistics, and the count of contributing cell types is always reported",
+    "never": "no cell type, instance subset or replicate may be selected by observed performance, agreement or significance"
+  },
+
+  "uncertainty": {
+    "primary": "nonparametric bootstrap resampling whole motif-pair groups (TF pairs) with all their instances and cell types travelling together, preserving barcode-within-construct nesting and repeated measurement of instances across cell types",
+    "n_boot": 2000,
+    "seed": 11020,
+    "interval": "percentile 95%",
+    "second_source_of_uncertainty": "variation across only 3 biological replicates, reported separately and never merged with the group bootstrap, because 3 is too few to characterize a distribution",
+    "effective_sample_size": "NOT asserted. The design is nested and crossed; no identifiable single number is available. Precision is reported directly instead."
+  },
+
+  "reliability_analysis": {
+    "replicate_pairs_per_cell_type": 3,
+    "agreement_measures": [
+      "Pearson correlation (association only)",
+      "Spearman correlation (rank, robustness to outliers)",
+      "Lin concordance correlation coefficient (absolute agreement; penalizes systematic shift)",
+      "mean absolute difference and RMSE (absolute error, in log2 units)",
+      "Bland-Altman bias and limits of agreement (systematic shift)"
+    ],
+    "rationale": "correlation alone can hide a systematic shift, so at least one absolute agreement or error measure is always reported alongside it",
+    "reported_separately": "raw activity Y agreement and interaction D agreement are never pooled or presented as one number",
+    "three_replicate_mean_reliability": {
+      "method": "Spearman-Brown applied to the mean single-replicate reliability, r3 = 3r/(1+2r)",
+      "attainable_ceiling_for_a_later_model": "sqrt(r3)",
+      "assumptions_that_make_it_conditional": [
+        "replicate errors are independent across replicates",
+        "errors are homoscedastic across the measured range",
+        "the shared plasmid input denominator does not induce correlated error",
+        "instance-level true effects are exchangeable"
+      ],
+      "status": "any ceiling is reported as CONDITIONAL on these assumptions, and the third is tested directly by the disjoint-barcode analysis"
+    }
+  },
+
+  "shared_input_analysis": {
+    "concern": "all RNA replicates are divided by the same plasmid input counts and use the same barcodes, so a noisy denominator is shared and can inflate apparent agreement between replicates",
+    "disjoint_design": "partition the barcodes of each (instance, configuration) into disjoint sets, assign a different set to each replicate, and normalize each set by ITS OWN input counts",
+    "shared_control_design": "the same comparison with both replicates using the SAME barcode set, matched for barcode count, so sharing is the only difference",
+    "n_splits": 20,
+    "split_seeds_base": 11021,
+    "minimum_barcodes_per_config_for_split": 4,
+    "loss_reporting": "instances lost to the barcode minimum are counted and reported for every split",
+    "status_of_splits": "sensitivity analysis only. A split is NEVER treated as a new biological replicate.",
+    "if_infeasible": "if coverage does not allow disjoint splits, bound the inflation or keep the verdict conditional; do not silently drop the check"
+  },
+
+  "per_instance_detection": {
+    "question": "for how many instances is the interaction estimate precise enough for a later model comparison",
+    "error_model": "with only 3 replicates a parametric per-instance test is weakly identified; it is therefore calibrated against a numeric null rather than assumed",
+    "numeric_null": "permute the four configuration labels within an instance, preserving the barcode and input structure, so shared noise is retained in the null",
+    "n_null_permutations": 200,
+    "multiplicity": "Benjamini-Hochberg across the declared family of instance x cell type tests",
+    "declared_family": "all eligible instance x cell type units in the primary population",
+    "if_unsupported": "label counts UNIDENTIFIABLE and report precision summaries (distribution of the standard error of D) instead",
+    "forbidden": [
+      "a non-significant result is NEVER read as absence of interaction",
+      "a later evaluation set is NEVER defined by selecting significant effects from these same measurements"
+    ]
+  },
+
+  "sensitivity_analyses": [
+    "alternative activity scale (linear fold change, additivity null)",
+    "alternative pseudocount (alpha = 0.5 and alpha = 5 cpm)",
+    "per-barcode mean of log-ratios instead of summed counts",
+    "exclusion of the 54 weakly-changed instances identified in 11D.1, reported but NEVER used to select the primary cohort",
+    "leave-one-TF-out for recurrent transcription factors (SP1 in 27 pairs, KLF5 in 24)",
+    "leave-one-motif-pair-group-out influence screen",
+    "stricter input coverage threshold (>= 30 counts)"
+  ],
+
+  "decision_criteria": {
+    "minimum_useful_precision": {
+      "statement": "A later comparison of model-derived interaction against measured interaction is only worth running if measurement error does not dominate the comparison.",
+      "primary_anchor": "reliability of the 3-replicate mean D, r3",
+      "justification": "an observed model-vs-measurement correlation is attenuated by sqrt(r3). A plausible true model-vs-biology correlation in this setting is modest, so with r3 = 0.5 a true 0.4 attenuates to about 0.28, and with r3 = 0.25 to about 0.20. Below r3 = 0.25 the measurement is the dominant source of variance and a null result would be uninterpretable.",
+      "range_not_a_point": "a single threshold cannot be justified from these data alone, so a range is declared and the verdict is kept conditional where it falls inside the range",
+      "GO": "r3 >= 0.5 for D in a majority of assayed cell types, with the disjoint-barcode check not overturning it, and a usable number of eligible instances",
+      "CONDITIONAL_GO": "0.25 <= r3 < 0.5, or r3 >= 0.5 only before the disjoint-barcode correction, or adequate reliability in only some cell types",
+      "NO_GO": "r3 < 0.25 for D in most cell types, or the disjoint-barcode check shows the apparent agreement is substantially an artifact of the shared denominator"
+    },
+    "note": "The decision concerns the INTERACTION endpoint D only. Reliable overall reporter signal Y is explicitly insufficient and is reported separately so the two cannot be confused."
+  },
+
+  "out_of_scope": [
+    "model training", "model inference", "attribution or explanation generation",
+    "spacing sensitivity", "strand consistency", "biological causality", "XAI validity",
+    "manuscript modification", "any later step"
+  ],
+
+  "compute": {
+    "partition_preference": ["mi2101x", "devel"],
+    "allocation": "alloc_malser_04012026_03312027",
+    "gpu": false,
+    "rationale": "CPU-only audit; mi2101x and devel share the lowest 0.1x charge multiplier"
+  }
+}
