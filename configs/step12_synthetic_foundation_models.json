@@ -1,0 +1,215 @@
+{
+  "_comment": "Step 12. Do the Step 6A findings extend to specialised DNA models? Frozen encoders + a standardised linear logistic readout on the SAME artificial V2-B 150 bp split used by Steps 5/6A/6B. Everything in this file was fixed and committed BEFORE any test prediction was scored. Only generated, non-clinical toy sequences are used.",
+  "step": "12_synthetic_foundation_models",
+  "benchmark": "v2b",
+  "length_bp": 150,
+  "_length_note": "150 bp only. This is a scoped pilot. It is NOT comparable to any CNN number averaged over 150 and 300 bp; all B/C references below are recomputed at 150 bp alone.",
+
+  "base_commit": "b0ffcb5",
+  "base_branch": "step06a-matched-xai",
+  "_base_note": "b0ffcb5 is the exact tip of step06a-matched-xai, local and remote, verified by git merge-base. All Step 6A artefacts required here are present at that commit.",
+
+  "data": {
+    "source_dir": "$WORK/strandxai/data/v2b",
+    "file": "sequences.jsonl",
+    "sha256": "aa91474395d8a66462a885c875f37a014bf12a71d6cb112b456f69d449728ccf",
+    "_reuse_note": "The dataset is NOT regenerated. It is read from the existing committed-checksum files and verified against checksums.json. generate_v2 shares its RNG stream between pair drafting and the split permutation, so regeneration is only bit-stable under identical code; the existing files plus checksums are the safe reuse path.",
+    "_reused_benchmark": "THIS IS A REUSED BENCHMARK, NOT A SEALED HOLDOUT. The v2b test split has been evaluated in Steps 5, 6A, 6A-FixedEpoch, 6A-MatchedXAI and 6B. Step 6B additionally discarded a 10-epoch run after its test result was seen. No step claims the v2b test split is single-use. Every Step 12 number inherits that history and must be read as a reused-benchmark result.",
+    "counts_L150": {
+      "train": {"total": 1400, "pos": 700, "neg": 700},
+      "val": {"total": 300, "pos": 150, "neg": 150},
+      "test": {"total": 300, "pos": 150, "neg": 150},
+      "test_negative_subtypes": {"a_only": 48, "b_only": 48, "bad_spacing": 54}
+    },
+    "motif_a": "ACGTTGCA",
+    "motif_b": "TGACCATG",
+    "valid_gap_range": [10, 30],
+    "alphabet_check": "L150 test sequences contain only ACGT (verified). No N, so no tokenizer shattering."
+  },
+
+  "models": [
+    {
+      "key": "nt500m",
+      "model_id": "InstaDeepAI/nucleotide-transformer-v2-500m-multi-species",
+      "revision": "06615c1660c892fc199840c18123f8385b3542a8",
+      "license": "cc-by-nc-sa-4.0",
+      "params_card": "0.5B",
+      "tokenizer": "non-overlapping 6-mer with single-nucleotide fallback, vocab 4105",
+      "max_context_tokens": 2048,
+      "trust_remote_code": true,
+      "remote_files": ["esm_config.py", "modeling_esm.py"],
+      "has_cls": true
+    },
+    {
+      "key": "dnabert2",
+      "model_id": "zhihan1996/DNABERT-2-117M",
+      "revision": "7bce263b15377fc15361f52cfab88f8b586abda0",
+      "license": "Apache-2.0 (LICENSE file in repo; no hub license tag)",
+      "params_card": "117M (repo name only; not stated on the card)",
+      "tokenizer": "BPE",
+      "max_context_tokens": 512,
+      "trust_remote_code": true,
+      "remote_files": ["bert_layers.py", "bert_padding.py", "configuration_bert.py", "flash_attn_triton.py"],
+      "has_cls": true,
+      "_risk": "Ships flash_attn_triton.py; public discussions report repeated triton-version breakage. triton/einops/flash_attn are absent from the venv. Highest-risk checkpoint; the smoke test must settle it."
+    },
+    {
+      "key": "hyenadna",
+      "model_id": "LongSafari/hyenadna-small-32k-seqlen-hf",
+      "revision": "8fe770c78eb13fe33bf81501612faeddf4d6f331",
+      "license": "bsd-3-clause",
+      "params_card": "4.07M",
+      "tokenizer": "single-nucleotide",
+      "max_context_tokens": 32768,
+      "trust_remote_code": true,
+      "remote_files": ["configuration_hyena.py", "modeling_hyena.py", "tokenization_hyena.py"],
+      "has_cls": false,
+      "_cls_note": "Decoder-only causal LM with no genuine CLS token. It is therefore EXCLUDED from the CLS secondary comparison rather than given a substitute (e.g. last-token) pooling that would not be the same quantity."
+    }
+  ],
+
+  "bridge_model": {
+    "key": "nt50m",
+    "model_id": "InstaDeepAI/nucleotide-transformer-v2-50m-multi-species",
+    "revision": "81b29e5786726d891dbf929404ef20adca5b36f1",
+    "_why": "Already cached from Step 6B. Used ONLY to separate pooling effects from classifier-head effects, by running three readouts on one frozen encoder and one split.",
+    "readouts": ["orig_head_cls_tanh_mlp_sgd", "cls_logistic", "meanmask_logistic"]
+  },
+
+  "readout": {
+    "primary": {
+      "name": "meanmask_logistic",
+      "pooling": "masked mean of the last hidden state over VALID CONTENT tokens only; padding and all special tokens (cls/bos/eos/sep/pad/mask/unk) excluded by token id",
+      "standardisation": "per-feature z-score; mean and sd computed on the TRAINING features only and applied unchanged to val and test",
+      "classifier": "scikit-learn LogisticRegression, lbfgs, max_iter 5000, no class weighting",
+      "regularisation": "C selected from [0.01, 0.1, 1.0, 10.0] by VALIDATION AUROC; ties -> smaller C. The test split is never consulted for selection.",
+      "fit_on": "training split features only"
+    },
+    "secondary_declared": [
+      {
+        "name": "cls_logistic",
+        "scope": "models with a genuine CLS token only (nt500m, dnabert2, nt50m bridge)",
+        "pooling": "last hidden state at the CLS/BOS token position",
+        "rest": "identical standardisation, classifier and C grid to the primary"
+      },
+      {
+        "name": "orig_head_cls_tanh_mlp_sgd",
+        "scope": "nt50m bridge only",
+        "pooling": "CLS token",
+        "classifier": "the checkpoint's own EsmClassificationHead (dropout -> dense -> tanh -> dropout -> out_proj), trained by SGD with the Step 6B frozen-system settings: 40 epochs, batch 32, lr 1e-3, weight decay 0.01, patience 12, monitor val roc_auc, threshold 0.5",
+        "_caveat": "Run to separate head effects from pooling effects. Any residual departure from Step 6B's protocol is recorded in the report. NO claim of exact reproduction of Step 6B is made."
+      }
+    ],
+    "_scope_limit": "A frozen encoder with a trained readout measures what THAT readout extracts from the representation. It cannot establish the encoder's full capacity, any clinical result, or an architecture-only causal effect.",
+    "_pooling_limitation": "A mean over content tokens is permutation-invariant across token positions, so it can erase the positional information that the spacing rule depends on. This is a KNOWN limitation of the primary readout and is labelled as such wherever a spacing result is reported; it is not a statement about the encoder."
+  },
+
+  "training_regimes": {
+    "forward_only": {
+      "_desc": "Probe fit on forward-orientation training features only.",
+      "_determinism": "The readout is a convex, deterministic fit on a fixed feature matrix. Seeds 0/1/2 therefore produce BITWISE-IDENTICAL coefficients. This is verified empirically and reported as n_effective_fits = 1. Three deterministic duplicate fits are NEVER counted as three independent seeds."
+    },
+    "rc_augmented_resampled": {
+      "_desc": "For each training record, one orientation (forward or RC) is drawn with p = 0.5 using the seed. Seeds 0/1/2 give three genuinely different training feature matrices and three distinct fits.",
+      "_exposure": "Matches the original CNN regime's per-example orientation draw, but NOT its per-epoch resampling: a convex one-shot fit has no epochs. This difference is declared, not hidden."
+    },
+    "rc_augmented_fixed_both": {
+      "_desc": "Deterministic reference: every training record contributes BOTH orientations. Seed-independent by construction; reported as a fixed augmented feature set, n_effective_fits = 1.",
+      "_why": "Distinguishes 'a fixed augmented feature set' from 'resampling across epochs', which the two regimes above would otherwise conflate."
+    }
+  },
+  "seeds": [0, 1, 2],
+
+  "evaluation": {
+    "orientations": ["forward", "rc"],
+    "_orientation_note": "Forward and RC test inputs are scored SEPARATELY through the same probe with the SAME threshold. Thresholds are never re-fit per orientation.",
+    "threshold": 0.5,
+    "_threshold_note": "Fixed at 0.5 on the predicted probability before any test prediction is scored.",
+    "primary_endpoints": [
+      "valid_positive_recall",
+      "invalid_gap_rejection",
+      "balanced_accuracy_pos_vs_bad_spacing",
+      "auroc_pos_vs_bad_spacing",
+      "auroc_overall",
+      "accuracy_by_negative_subtype"
+    ],
+    "strand_endpoints": [
+      "paired_abs_prob_gap_mean",
+      "paired_abs_prob_gap_p95",
+      "threshold_disagreement_rate",
+      "predicted_positive_rate_forward",
+      "predicted_positive_rate_rc",
+      "constant_output_check"
+    ],
+    "_probability_averaging": "NOT included in the primary analysis. If reported at all, symmetry is labelled as GUARANTEED BY CONSTRUCTION, and discrimination (AUROC) and threshold performance are reported separately from it.",
+    "trivial_baselines": [
+      "all_negative: must give invalid_gap_rejection = 1.000 and valid_positive_recall = 0.000",
+      "all_positive: must give invalid_gap_rejection = 0.000 and valid_positive_recall = 1.000"
+    ]
+  },
+
+  "localization": {
+    "positive_set": "the SAME first 60 test positives per length by ascending record_id as the verified Step 6A manifest",
+    "manifest_sha256": "dfdc1a84189508b4c49bb80c4e14c70ac3e70ffaf5534439ef703317639d1add",
+    "_manifest_note": "Verified equal to sampling.positive_subset_ids['150'] stored in $WORK/strandxai/outputs/step_06a_matched_xai/replicate_1/B_undilated/attribution_summary.json. First id L150-v2b-p00011-pos, 60th L150-v2b-p00408-pos.",
+    "method": "in_silico_mutagenesis",
+    "_method_note": "The exact Step 6A input-perturbation score, applied at BASE resolution to the frozen-encoder + probe SYSTEM. For each position the complete 150 bp string is rebuilt and COMPLETELY RETOKENISED; token scores are never copied onto bases.",
+    "score_target": "the readout logit",
+    "sign_convention": "attribution = -(logit(mutant) - logit(reference)), matching xai.attribution.in_silico_mutagenesis",
+    "aggregation": "arithmetic mean over the 3 non-observed bases (projection 'non_observed_mean')",
+    "ranking": "positions ranked by |attribution| descending, ties broken by ascending position index (stable argsort, identical to xai.localization.rank_order)",
+    "mask": "motif_masks(record)['combined'] = A union B",
+    "k": 16,
+    "metrics": ["p16", "cov_a", "cov_b", "both_half", "both_any", "strand_r", "strand_top16_overlap", "rc_p16"],
+    "both_detected": "both_half = at least 4 of 8 positions of EACH motif in the top 16 (primary); both_any = at least 1 of each (lenient)",
+    "probe_used": "the forward_only deterministic probe (seed-independent), so localization is not confounded by seed",
+    "controls": ["random", "oracle", "motif_scan"],
+    "_controls_note": "Model-free controls reused from step06a_matched_xai.scoring.control_rows, so they take the same values as in Step 6A.",
+    "constant_map_policy": "A constant attribution map has UNDEFINED strand correlation. Such rows are counted and reported, never silently dropped or imputed as 0.",
+    "tie_policy": "ties to lower index, matching Step 6A. Sensitivity to ties is quantified by reporting the number of tied positions at the k=16 boundary.",
+    "all_positives_kept": "All 60 predetermined positives stay in the primary analysis, including ones the model misclassifies."
+  },
+
+  "bc_reference": {
+    "source": "$WORK/strandxai/outputs/step_06a_matched_xai/per_sequence_scores.csv.gz",
+    "filter": "replicate 1, length_bp 150, method in_silico_mutagenesis, the same 60 record_ids",
+    "_note": "Recomputed from saved Step 6A per-sequence outputs. NO retraining and NO re-attribution of B or C. B/C are shown at 150 bp only, under both the standard and rc_augmented regimes, matching the Step 12 regimes as closely as the saved outputs allow.",
+    "_obsolete": "The legacy motif-A-only P@8 score is NOT revived. P@16 against A union B is the only localization endpoint."
+  },
+
+  "paired_diagnostic": {
+    "enabled": true,
+    "_justification": "VERIFIED matched. Every v2b negative is derived from its own positive inside one _draw_v2b_pair call: for negative_kind == 'bad_spacing' the negative is the positive with the 8 bp motif-B segment swapped with an equal-length background segment, so background and both motif instances are shared and only the gap differs. Nucleotide composition is preserved (validation_report.json matched_composition fraction_matched = 1.0). Link field is pair_id.",
+    "endpoint": "among test pairs whose positive is in the 60-ID localization set AND whose negative_kind is 'bad_spacing': the rate at which BOTH motifs are detected on the positive (both_half) while the matched invalid example is ACCEPTED (predicted positive)",
+    "_trap_1": "A negative's generation['gap'] is the POSITIVE partner's valid gap, not the negative's bad gap. The bad gap is computed from present_a_span/present_b_span.",
+    "_trap_2": "A negative's a_span/b_span are null by design, so its evidence mask is all-zero. Localization is scored on positives only.",
+    "_fallback": "If matching ever fails to verify, report separate cohort-level endpoints and draw NO individual-level conclusion from group averages."
+  },
+
+  "statistics": {
+    "unit": "the test example, grouped by pair_id; and for localization the positive record",
+    "bootstrap": "paired percentile bootstrap resampling PAIR GROUPS (not individual records), so a positive and its matched negative always move together; RC and forward predictions for one record are never resampled apart",
+    "n_bootstrap": 10000,
+    "bootstrap_seed": 1212,
+    "ci_level": 0.95,
+    "_seed_handling": "Per-seed results are always shown individually. Seed variation (training replicates) is NEVER pooled with example-level uncertainty. Deterministic duplicate fits are reported as n_effective_fits = 1 and excluded from any across-seed spread.",
+    "_no_ranking_claim": "No significant ranking of the three models is claimed from 3 seeds. Correlating three model means is NOT used as primary evidence.",
+    "multiplicity": "Family = the 3 models x 2 primary prediction endpoints (valid-positive recall, invalid-gap rejection) = 6 tests, Holm-adjusted within the family. Declared here, before evaluation. Everything else is explicitly labelled exploratory.",
+    "_null_results": "Failures and null results are recorded, not omitted."
+  },
+
+  "extension_rule": {
+    "_predeclared": "Extension to 300 bp happens ONLY if ALL of: (a) all three models pass the smoke test, (b) the measured 150 bp pilot cost is <= 0.3 billing node-hours, and (c) the remaining lab allocation exceeds 500 node-hours. This rule is independent of the observed effect direction and is fixed here before any result is seen.",
+    "no_finetuning": "No full fine-tuning and no additional model development in this step.",
+    "step_11d_independence": "Step 11D is untouched. No file, branch or worktree of Step 11D is read or written."
+  },
+
+  "compute": {
+    "partition_smoke": "devel",
+    "partition_pilot": "mi2101x",
+    "qos": "alloc_malser_04012026_03312027",
+    "approved_budget_billing_node_hours": 0.3,
+    "_approval": "User approved download (~2.5 GB) + smoke test + 150 bp pilot on 2026-12-15, capped at ~0.3 billing node-hours. Any overrun is reported before it is spent.",
+    "storage": "$WORK project filesystem was at 96% (311 GB free of 6.4 TB, shared with the lab) when this step began. Pooled features are streamed and cached per (checkpoint, orientation); full per-token arrays are NEVER stored."
+  }
+}
