@@ -1,0 +1,136 @@
+{
+  "step": "11D.4",
+  "version": "1.0.0",
+  "title": "Individual motif effect reliability in the Donohue MPRA",
+  "plan_dated": "2026-12-16",
+  "preregistered": true,
+  "status": "EXPLORATORY - a new question motivated by 11D.3, not a re-litigation of it",
+  "base_commit": "10d0c66",
+  "preserves": "Steps 11D.1, 11D.2 and 11D.3 and all their NO-GO conclusions stand unchanged.",
+
+  "motivation": {
+    "established_by_11d3": {
+      "per_instance_interaction_r_DD": 0.074,
+      "motif_combination_interaction_r_DD": 0.076,
+      "mean_overall_activity_r_DD": 0.890
+    },
+    "why_this_is_a_different_question": "The interaction contrast D is ALGEBRAICALLY ORTHOGONAL to both main-effect contrasts (D.T = 0 and D.S = 0, verified numerically). An unreliable interaction therefore does not imply unreliable individual effects, and the reverse is also true. 11D.3's NO-GO constrains nothing here."
+  },
+
+  "algebra": {
+    "configuration_order": ["Y11 (A+B+)", "Y10 (A+B-)", "Y01 (A-B+)", "Y00 (A-B-)"],
+    "A_given_B_absent": "Y10 - Y00",
+    "A_given_B_present": "Y11 - Y01",
+    "B_given_A_absent": "Y01 - Y00",
+    "B_given_A_present": "Y11 - Y10",
+    "A_marginal": "mean of the two A contrasts = +0.5*Y11 +0.5*Y10 -0.5*Y01 -0.5*Y00",
+    "B_marginal": "mean of the two B contrasts = +0.5*Y11 -0.5*Y10 +0.5*Y01 -0.5*Y00",
+    "identities_verified_numerically": {
+      "T_total": "A_marg + B_marg = Y11 - Y00",
+      "S_signed_difference": "A_marg - B_marg = Y10 - Y01  (a TWO-configuration contrast)",
+      "reconstruction": "A_marg = (T+S)/2, B_marg = (T-S)/2",
+      "orthogonality": "D is orthogonal to T and to S; A_marg is orthogonal to B_marg",
+      "primary_collapse": "whenever |T| > |S|, |A_marg| - |B_marg| = S * sign(T) exactly (verified 15938/15938 simulated cases)"
+    },
+    "noise_amplification_vs_one_configuration": {
+      "mean_of_four": 0.25, "A_marginal": 1.0, "T": 2.0, "S": 2.0, "D": 4.0,
+      "consequence": "S carries HALF the independent-noise amplification of D. This is the quantitative reason individual effects may be reliable where the interaction is not - it is a prediction to test, not an assumption."
+    },
+    "dependencies_that_forbid_double_counting": [
+      "A_marg and B_marg are an invertible linear map of (T, S). Their individual reliabilities are NOT independent evidence from the reliabilities of T and S.",
+      "If var(T) >> var(S), A_marg and B_marg are both dominated by T, so BOTH will look reliable while carrying almost no information about WHICH motif matters. Reliable A_marg and B_marg therefore CANNOT by themselves establish relative-importance reliability.",
+      "The primary absolute-difference endpoint reduces to S*sign(T) in the |T|>|S| regime, so it is not independent evidence from S either.",
+      "The four conditional effects are pairwise dependent: A_given_B_present - A_given_B_absent = D exactly."
+    ]
+  },
+
+  "endpoints": {
+    "PRIMARY_1_absolute_difference": {
+      "definition": "Delta = |A_marg| - |B_marg|",
+      "scale": "continuous", "statistic": "DD replicate correlation",
+      "why_primary": "our localization evaluation compares attribution MAGNITUDES, so the relevant experimental quantity is which feature has the larger absolute effect"
+    },
+    "PRIMARY_2_ranking_agreement": {
+      "definition": "W = argmax(|A_marg|, |B_marg|), a binary label per instance",
+      "scale": "binary", "statistic": "Cohen's kappa (chance-corrected)",
+      "mandatory_companions": ["raw observed agreement", "majority-feature baseline accuracy",
+                               "prevalence-adjusted chance agreement p^2+(1-p)^2", "prevalence of A-wins"]
+    },
+    "secondary_A_marginal": {"definition": "A_marg", "statistic": "DD correlation",
+      "caveat": "contaminated by T; not sufficient evidence on its own"},
+    "secondary_B_marginal": {"definition": "B_marg", "statistic": "DD correlation",
+      "caveat": "contaminated by T; not sufficient evidence on its own"},
+    "secondary_signed_difference": {"definition": "S = A_marg - B_marg = Y10 - Y01",
+      "statistic": "DD correlation", "note": "the discriminative quantity"},
+    "secondary_total": {"definition": "T = Y11 - Y00", "statistic": "DD correlation",
+      "note": "reported so the contamination of A_marg and B_marg can be judged; NEVER evidence of individual-effect reliability"},
+    "secondary_direction_agreement": {
+      "definition": "agreement on sign(A_marg) and on sign(B_marg) across replicates",
+      "scale": "binary", "statistic": "Cohen's kappa with the same companions"},
+    "secondary_conditional_effects": {
+      "definition": "the four conditional contrasts separately",
+      "note": "marginal vs conditional kept distinct throughout; their difference IS the interaction"}
+  },
+
+  "design": {
+    "reuse": "the corrected Step 11D.3 infrastructure unchanged",
+    "equal_depth_disjoint": "exactly equal disjoint barcode sets (equal_halves); one barcode dropped at random when odd",
+    "matched_shared_control": "SS condition at identical depth, for every endpoint",
+    "sharing_factorial": "SS/DS/SD/DD where the arm permits, so a shared-denominator or barcode artifact is visible per endpoint",
+    "replicates": "independent biological replicate pairs within each cell type; 3 pairs per cell type, 6 cell types",
+    "uncertainty": "nonparametric cluster bootstrap over the 239 motif-pair groups; repeated random splits averaged WITHIN each resample and never counted as observations",
+    "n_boot": 1000, "n_splits": 12, "seed": 11040,
+    "cell_type_weighting": "equal weight per assayed cell type"
+  },
+
+  "ties_and_near_zero": {
+    "rule": "ties are NOT excluded from the primary analysis",
+    "tie_band_sensitivity": "report agreement additionally on instances with |Delta| above thresholds 0.10, 0.25, 0.50 log2 units, declared in advance",
+    "reporting": "the all-instances result is primary; banded results are sensitivity only",
+    "prohibition": "instances are never selected on statistical significance, and the evaluation set is never defined by these same measurements"
+  },
+
+  "decision_rules": {
+    "continuous_endpoints": {"GO": ">= 0.50", "CONDITIONAL_GO": "0.25 - 0.50", "NO_GO": "< 0.25",
+      "statistic": "DD replicate correlation with cluster-bootstrap CI"},
+    "binary_endpoints": {"statistic": "Cohen's kappa", "GO": ">= 0.50",
+      "CONDITIONAL_GO": "0.25 - 0.50", "NO_GO": "< 0.25",
+      "HARD_RULE": "raw agreement percentage alone can NEVER earn a GO. If raw agreement is high while kappa is low, the verdict is NO-GO and the cause is recorded as a persistent preference for one feature, not as discrimination."},
+    "thresholds_unchanged": "retained from 11D.2/11D.3 where statistically appropriate; kappa is used for binary endpoints because a correlation threshold applied to a raw agreement percentage is not interpretable",
+    "separate_verdict_per_endpoint": true,
+    "uncertainty_rule": "a verdict is reported with its CI; when the CI spans a band boundary the more conservative band is taken"
+  },
+
+  "adversarial_checks": [
+    "shared technical noise - SS vs DD at identical depth",
+    "measurement depth - equal by construction; depth curve at m = 2,3,4,5 on a common instance set",
+    "feature annotation length - correlate the winner with span_A - span_B from 11D.1 motif_recovery.csv",
+    "unequal measurement quality between A and B - scramble strength per feature from 11D.1",
+    "repeated motif combinations - cluster bootstrap over 239 motif pairs",
+    "systematic feature-order bias - prevalence of A-wins and the majority baseline",
+    "influential groups - leave-one-TF-out over the most frequent TFs",
+    "selection bias in the original dataset - DMCs were chosen for prior co-enrichment (11D.1); recorded as non-excludable"
+  ],
+
+  "normalization_arms": {
+    "O_original": "log2(cpm_RNA+1) - log2(cpm_input+1)  [ALTERNATIVE, ours]",
+    "P_published": "plasmid-fraction normalization then a regularized log  [PUBLISHED procedure, RECONSTRUCTED implementation]",
+    "rule": "both reported in full whatever the outcome; never selected on result"
+  },
+
+  "validation": [
+    "linear contrast vectors reproduce the hand-derived identities exactly",
+    "simulated data with a KNOWN larger feature recovers the correct winner",
+    "simulated data where A and B are exchangeable yields kappa ~ 0 despite ~50% raw agreement",
+    "simulated data with a persistent preference for A yields HIGH raw agreement and kappa ~ 0 - the trap the hard rule guards against",
+    "cluster bootstrap coverage and width on clustered simulated data",
+    "tie handling is exact at the band boundaries"
+  ],
+
+  "scope": {
+    "this_step_can_establish": "whether individual motif effects and their relative magnitudes are reproducible enough to serve as an external comparison target",
+    "this_step_cannot_establish": ["attribution localization", "model faithfulness", "functional interaction",
+                                   "spacing sensitivity", "biological causality", "that any XAI method is correct"],
+    "out_of_scope": ["model training", "inference", "attribution generation", "new datasets", "manuscript changes", "GPU use"]
+  }
+}
