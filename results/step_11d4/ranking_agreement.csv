@@ -1,0 +1,16 @@
+endpoint,condition,tie_band,raw_agreement,kappa,chance_agreement,majority_baseline,excess_over_majority,prevalence_A,n_instances,kappa_ci_lo,kappa_ci_hi,verdict
+winner_larger_abs,DD_disjoint,0.0,0.5381,0.07613,0.50004,0.50791,0.03019,0.49515,2106.0,0.06337,0.0888,NO-GO
+winner_larger_abs,SS_shared_control,0.0,0.78477,0.56943,0.50013,0.50791,0.27686,0.49515,2106.0,,,"shared control, not a verdict"
+direction_A,DD_disjoint,0.0,0.59329,0.17121,0.50943,0.56866,0.02462,0.56866,2106.0,0.14866,0.19466,NO-GO
+direction_A,SS_shared_control,0.0,0.8679,0.73094,0.50994,0.56866,0.29924,0.56866,2106.0,,,"shared control, not a verdict"
+direction_B,DD_disjoint,0.0,0.59826,0.18302,0.5084,0.56197,0.03629,0.56197,2106.0,0.16122,0.20655,NO-GO
+direction_B,SS_shared_control,0.0,0.8692,0.73432,0.5083,0.56197,0.30723,0.56197,2106.0,,,"shared control, not a verdict"
+winner_larger_abs,DD_disjoint,0.1,0.54387,0.08761,0.50007,0.50901,0.03485,0.49435,1806.4,,,"SENSITIVITY (banded, not primary)"
+direction_A,DD_disjoint,0.1,0.59803,0.17937,0.51038,0.57203,0.026,0.57203,1806.4,,,"SENSITIVITY (banded, not primary)"
+direction_B,DD_disjoint,0.1,0.60357,0.19268,0.50914,0.56557,0.038,0.56557,1806.4,,,"SENSITIVITY (banded, not primary)"
+winner_larger_abs,DD_disjoint,0.25,0.55452,0.10882,0.50013,0.51191,0.04262,0.49134,1411.7,,,"SENSITIVITY (banded, not primary)"
+direction_A,DD_disjoint,0.25,0.60624,0.1926,0.51258,0.57988,0.02635,0.57988,1411.7,,,"SENSITIVITY (banded, not primary)"
+direction_B,DD_disjoint,0.25,0.61249,0.20885,0.51042,0.57124,0.04125,0.57124,1411.7,,,"SENSITIVITY (banded, not primary)"
+winner_larger_abs,DD_disjoint,0.5,0.57737,0.15434,0.50024,0.51631,0.06106,0.48625,893.7,,,"SENSITIVITY (banded, not primary)"
+direction_A,DD_disjoint,0.5,0.61925,0.21307,0.51661,0.59129,0.02796,0.59128,893.7,,,"SENSITIVITY (banded, not primary)"
+direction_B,DD_disjoint,0.5,0.63032,0.24151,0.51294,0.58071,0.04962,0.58071,893.7,,,"SENSITIVITY (banded, not primary)"

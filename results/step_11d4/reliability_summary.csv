@@ -1,0 +1,14 @@
+endpoint,type,statistic,r_DD,ci_lo,ci_hi,r_SS_shared_control,r_DS,r_SD,n_units,n_clusters,verdict
+A_marginal,continuous,DD replicate correlation,0.33848,0.30425,0.37269,0.89983,0.359,0.52766,2106,239,CONDITIONAL GO
+B_marginal,continuous,DD replicate correlation,0.36066,0.32676,0.3944,0.90356,0.37691,0.54036,2106,239,CONDITIONAL GO
+S_signed_diff,continuous,DD replicate correlation,0.34795,0.31451,0.37997,0.90038,0.37058,0.53135,2106,239,CONDITIONAL GO
+abs_diff,continuous,DD replicate correlation,0.21738,0.1861,0.24704,0.81409,0.17721,0.31463,2106,239,NO-GO
+T_total,continuous,DD replicate correlation,0.3516,0.32005,0.38251,0.90306,0.36554,0.53684,2106,239,CONDITIONAL GO
+A_given_B_absent,continuous,DD replicate correlation,0.23583,0.20534,0.26737,0.88763,0.29899,0.47913,2106,239,NO-GO
+A_given_B_present,continuous,DD replicate correlation,0.21567,0.18371,0.24991,0.88744,0.27928,0.48259,2106,239,NO-GO
+B_given_A_absent,continuous,DD replicate correlation,0.22885,0.19718,0.25829,0.88495,0.29664,0.47768,2106,239,NO-GO
+B_given_A_present,continuous,DD replicate correlation,0.25444,0.22259,0.28896,0.89457,0.30389,0.49917,2106,239,NO-GO
+D_interaction,continuous,DD replicate correlation,0.06477,0.04062,0.09146,0.87051,0.19832,0.42028,2106,239,NO-GO
+winner_larger_abs,binary,Cohen's kappa,0.07615,0.06337,0.0888,0.56943,0.07087,0.13572,2106,239,NO-GO
+direction_A,binary,Cohen's kappa,0.17101,0.14866,0.19466,0.73094,0.21223,0.32444,2106,239,NO-GO
+direction_B,binary,Cohen's kappa,0.18327,0.16122,0.20655,0.73432,0.22349,0.34115,2106,239,NO-GO

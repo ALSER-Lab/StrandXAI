@@ -1,0 +1,464 @@
+{
+  "EMPIRICAL_DD": {
+    "A_given_B_absent": 0.23582801159866393,
+    "A_given_B_present": 0.21566799394900485,
+    "A_marginal": 0.33848084430549275,
+    "B_given_A_absent": 0.22884599123383523,
+    "B_given_A_present": 0.2544424176685552,
+    "B_marginal": 0.36065572593887135,
+    "D_interaction": 0.06476948162139325,
+    "S_signed_diff": 0.3479547722998417,
+    "T_total": 0.351599419608201,
+    "abs_diff": 0.21737890434435805,
+    "direction_A": 0.1712069233548902,
+    "direction_B": 0.18302116992657655,
+    "winner_larger_abs": 0.07613012717355122
+  },
+  "EMPIRICAL_SS": {
+    "A_given_B_absent": 0.8876250937622551,
+    "A_given_B_present": 0.88743887462055,
+    "A_marginal": 0.899833049737242,
+    "B_given_A_absent": 0.8849476486679145,
+    "B_given_A_present": 0.894574135308441,
+    "B_marginal": 0.9035565010485049,
+    "D_interaction": 0.8705126935355021,
+    "S_signed_diff": 0.9003791332034186,
+    "T_total": 0.9030563724301897,
+    "abs_diff": 0.8140885135735684,
+    "direction_A": 0.7309424133317529,
+    "direction_B": 0.7343210447308084,
+    "winner_larger_abs": 0.5694336783241161
+  },
+  "bootstrap_DD": {
+    "A_given_B_absent": {
+      "ci_hi": 0.26736690779389777,
+      "ci_lo": 0.20534326864173158,
+      "mean": 0.23601792425605295,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "A_given_B_present": {
+      "ci_hi": 0.24991170985650876,
+      "ci_lo": 0.18371099535144433,
+      "mean": 0.2160987646682578,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "A_marginal": {
+      "ci_hi": 0.37269355387607583,
+      "ci_lo": 0.3042460283568276,
+      "mean": 0.3386353357008094,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "B_given_A_absent": {
+      "ci_hi": 0.2582895233285868,
+      "ci_lo": 0.197183398057638,
+      "mean": 0.22842955294706413,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "B_given_A_present": {
+      "ci_hi": 0.28895793564110756,
+      "ci_lo": 0.22259397730962713,
+      "mean": 0.2544329647936822,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "B_marginal": {
+      "ci_hi": 0.3944045698265179,
+      "ci_lo": 0.3267585221983663,
+      "mean": 0.36009783249404437,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "D_interaction": {
+      "ci_hi": 0.0914616793297158,
+      "ci_lo": 0.04062149560839656,
+      "mean": 0.06523592833731229,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "S_signed_diff": {
+      "ci_hi": 0.3799736245211136,
+      "ci_lo": 0.31451180069203616,
+      "mean": 0.3479098495966777,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "T_total": {
+      "ci_hi": 0.38251128417328495,
+      "ci_lo": 0.3200517467824316,
+      "mean": 0.3513847058986496,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "abs_diff": {
+      "ci_hi": 0.24703873432996654,
+      "ci_lo": 0.18609721339066498,
+      "mean": 0.21724390042057262,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "direction_A|kappa": {
+      "ci_hi": 0.1946604026030102,
+      "ci_lo": 0.14865728778503667,
+      "mean": 0.17100628886087277,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "direction_A|raw": {
+      "ci_hi": 0.605179521008935,
+      "ci_lo": 0.58175091680781,
+      "mean": 0.5932988101286014,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "direction_B|kappa": {
+      "ci_hi": 0.20654675747283702,
+      "ci_lo": 0.1612204591788814,
+      "mean": 0.1832718843972737,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "direction_B|raw": {
+      "ci_hi": 0.6101207387680196,
+      "ci_lo": 0.5867987885809921,
+      "mean": 0.5983794450272524,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "winner_larger_abs|kappa": {
+      "ci_hi": 0.08879703211987472,
+      "ci_lo": 0.06336664158895491,
+      "mean": 0.07614595455760767,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "winner_larger_abs|raw": {
+      "ci_hi": 0.5444802819043507,
+      "ci_lo": 0.5317149108371845,
+      "mean": 0.538121933073131,
+      "n_boot": 1000,
+      "n_clusters": 239
+    }
+  },
+  "bootstrap_SS": {
+    "A_given_B_absent": {
+      "ci_hi": 0.8934839953303523,
+      "ci_lo": 0.8810927730661238,
+      "mean": 0.8873532674960593,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "A_given_B_present": {
+      "ci_hi": 0.893274706311461,
+      "ci_lo": 0.8806011141388573,
+      "mean": 0.8871836623061635,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "A_marginal": {
+      "ci_hi": 0.9052558311755298,
+      "ci_lo": 0.8935541563881058,
+      "mean": 0.8995145875803262,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "B_given_A_absent": {
+      "ci_hi": 0.8914532574087612,
+      "ci_lo": 0.8789137808271161,
+      "mean": 0.8848674540853462,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "B_given_A_present": {
+      "ci_hi": 0.9003178734987437,
+      "ci_lo": 0.8880899149729679,
+      "mean": 0.8943758856865507,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "B_marginal": {
+      "ci_hi": 0.9095363805891071,
+      "ci_lo": 0.897507154619734,
+      "mean": 0.9034204751657289,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "D_interaction": {
+      "ci_hi": 0.8765803802191104,
+      "ci_lo": 0.863534431324089,
+      "mean": 0.8703574308956713,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "S_signed_diff": {
+      "ci_hi": 0.9056290843691,
+      "ci_lo": 0.894305921432294,
+      "mean": 0.9002321042853086,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "T_total": {
+      "ci_hi": 0.9085347025109567,
+      "ci_lo": 0.8968575982119295,
+      "mean": 0.9027711214411851,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "abs_diff": {
+      "ci_hi": 0.8238709095436442,
+      "ci_lo": 0.8038617242078533,
+      "mean": 0.8136976337931867,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "direction_A|kappa": {
+      "ci_hi": 0.7395660294439268,
+      "ci_lo": 0.7218108511938753,
+      "mean": 0.7305098586844047,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "direction_A|raw": {
+      "ci_hi": 0.8721815130941544,
+      "ci_lo": 0.8634655851041331,
+      "mean": 0.8677504764472349,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "direction_B|kappa": {
+      "ci_hi": 0.7428268876107386,
+      "ci_lo": 0.7255088560823981,
+      "mean": 0.7339011938170684,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "direction_B|raw": {
+      "ci_hi": 0.8734336744970055,
+      "ci_lo": 0.8648225567230987,
+      "mean": 0.8690324387338845,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "winner_larger_abs|kappa": {
+      "ci_hi": 0.5796687562039369,
+      "ci_lo": 0.5587525764116226,
+      "mean": 0.5689730665755537,
+      "n_boot": 1000,
+      "n_clusters": 239
+    },
+    "winner_larger_abs|raw": {
+      "ci_hi": 0.7899251440527219,
+      "ci_lo": 0.779467538128932,
+      "mean": 0.7845956269292731,
+      "n_boot": 1000,
+      "n_clusters": 239
+    }
+  },
+  "n_boot": 1000,
+  "n_full_depth_rows": 12636,
+  "n_instances": 2106,
+  "n_motif_pairs": 239,
+  "n_splits": 12,
+  "ranking": {
+    "direction_A": {
+      "chance_agreement": 0.5094303554200615,
+      "kappa": 0.1712069233548902,
+      "majority_baseline": 0.5686618479828356,
+      "n": 2106.0,
+      "per_cell": {
+        "Colon": {
+          "chance_agreement": 0.5116055455297831,
+          "kappa": 0.19026360084865568,
+          "majority_baseline": 0.577107734515142,
+          "n": 2106.0,
+          "prevalence_A_i": 0.577107734515142,
+          "prevalence_A_j": 0.5756436636066266,
+          "raw_agreement": 0.6045293869367944
+        },
+        "GM12878": {
+          "chance_agreement": 0.5020991116494264,
+          "kappa": 0.08484215685930425,
+          "majority_baseline": 0.5328031022475466,
+          "n": 2106.0,
+          "prevalence_A_i": 0.5328031022475466,
+          "prevalence_A_j": 0.5342012240160389,
+          "raw_agreement": 0.5443442017516092
+        },
+        "Keratinocyte": {
+          "chance_agreement": 0.5114445745139354,
+          "kappa": 0.17833219524599836,
+          "majority_baseline": 0.5771473039991558,
+          "n": 2106.0,
+          "prevalence_A_i": 0.5771473039991558,
+          "prevalence_A_j": 0.5742851113221483,
+          "raw_agreement": 0.5985675846786958
+        },
+        "Melanocyte": {
+          "chance_agreement": 0.5088525165289965,
+          "kappa": 0.17391050791772739,
+          "majority_baseline": 0.5684552073440962,
+          "n": 2106.0,
+          "prevalence_A_i": 0.5684552073440962,
+          "prevalence_A_j": 0.5651973198269494,
+          "raw_agreement": 0.5942677007491821
+        },
+        "Melanoma": {
+          "chance_agreement": 0.5114984611616809,
+          "kappa": 0.2222324029231828,
+          "majority_baseline": 0.5799963068481586,
+          "n": 2106.0,
+          "prevalence_A_i": 0.5799963068481586,
+          "prevalence_A_j": 0.5719505117653267,
+          "raw_agreement": 0.6200538144982589
+        },
+        "cSCC": {
+          "chance_agreement": 0.5110819231365465,
+          "kappa": 0.17766067633447286,
+          "majority_baseline": 0.5764614329429145,
+          "n": 2106.0,
+          "prevalence_A_i": 0.5764614329429145,
+          "prevalence_A_j": 0.572636382821568,
+          "raw_agreement": 0.5979476627624776
+        }
+      },
+      "prevalence_A_i": 0.5686618479828356,
+      "prevalence_A_j": 0.5656523688931097,
+      "raw_agreement": 0.5932850585628363
+    },
+    "direction_B": {
+      "chance_agreement": 0.5084038222960818,
+      "kappa": 0.18302116992657655,
+      "majority_baseline": 0.5619680102704795,
+      "n": 2106.0,
+      "per_cell": {
+        "Colon": {
+          "chance_agreement": 0.5098117163951992,
+          "kappa": 0.22165546058587982,
+          "majority_baseline": 0.5680595125039569,
+          "n": 2106.0,
+          "prevalence_A_i": 0.5680595125039569,
+          "prevalence_A_j": 0.572491294713517,
+          "raw_agreement": 0.6184710351377016
+        },
+        "GM12878": {
+          "chance_agreement": 0.5022324879918704,
+          "kappa": 0.08668960825107824,
+          "majority_baseline": 0.5347683866202384,
+          "n": 2106.0,
+          "prevalence_A_i": 0.5347683866202384,
+          "prevalence_A_j": 0.532539305687454,
+          "raw_agreement": 0.545386198163976
+        },
+        "Keratinocyte": {
+          "chance_agreement": 0.5112043893743445,
+          "kappa": 0.1878252635349501,
+          "majority_baseline": 0.5724781048855122,
+          "n": 2106.0,
+          "prevalence_A_i": 0.5724781048855122,
+          "prevalence_A_j": 0.5775693784953043,
+          "raw_agreement": 0.6030125567162604
+        },
+        "Melanocyte": {
+          "chance_agreement": 0.5070323202643557,
+          "kappa": 0.19252813980457922,
+          "majority_baseline": 0.5572702331961592,
+          "n": 2106.0,
+          "prevalence_A_i": 0.5572702331961592,
+          "prevalence_A_j": 0.5617152052337236,
+          "raw_agreement": 0.6019441806478844
+        },
+        "Melanoma": {
+          "chance_agreement": 0.5097064482902126,
+          "kappa": 0.22449970567015745,
+          "majority_baseline": 0.5670307059195949,
+          "n": 2106.0,
+          "prevalence_A_i": 0.5670307059195949,
+          "prevalence_A_j": 0.5729529386936795,
+          "raw_agreement": 0.6197768281101614
+        },
+        "cSCC": {
+          "chance_agreement": 0.5104355714605091,
+          "kappa": 0.18492884171281454,
+          "majority_baseline": 0.5722011184974147,
+          "n": 2106.0,
+          "prevalence_A_i": 0.5722011184974147,
+          "prevalence_A_j": 0.5726891421335867,
+          "raw_agreement": 0.6009681333755408
+        }
+      },
+      "prevalence_A_i": 0.5619680102704795,
+      "prevalence_A_j": 0.5649928774928775,
+      "raw_agreement": 0.5982598220252541
+    },
+    "winner_larger_abs": {
+      "chance_agreement": 0.5000383774308658,
+      "kappa": 0.07613012717355122,
+      "majority_baseline": 0.5079138968027856,
+      "n": 2106.0,
+      "per_cell": {
+        "Colon": {
+          "chance_agreement": 0.500111668866725,
+          "kappa": 0.09874814075516164,
+          "majority_baseline": 0.5115410995040625,
+          "n": 2106.0,
+          "prevalence_A_i": 0.4919410150891633,
+          "prevalence_A_j": 0.4935106046217157,
+          "raw_agreement": 0.5494750448454152
+        },
+        "GM12878": {
+          "chance_agreement": 0.5000776734315829,
+          "kappa": 0.021927757253109484,
+          "majority_baseline": 0.5073203545425768,
+          "n": 2106.0,
+          "prevalence_A_i": 0.4959507228025747,
+          "prevalence_A_j": 0.49026590693257366,
+          "raw_agreement": 0.5110398860398859
+        },
+        "Keratinocyte": {
+          "chance_agreement": 0.5000190018699744,
+          "kappa": 0.07807435964077507,
+          "majority_baseline": 0.5068587105624143,
+          "n": 2106.0,
+          "prevalence_A_i": 0.49614857022264425,
+          "prevalence_A_j": 0.495977102458584,
+          "raw_agreement": 0.5390550807217473
+        },
+        "Melanocyte": {
+          "chance_agreement": 0.5000127514196664,
+          "kappa": 0.06687347253301193,
+          "majority_baseline": 0.5090614118391896,
+          "n": 2106.0,
+          "prevalence_A_i": 0.4922839506172839,
+          "prevalence_A_j": 0.4950801941542681,
+          "raw_agreement": 0.5334494038197742
+        },
+        "Melanoma": {
+          "chance_agreement": 0.5000116240839395,
+          "kappa": 0.11211943304565374,
+          "majority_baseline": 0.5069114698744329,
+          "n": 2106.0,
+          "prevalence_A_i": 0.4951725229503008,
+          "prevalence_A_j": 0.49465811965811973,
+          "raw_agreement": 0.5560699588477367
+        },
+        "cSCC": {
+          "chance_agreement": 0.49999754491330595,
+          "kappa": 0.07903759981359545,
+          "majority_baseline": 0.5057903344940382,
+          "n": 2106.0,
+          "prevalence_A_i": 0.49943283739580024,
+          "prevalence_A_j": 0.49977577292392106,
+          "raw_agreement": 0.5395167247019098
+        }
+      },
+      "prevalence_A_i": 0.4951549365129613,
+      "prevalence_A_j": 0.4948779501248637,
+      "raw_agreement": 0.5381010164960782
+    }
+  },
+  "run_mode": "FULL",
+  "seconds": 195.0
+}

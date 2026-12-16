@@ -1,0 +1,16 @@
+requirement,evidence,status,threshold,verdict
+PRIMARY: relative absolute-effect importance reproducible (continuous),"|A|-|B| r_DD = 0.21738 [0.1861, 0.24704]",EMPIRICAL,0.25,NO-GO
+PRIMARY: which feature is larger reproducible (binary),"kappa = 0.07613 [0.06337, 0.0888]; raw 0.5381 vs majority baseline 0.50791 (excess 0.03019)",EMPIRICAL,kappa 0.25,NO-GO
+Individual main effect A reproducible,"r_DD = 0.33848 [0.30425, 0.37269]",EMPIRICAL,0.25,CONDITIONAL GO
+Individual main effect B reproducible,"r_DD = 0.36066 [0.32676, 0.3944]",EMPIRICAL,0.25,CONDITIONAL GO
+Signed difference A-B reproducible,"r_DD = 0.34795 [0.31451, 0.37997]",EMPIRICAL,0.25,CONDITIONAL GO
+Effect directions reproducible,"sign(A) kappa = 0.17121, sign(B) kappa = 0.18302",EMPIRICAL,kappa 0.25,NO-GO
+Conditional effects reproducible (all four),"r_DD 0.23583, 0.21567, 0.22885, 0.25444",EMPIRICAL,0.25,NO-GO (all four)
+CONFOUNDER: feature-order bias excluded,first-named motif wins in 0.492 of instances; prevalence in the split analysis 0.495,EMPIRICAL,~0.5,EXCLUDED (no bias)
+CONFOUNDER: motif annotation length excluded,"correlation of (A_span - B_span) with A winning; mean span A 18.38 vs B 18.47, n=2106; r = 0.0117",EMPIRICAL,|r| < 0.1,EXCLUDED
+CONFOUNDER: unequal scramble strength excluded,"correlation of (A_n_changed - B_n_changed) with A winning; mean changed A 12.43 vs B 12.47, n=2106; r = -0.0235",EMPIRICAL,|r| < 0.1,EXCLUDED
+CONFOUNDER: influential motif groups excluded,leave-one-TF-out (148-223 instances dropped): |A|-|B| r_DD 0.204-0.220,EMPIRICAL,stable,EXCLUDED
+CONFOUNDER: shared technical noise excluded from the valid arm,SS shared control is inflated to 0.81409 for |A|-|B| and 0.56943 for the winner kappa,EMPIRICAL,n/a,HANDLED by the DD design
+CONFOUNDER: normalization choice excluded,"published(divide) |A|-|B| 0.21161, kappa 0.07697; ours 0.21738, kappa 0.07613",RECONSTRUCTED + ALTERNATIVE,n/a,EXCLUDED (same answer)
+CONFOUNDER: original dataset selection (DMCs chosen for co-enrichment),11D.1 established DMCs were selected for prior co-enrichment; nothing in these measurements can undo that selection,NOT TESTABLE,n/a,NOT EXCLUDABLE
+Measurement depth excluded as the limiting factor,"kappa by barcodes/config m=2..5: m2=0.028, m3=0.018, m4=0.083, m5=0.075",EMPIRICAL,n/a,"PARTIAL - rises with depth, still below threshold"

@@ -1,0 +1,22 @@
+analysis,kind,S_signed_diff_DD,abs_diff_DD,A_marginal_DD,winner_kappa_DD,note
+normalization_published_divide,normalization,0.32725,0.21161,0.31526,0.07697,"PUBLISHED procedure, RECONSTRUCTED implementation"
+normalization_published_multiply,normalization,0.2651,0.09769,0.23678,0.02771,"PUBLISHED procedure, RECONSTRUCTED implementation"
+normalization_ours,normalization,0.34795,0.21738,0.33848,0.07613,ALTERNATIVE processing introduced by our study
+cell_type_Colon,cell_type,0.41952,0.28251,0.39161,0.09875,equal-weight component
+cell_type_GM12878,cell_type,0.16326,0.08128,0.15743,0.02193,equal-weight component
+cell_type_Keratinocyte,cell_type,0.35631,0.21823,0.35356,0.07807,equal-weight component
+cell_type_Melanocyte,cell_type,0.34669,0.1916,0.3338,0.06687,equal-weight component
+cell_type_Melanoma,cell_type,0.43728,0.30485,0.43185,0.11212,equal-weight component
+cell_type_cSCC,cell_type,0.36467,0.22579,0.36264,0.07904,equal-weight component
+confounder_annotation_length,confounder,0.01169,,,,"correlation of (A_span - B_span) with A winning; mean span A 18.38 vs B 18.47, n=2106"
+confounder_scramble_strength,confounder,-0.0235,,,,"correlation of (A_n_changed - B_n_changed) with A winning; mean changed A 12.43 vs B 12.47, n=2106"
+feature_order_bias,confounder,0.49193,,,,prevalence of the FIRST-named motif winning at full depth
+leave_out_SP1,influence,0.32876,0.20424,,0.07273,1883 of 2106 instances retained (223 dropped for SP1)
+leave_out_KLF5,influence,0.34576,0.21121,,0.07061,1904 of 2106 instances retained (202 dropped for KLF5)
+leave_out_THAP1,influence,0.34922,0.21438,,0.07675,1956 of 2106 instances retained (150 dropped for THAP1)
+leave_out_NFE2L1,influence,0.35446,0.22037,,0.07646,1957 of 2106 instances retained (149 dropped for NFE2L1)
+leave_out_RORA,influence,0.35356,0.21928,,0.07894,1958 of 2106 instances retained (148 dropped for RORA)
+depth_m2,depth,0.19356,,,0.02849,476 common instances with >= 10 barcodes/config
+depth_m3,depth,0.22938,,,0.01783,476 common instances with >= 10 barcodes/config
+depth_m4,depth,0.33505,,,0.08309,476 common instances with >= 10 barcodes/config
+depth_m5,depth,0.35771,,,0.07549,476 common instances with >= 10 barcodes/config
