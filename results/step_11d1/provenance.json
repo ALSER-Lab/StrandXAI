@@ -1,0 +1,223 @@
+{
+  "claims_checked_against_artifacts": {
+    "239_motif_combinations": {
+      "claimed": 239,
+      "evidence": "distinct TF pairs among measured DMC rows, and 239 rows in Table S5 (mmc6)",
+      "observed": 239,
+      "status": "VERIFIED"
+    },
+    "four_experimental_configurations": {
+      "note": "complete 2x2 factorial of motif-A and motif-B disruption",
+      "observed": [
+        "A_B",
+        "A_scrB",
+        "scrA_B",
+        "scrA_scrB"
+      ],
+      "status": "VERIFIED"
+    },
+    "multiple_instances_per_combination": {
+      "observed": "2,390 instances; 9-10 per combination (median 10)",
+      "status": "VERIFIED"
+    }
+  },
+  "compute": {
+    "allocation": "alloc_malser_04012026_03312027",
+    "allocation_used_at_submit": "79.96 of 1150 node-hours",
+    "charge_multiplier": 0.1,
+    "elapsed": "00:00:09",
+    "gpu_used": false,
+    "note": "devel was unavailable (1-job-per-user limit held by an unrelated job)",
+    "partition": "mi2101x",
+    "slurm_job": 614484
+  },
+  "data_sources": {
+    "bioproject": "PRJNA778736",
+    "geo_parent_superseries": "GSE188405",
+    "geo_series": "GSE188403",
+    "geo_series_title": "... [MPRA]",
+    "github": "https://github.com/mguo123/pan_omics",
+    "sra": "SRP345057",
+    "zenodo_concept": "10.5281/zenodo.6981950",
+    "zenodo_record": "10.5281/zenodo.6981951"
+  },
+  "date_utc": "2026-12-15",
+  "existing_model_assets": {
+    "implication": "Step 11D.2 cannot be a pure reanalysis; model development would eventually be required, and is explicitly out of scope here.",
+    "published_attribution_maps": false,
+    "published_predictions": false,
+    "trained_sequence_model": false
+  },
+  "linkage": {
+    "conclusion": "measurements link to designed sequences unambiguously",
+    "designed_never_measured": 5244,
+    "duplicate_ids": 0,
+    "linked_to_designed_oligo": 91966,
+    "measured_ids": 91966,
+    "orphan_measured_ids": 0,
+    "pct": 100.0
+  },
+  "missing_artifacts_and_recoverability": [
+    {
+      "artifact": "genomic coordinates per instance (chrom/start/end, hg19)",
+      "authors_have_it": "yes - written by 8F1_make_mpra.ipynb as vocab_instances20_alltissue_df_wseq_rsfilt.csv",
+      "how": "re-align the 2,388 wild-type 135 bp sequences to hg19; sequences are public",
+      "resolvable_by_contact": true,
+      "resolvable_without_contact": true,
+      "status": "absent from all public sources"
+    },
+    {
+      "artifact": "motif positions, strand and PWM identity",
+      "authors_have_it": "yes - motif_scan_on_target_config_cases_df.csv from 8F2_make_mpra-post_scan.ipynb",
+      "how": "scramble differencing recovers positions only",
+      "resolvable_by_contact": true,
+      "resolvable_without_contact": "positions YES (done, 100% consistent); strand and PWM NO",
+      "status": "absent"
+    },
+    {
+      "artifact": "MPRA sequencing QC (depth, replicate correlation)",
+      "authors_have_it": "presumably",
+      "how": "compute from the published replicate-level count matrix",
+      "resolvable_by_contact": true,
+      "resolvable_without_contact": true,
+      "status": "absent from Table S2"
+    },
+    {
+      "artifact": "count_matrix_df_normlog.csv, normlog_vocab_df_coop.csv, results_df_piv_match_count.csv",
+      "authors_have_it": "yes",
+      "how": "all three are derived products of the public count matrix; not blocking",
+      "resolvable_by_contact": true,
+      "resolvable_without_contact": true,
+      "status": "referenced by the authors notebooks, absent from GitHub, Zenodo, GEO and the supplement"
+    }
+  ],
+  "motif_position_recovery": {
+    "caveat": "recovered footprint is a LOWER BOUND; 54 instances (2.3%) had a scramble changing fewer than 6 positions. Strand and PWM identity are not recoverable.",
+    "consistency_test": "motif-A span from (A_B vs scrA_B) equals span from (A_scrB vs scrA_scrB), and likewise for B",
+    "edge_to_edge_gap_bp": {
+      "max": 107,
+      "median": 5,
+      "min": 0,
+      "n": 2388,
+      "n_under_25": 1785,
+      "n_zero": 445
+    },
+    "instances_recovered": 2388,
+    "internally_consistent": 2388,
+    "method": "difference wild-type against scrambled oligos within an instance",
+    "motif_A_span_bp": {
+      "max": 22,
+      "median": 20,
+      "min": 2
+    },
+    "motif_B_span_bp": {
+      "max": 21,
+      "median": 19,
+      "min": 5
+    },
+    "overlapping_motif_instances": 0,
+    "pct_consistent": 100.0
+  },
+  "not_downloaded": [
+    {
+      "artifact": "GSE188403_RAW.tar",
+      "bytes": 130283520,
+      "reason": "superseded by the merged count matrix; WORK filesystem at 95% capacity"
+    },
+    {
+      "artifact": "SRA raw reads (SRP345057)",
+      "reason": "not needed for a metadata audit; melanocyte and keratinocyte raw data are restricted by the submitters in any case"
+    }
+  ],
+  "publication": {
+    "article": "100191",
+    "doi": "10.1016/j.xgen.2022.100191",
+    "issued": "2022-11",
+    "journal": "Cell Genomics",
+    "license": "CC BY-NC-ND",
+    "open_access": true,
+    "pmcid": "PMC9894309",
+    "pmid": "36742369",
+    "title": "A cis-regulatory lexicon of DNA motif combinations mediating cell-type-specific gene regulation",
+    "verified_via": "api.crossref.org",
+    "volume": "2"
+  },
+  "retrieval_failures": [
+    {
+      "action": "NOT circumvented; used the documented Europe PMC OA endpoint instead",
+      "result": "HTTP 200 but a 1,816-byte HTML bot-challenge page instead of the file",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/9903840/bin/mmc*.xlsx"
+    },
+    {
+      "action": "alternative route used",
+      "result": "HTTP 404",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC9894309"
+    },
+    {
+      "action": "succeeded on retry",
+      "result": "HTTP 500 on first attempt, HTTP 200 (12,449,616 bytes, 7 files) on retry",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9894309/supplementaryFiles"
+    }
+  ],
+  "scientific_compatibility": {
+    "attribution_localization": "feasible - derived motif footprints in a fixed 135 bp window, no A/B overlap",
+    "causal_biological_interpretation": "NOT established by MPRA: episomal lentiviral reporters are not the native chromatin context",
+    "experimental_functional_concordance": "feasible - per-instance interaction contrast",
+    "joint_feature_relationship": "feasible - this is what the 2x2 measures",
+    "model_faithfulness": "orthogonal - experimental agreement does not show an explanation faithfully represents a model",
+    "predictive_performance": "feasible after a model exists",
+    "spacing_rule_understanding": "NOT FEASIBLE - spacing is never manipulated; native gaps are observational and confounded"
+  },
+  "scope": "Metadata and provenance audit only. No training, no inference, no attribution, no hypothesis testing, no sequence design, no manuscript change.",
+  "statistical_concerns": {
+    "circularity": "the consensus_class / functional_category labels in Table S5 were derived FROM these same MPRA counts. They may not be used as independent ground truth for a concordance analysis against the same counts.",
+    "dependence_between_combinations": "71 of 123 TFs appear in more than one DMC; SP1 in 27 pairs, KLF5 in 24.",
+    "effective_sample_size": "NOT ESTABLISHED. Upper bound 239 for combination-level claims, lower once TF reuse is accounted for. No number is asserted here; a variance-components estimate is required.",
+    "interaction_vs_noise": "UNDETERMINED - this is the single question Step 11D.2 must answer first.",
+    "measurement_noise": "UNKNOWN. No MPRA QC published; dispersion must be estimated from replicates before any interaction is interpreted.",
+    "missing_configurations": "2 instances of 2,390 lack one configuration.",
+    "pseudoreplication": "90,456 count rows are NOT 90,456 samples. Hierarchy: 10 barcodes (technical) < 2,388 instances < 239 DMCs < 123 TFs, crossed with 6 assay cell types x 3 biological replicates.",
+    "repeated_regions": "each instance is assayed in all 6 cell types, so cell-type comparisons are repeated measures on the same sequence.",
+    "selection_bias": "the 239 DMCs were curated from 838 extracted DMCs, themselves selected by prior ATAC/HiChIP co-enrichment. Not a random sample of regulatory elements; the curation step is not fully documented.",
+    "shared_controls": "890 negative and 720 positive control oligos are shared across all instances and cell types.",
+    "train_eval_overlap": "these are native human loci in common cell types. Any pretrained genomic DNN (Enformer, Basenji, ResidualBind) saw them in training. Cannot be ruled out for pretrained models; avoidable only by training our own model with DMC-level splits."
+  },
+  "step": "11D.1",
+  "stop_condition": "Step 11D.1 ends here. No further experiment started.",
+  "storage": {
+    "downloaded_total": "72M under $WORK/strandxai/step11d1 (NOT committed)",
+    "work_filesystem_pct_full_at_start": 95,
+    "work_free": "353G"
+  },
+  "three_essential_requirements": {
+    "A_authentic_genomic_context": "PARTIAL - native hg19-derived sequences and unambiguous instance ids are public; genomic coordinates, motif strand and motif annotations are not, though motif positions are derivable",
+    "B_independent_experimental_measurements": "PARTIAL - activity, replicate structure and input library are public and fully independent of any model or XAI; MPRA-specific QC is not published but is computable",
+    "C_functional_relationship_ground_truth": "PASS - complete 2x2 factorial on 2,388 instances",
+    "n_instances_satisfying_all_three": 2388,
+    "note": "A is satisfied only in the derived sense: motif positions were reconstructed here, not read from an annotation.",
+    "satisfied_for_the_same_instances": true
+  },
+  "title": "External Biological Benchmark Feasibility Audit - Donohue et al. 2022 MPRA",
+  "unit_decomposition": {
+    "TFs_reused_across_pairs": 71,
+    "assay_cell_types": 6,
+    "barcodes_per_instance_config_mean": 9.464,
+    "biological_replicates_per_cell_type": 3,
+    "combinations_nested_in_one_source_cell": 239,
+    "complete_matched_instances": 2388,
+    "control_rows": 1510,
+    "distinct_TFs_in_those_pairs": 123,
+    "distinct_barcode_labels": 10,
+    "dmc_rows": 90456,
+    "instance_x_configuration_cells": 9558,
+    "instances_with_all_4_configs": 2388,
+    "instances_with_only_3": 2,
+    "measured_oligo_rows": 91966,
+    "motif_combinations": 239,
+    "plasmid_input_library_samples": 1,
+    "source_cell_contexts": 6,
+    "total_geo_samples": 19,
+    "unique_genomic_instances": 2390
+  },
+  "verdict": "CONDITIONAL GO"
+}

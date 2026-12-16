@@ -1,0 +1,120 @@
+{
+  "absent_from_public_artifacts": {
+    "genomic_coordinates": "no chrom/start/end column in mmc2 MPRA_oligos or the count matrix",
+    "motif_position_annotation": "distributed nowhere; recoverable only by scramble differencing (this script)",
+    "per_instance_activity_call": "supplementary classification is per DMC x cell type, not per instance",
+    "strand_of_motif": "absent"
+  },
+  "counts": {
+    "file": "GSE188403_count_matrix.csv.gz",
+    "n_control_rows": 1510,
+    "n_dmc_rows": 90456,
+    "n_duplicate_rownames": 0,
+    "n_rows": 91966,
+    "n_samples": 19,
+    "samples": [
+      "A431_1",
+      "A431_2",
+      "A431_3",
+      "COLO_1",
+      "COLO_2",
+      "COLO_3",
+      "Colon_1",
+      "Colon_2",
+      "Colon_3",
+      "GM_1",
+      "GM_2",
+      "GM_3",
+      "KCD6_1",
+      "KCD6_2",
+      "KCD6_3",
+      "MC_1",
+      "MC_2",
+      "MC_3",
+      "vocab_lib"
+    ]
+  },
+  "linkage": {
+    "designed_ids": 97210,
+    "designed_never_measured": 5244,
+    "measured_ids": 91966,
+    "measured_with_design": 91966,
+    "measured_without_design": 0,
+    "pct_designed_recovered": 94.6055,
+    "pct_measured_linked": 100.0
+  },
+  "motif_recovery": {
+    "A_span_bp": {
+      "max": 22,
+      "median": 20.0,
+      "min": 2
+    },
+    "barcode_inconsistent_sequences": 0,
+    "both_spans_internally_consistent": 2388,
+    "gap_bp": {
+      "max": 107,
+      "median": 5.0,
+      "min": 0,
+      "n": 2388,
+      "n_under_25bp": 1785
+    },
+    "instances_attempted": 2388,
+    "instances_recovered": 2388,
+    "notes": {
+      "both_consistent": 2388,
+      "consistent_A_span": 2388,
+      "consistent_B_span": 2388,
+      "overlapping_motifs": 0
+    },
+    "overlapping_motif_instances": 0,
+    "pct_both_consistent": 100.0
+  },
+  "oligos": {
+    "by_type": {
+      "DMC": 95600,
+      "negative control": 890,
+      "positive control": 720
+    },
+    "file": "mmc2.xlsx",
+    "n_duplicate_ids": 0,
+    "n_rows": 97210,
+    "n_unique_ids": 97210,
+    "seq_lengths": {
+      "135": 95600,
+      "136": 1610
+    }
+  },
+  "units": {
+    "assay_cell_types": 6,
+    "barcodes_per_instance_config": {
+      "max": 10,
+      "mean": 9.464,
+      "min": 1
+    },
+    "biological_replicates_per_cell_type": 3,
+    "combinations_among_complete": 239,
+    "configs_observed": {
+      "A_B": 22634,
+      "A_scrB": 22619,
+      "scrA_B": 22588,
+      "scrA_scrB": 22615
+    },
+    "input_library_samples": 1,
+    "instance_x_config": 9558,
+    "instances_by_n_configs": {
+      "3": 2,
+      "4": 2388
+    },
+    "instances_with_all_4_configs": 2388,
+    "motif_combinations_DMC": 239,
+    "source_cell_contexts": {
+      "Colon": 15789,
+      "GDSD6": 18627,
+      "GM12878": 15054,
+      "MM": 15617,
+      "Melanocytes": 9831,
+      "SCC": 15538
+    },
+    "unique_instances": 2390
+  }
+}
