@@ -1,0 +1,4 @@
+model,n_matched_pairs_in_subset,both_motifs_detected_on_positive,matched_invalid_accepted,both_detected_AND_invalid_accepted
+nt500m,20,0.25,0.7,0.2
+dnabert2,20,0.45,0.7,0.35
+hyenadna,20,0.1,0.6,0.0

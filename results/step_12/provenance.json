@@ -1,0 +1,42 @@
+{
+  "data": {
+    "sequences_jsonl_sha256": "aa91474395d8a66462a885c875f37a014bf12a71d6cb112b456f69d449728ccf",
+    "sequences_jsonl_expected": "aa91474395d8a66462a885c875f37a014bf12a71d6cb112b456f69d449728ccf",
+    "sequences_jsonl_match": true,
+    "subset60_sha256": "dfdc1a84189508b4c49bb80c4e14c70ac3e70ffaf5534439ef703317639d1add",
+    "subset60_expected": "dfdc1a84189508b4c49bb80c4e14c70ac3e70ffaf5534439ef703317639d1add",
+    "subset60_matches_step06a_manifest": true,
+    "subset60_first": "L150-v2b-p00011-pos",
+    "subset60_last": "L150-v2b-p00408-pos",
+    "n_records_150": 2000,
+    "reused_benchmark": "The v2b test split was evaluated in Steps 5, 6A, 6A-FixedEpoch, 6A-MatchedXAI and 6B. It is a REUSED benchmark, not a sealed holdout."
+  },
+  "masks": {
+    "n_positives": 1000,
+    "all_combined_size_16": true,
+    "motifs_disjoint": true,
+    "rc_mask_flips_back_to_forward": true,
+    "rc_motif_text_is_revcomp_of_forward": true,
+    "negative_masks_all_zero": true,
+    "all_sequences_150bp": true,
+    "alphabet": [
+      "A",
+      "C",
+      "G",
+      "T"
+    ]
+  },
+  "pairing": {
+    "n_bad_spacing_pairs": 333,
+    "n_matched_background_and_motifs": 333,
+    "fraction_matched": 1.0,
+    "n_composition_preserved": 333,
+    "bad_gap_min": 31,
+    "bad_gap_max": 60,
+    "valid_gap_range": [
+      10,
+      30
+    ],
+    "bad_gaps_all_outside_valid_range": true
+  }
+}

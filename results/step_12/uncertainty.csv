@@ -1,0 +1,13 @@
+model,pooling,regime,orientation,endpoint,n,estimate,ci_low,ci_high
+nt500m,mean,forward_only,forward,valid_positive_recall,150,0.6533333333333333,0.58,0.7333333333333333
+nt500m,mean,forward_only,forward,invalid_gap_rejection,54,0.3148148148148148,0.2037037037037037,0.4444444444444444
+nt500m,mean,forward_only,rc,valid_positive_recall,150,0.6466666666666666,0.5666666666666667,0.72
+nt500m,mean,forward_only,rc,invalid_gap_rejection,54,0.37037037037037035,0.24074074074074073,0.5
+dnabert2,mean,forward_only,forward,valid_positive_recall,150,0.5933333333333334,0.5133333333333333,0.6733333333333333
+dnabert2,mean,forward_only,forward,invalid_gap_rejection,54,0.2962962962962963,0.18518518518518517,0.42592592592592593
+dnabert2,mean,forward_only,rc,valid_positive_recall,150,0.6133333333333333,0.54,0.6933333333333334
+dnabert2,mean,forward_only,rc,invalid_gap_rejection,54,0.2777777777777778,0.16666666666666666,0.3888888888888889
+hyenadna,mean,forward_only,forward,valid_positive_recall,150,0.5266666666666666,0.44666666666666666,0.6066666666666667
+hyenadna,mean,forward_only,forward,invalid_gap_rejection,54,0.3888888888888889,0.25925925925925924,0.5185185185185185
+hyenadna,mean,forward_only,rc,valid_positive_recall,150,0.58,0.5,0.66
+hyenadna,mean,forward_only,rc,invalid_gap_rejection,54,0.37037037037037035,0.24074074074074073,0.5

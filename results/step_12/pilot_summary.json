@@ -1,0 +1,136 @@
+{
+  "threshold": 0.5,
+  "timing": {
+    "predictions:nt500m:mean": 232.5,
+    "predictions:nt500m:cls": 226.6,
+    "predictions:dnabert2:mean": 127.4,
+    "predictions:dnabert2:cls": 155.9,
+    "predictions:hyenadna:mean": 18.2,
+    "localization:nt500m": 129.6,
+    "localization:nt500m:n_forwards": 54120,
+    "localization:dnabert2": 61.5,
+    "localization:dnabert2:n_forwards": 54120,
+    "localization:hyenadna": 23.4,
+    "localization:hyenadna:n_forwards": 54120
+  },
+  "missing": [],
+  "trivial_baselines": {
+    "all_negative": {
+      "n": 300,
+      "n_positive": 150,
+      "n_bad_spacing": 54,
+      "valid_positive_recall": 0.0,
+      "invalid_gap_rejection": 1.0,
+      "balanced_accuracy_pos_vs_bad": 0.5,
+      "auroc_pos_vs_bad": 0.5,
+      "auroc_overall": 0.5,
+      "overall_accuracy": 0.5,
+      "predicted_positive_rate": 0.0,
+      "prob_min": 0.0,
+      "prob_max": 0.0,
+      "prob_sd": 0.0,
+      "constant_output": true,
+      "accuracy_a_only": 1.0,
+      "n_a_only": 48,
+      "accuracy_b_only": 1.0,
+      "n_b_only": 48,
+      "accuracy_bad_spacing": 1.0
+    },
+    "all_positive": {
+      "n": 300,
+      "n_positive": 150,
+      "n_bad_spacing": 54,
+      "valid_positive_recall": 1.0,
+      "invalid_gap_rejection": 0.0,
+      "balanced_accuracy_pos_vs_bad": 0.5,
+      "auroc_pos_vs_bad": 0.5,
+      "auroc_overall": 0.5,
+      "overall_accuracy": 0.5,
+      "predicted_positive_rate": 1.0,
+      "prob_min": 1.0,
+      "prob_max": 1.0,
+      "prob_sd": 0.0,
+      "constant_output": true,
+      "accuracy_a_only": 0.0,
+      "n_a_only": 48,
+      "accuracy_b_only": 0.0,
+      "n_b_only": 48,
+      "accuracy_bad_spacing": 0.0
+    }
+  },
+  "probe_fingerprints": {
+    "nt500m:mean": {
+      "forward_only:seed0": "31b2285ff5028dbe",
+      "rc_augmented_fixed_both:seed0": "f068f2eafd87296d",
+      "rc_augmented_resampled:seed0": "1de5ff742b18f719",
+      "rc_augmented_resampled:seed1": "f45e57b9de3b4ce0",
+      "rc_augmented_resampled:seed2": "57f6fc690fd69444"
+    },
+    "nt500m:cls": {
+      "forward_only:seed0": "8b877be10d2bf48b",
+      "rc_augmented_fixed_both:seed0": "d0834ed2a1635d9b",
+      "rc_augmented_resampled:seed0": "c7297e3e759e9246",
+      "rc_augmented_resampled:seed1": "bbb9173307990e32",
+      "rc_augmented_resampled:seed2": "8040afd6744c5e72"
+    },
+    "dnabert2:mean": {
+      "forward_only:seed0": "d6d83f442a1234ed",
+      "rc_augmented_fixed_both:seed0": "3f5aeec2fe6350e2",
+      "rc_augmented_resampled:seed0": "2a99241647428598",
+      "rc_augmented_resampled:seed1": "30eb07ab34b967d0",
+      "rc_augmented_resampled:seed2": "27e5ebffbf682322"
+    },
+    "dnabert2:cls": {
+      "forward_only:seed0": "cc576497a39ca740",
+      "rc_augmented_fixed_both:seed0": "7263a4351c9e6850",
+      "rc_augmented_resampled:seed0": "8b12d3c6f2d1e672",
+      "rc_augmented_resampled:seed1": "0f1edfb532b50b12",
+      "rc_augmented_resampled:seed2": "b26b30c1e2496b76"
+    },
+    "hyenadna:mean": {
+      "forward_only:seed0": "39a7eb9fe53099c5",
+      "rc_augmented_fixed_both:seed0": "cb4659240dab9c26",
+      "rc_augmented_resampled:seed0": "7453d4607417f6a9",
+      "rc_augmented_resampled:seed1": "940192222782563f",
+      "rc_augmented_resampled:seed2": "3f7d6e55ff5d9422"
+    }
+  },
+  "seed_determinism": {
+    "nt500m:mean": {
+      "forward_only_fingerprints": [
+        "31b2285ff5028dbe"
+      ],
+      "rc_resampled_n_distinct": 3,
+      "rc_resampled_n_fits": 3
+    },
+    "nt500m:cls": {
+      "forward_only_fingerprints": [
+        "8b877be10d2bf48b"
+      ],
+      "rc_resampled_n_distinct": 3,
+      "rc_resampled_n_fits": 3
+    },
+    "dnabert2:mean": {
+      "forward_only_fingerprints": [
+        "d6d83f442a1234ed"
+      ],
+      "rc_resampled_n_distinct": 3,
+      "rc_resampled_n_fits": 3
+    },
+    "dnabert2:cls": {
+      "forward_only_fingerprints": [
+        "cc576497a39ca740"
+      ],
+      "rc_resampled_n_distinct": 3,
+      "rc_resampled_n_fits": 3
+    },
+    "hyenadna:mean": {
+      "forward_only_fingerprints": [
+        "39a7eb9fe53099c5"
+      ],
+      "rc_resampled_n_distinct": 3,
+      "rc_resampled_n_fits": 3
+    }
+  },
+  "paired_diagnostic_note": "Each row is an individual-level count over VERIFIED matched pairs (same background, same motif A and B instances, only the gap differs). It is never inferred from group averages."
+}

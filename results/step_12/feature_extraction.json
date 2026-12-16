@@ -1,0 +1,40 @@
+{
+  "nt500m": {
+    "model_id": "InstaDeepAI/nucleotide-transformer-v2-500m-multi-species",
+    "revision": "06615c1660c892fc199840c18123f8385b3542a8",
+    "written": [
+      "nt500m__forward__mean.npz (2000, 1024) in 3.7s",
+      "nt500m__forward__cls.npz (2000, 1024) in 2.8s",
+      "nt500m__rc__mean.npz (2000, 1024) in 2.8s",
+      "nt500m__rc__cls.npz (2000, 1024) in 2.8s"
+    ]
+  },
+  "dnabert2": {
+    "model_id": "zhihan1996/DNABERT-2-117M",
+    "revision": "7bce263b15377fc15361f52cfab88f8b586abda0",
+    "written": [
+      "dnabert2__forward__mean.npz (2000, 768) in 1.7s",
+      "dnabert2__forward__cls.npz (2000, 768) in 1.3s",
+      "dnabert2__rc__mean.npz (2000, 768) in 1.3s",
+      "dnabert2__rc__cls.npz (2000, 768) in 1.3s"
+    ]
+  },
+  "hyenadna": {
+    "model_id": "LongSafari/hyenadna-small-32k-seqlen-hf",
+    "revision": "8fe770c78eb13fe33bf81501612faeddf4d6f331",
+    "written": [
+      "hyenadna__forward__mean.npz (2000, 256) in 8.4s",
+      "hyenadna__rc__mean.npz (2000, 256) in 0.6s"
+    ]
+  },
+  "nt50m": {
+    "model_id": "InstaDeepAI/nucleotide-transformer-v2-50m-multi-species",
+    "revision": "81b29e5786726d891dbf929404ef20adca5b36f1",
+    "written": [
+      "nt50m__forward__mean.npz (2000, 512) in 0.8s",
+      "nt50m__forward__cls.npz (2000, 512) in 0.7s",
+      "nt50m__rc__mean.npz (2000, 512) in 0.8s",
+      "nt50m__rc__cls.npz (2000, 512) in 0.7s"
+    ]
+  }
+}
